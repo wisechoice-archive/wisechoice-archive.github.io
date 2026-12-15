@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>국민 육아템 로드맵 · 시즌 핫템 (출산~3세)</title>
+<style>
+:root{
+  --paper:#FBF9F6; --paper-2:#F3EEE7; --card:#FFFFFF;
+  --ink:#17130E; --ink-2:#3D362E; --muted:#8A8075;
+  --line:#E6DED3; --line-2:#CDBFAD;
+  --terra:#9A5636; --terra-soft:#F5E9E1;
+  --sage:#65745C; --sage-soft:#EDF0E7;
+  --veil:rgba(251,249,246,.96); --veil-2:rgba(251,249,246,.55);
+  --dock:rgba(251,249,246,.93);
+  --toast-bg:#17130E; --toast-fg:#FBF9F6;
+  --serif:Hahmlet,Pretendard,serif;
+  --sans:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+  --num:"Bodoni Moda",Hahmlet,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#131110; --paper-2:#1B1815; --card:#191613;
+    --ink:#F2EDE5; --ink-2:#D3CABF; --muted:#968C81;
+    --line:#2B2620; --line-2:#3E362E;
+    --terra:#D99C7D; --terra-soft:#2A201A;
+    --sage:#A5B39A; --sage-soft:#20251C;
+    --veil:rgba(19,17,16,.95); --veil-2:rgba(19,17,16,.5);
+    --dock:rgba(19,17,16,.93);
+    --toast-bg:#F2EDE5; --toast-fg:#131110;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans); background:var(--paper); color:var(--ink);
+  font-size:15px; line-height:1.6; letter-spacing:-0.004em;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(92px + env(safe-area-inset-bottom));
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:1.5px solid var(--terra);outline-offset:3px}
+.shell{max-width:760px;margin:0 auto;padding:0 22px}
+.eyebrow{
+  display:block;font-size:9.5px;font-weight:650;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--muted);
+}
+.idx{
+  font-family:var(--num);font-size:11.5px;letter-spacing:.08em;color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- 공정위 안내 (최상단) ---------- */
+.ftc{
+  border-bottom:1px solid var(--line);
+  padding:13px 0 12px; margin-bottom:24px;
+  font-size:11px; line-height:1.55; color:var(--muted);
+  display:flex; gap:10px; align-items:flex-start;
+}
+.ftc .lb{
+  flex:0 0 auto;font-size:9px;font-weight:700;letter-spacing:.16em;color:var(--terra);
+  border:1px solid var(--line-2);padding:2px 6px;margin-top:2px;
+}
+
+/* ---------- 마스트헤드 ---------- */
+.mast{padding-bottom:4px}
+.mast h1{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(30px,9.6vw,44px);line-height:1.13;letter-spacing:-.025em;
+  margin:14px 0 10px;
+}
+.mast .dek{font-size:13px;line-height:1.6;color:var(--ink-2);max-width:32em}
+.meta{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-top:16px;padding-bottom:16px;border-bottom:1px solid var(--line);
+  font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+}
+.meta .sep{width:3px;height:3px;border-radius:50%;background:var(--line-2)}
+.meta .sp{flex:1}
+.share-mini{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10.5px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
+  border:1px solid var(--line-2);padding:6px 10px;
+}
+.share-mini svg{width:12px;height:12px}
+.hero-fig{margin:20px 0 0;overflow:hidden;background:var(--paper-2)}
+.hero-fig img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.hero-cap{
+  display:flex;justify-content:space-between;gap:12px;
+  font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  padding:9px 0 0;
+}
+
+/* ---------- 진행률 ---------- */
+.prog{margin:22px 0 0;padding:18px 0 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.prog-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.prog-val{font-family:var(--num);font-size:26px;line-height:1;letter-spacing:.02em}
+.prog-val small{font-family:var(--sans);font-size:11px;color:var(--muted);letter-spacing:.04em}
+.prog-track{height:2px;background:var(--line);margin:12px 0 0;overflow:hidden}
+.prog-fill{height:100%;width:0;background:var(--ink);transition:width .3s ease}
+
+/* ---------- 뷰 전환 ---------- */
+.switch{
+  position:sticky;top:0;z-index:30;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  background:var(--dock);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);margin:0 -22px 0;padding:0 22px;
+}
+.sw{
+  padding:14px 4px 12px;font-size:11.5px;font-weight:650;letter-spacing:.08em;
+  color:var(--muted);border-bottom:1.5px solid transparent;margin-bottom:-1px;
+  text-align:center;white-space:nowrap;
+}
+.sw.on{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* ---------- 뷰 공통 머리 ---------- */
+.view{padding-top:26px}
+.view-head{margin-bottom:20px}
+.view-head h2{
+  font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.28;letter-spacing:-.022em;
+  margin:10px 0 7px;
+}
+.view-head p{font-size:12px;color:var(--muted);line-height:1.6;max-width:30em}
+
+/* ---------- 한눈 지도 ---------- */
+.map{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);
+  margin:0 0 32px;
+}
+.mapcol{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 3px 13px;border-left:1px solid var(--line)}
+.mapcol:first-child{border-left:0}
+.mapthumb{display:block;width:100%;max-width:78px;aspect-ratio:1/1;overflow:hidden;background:var(--paper-2)}
+.mapthumb img{width:100%;height:100%;object-fit:cover;filter:saturate(.92)}
+.mapnum{font-family:var(--num);font-size:10px;letter-spacing:.1em;color:var(--terra)}
+.maptrack{position:relative;width:2px;height:34px;background:var(--line);display:flex;align-items:flex-end}
+.maptrack i{display:block;width:100%;height:0;background:var(--ink);transition:height .3s ease}
+.mapname{font-size:9.5px;font-weight:650;line-height:1.3;text-align:center;color:var(--ink-2);letter-spacing:.01em}
+.mapcnt{font-family:var(--num);font-size:9px;letter-spacing:.06em;color:var(--muted)}
+
+/* ---------- 타임라인 ---------- */
+.timeline{list-style:none;position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:3px;top:14px;bottom:20px;width:1px;background:var(--line-2)}
+.stage{position:relative;padding-bottom:40px}
+.stage:last-child{padding-bottom:6px}
+.node{
+  position:absolute;left:-26px;top:20px;width:7px;height:7px;border-radius:50%;
+  border:1px solid var(--line-2);background:var(--paper);transition:background .2s,border-color .2s;
+}
+.stage.part .node{background:var(--terra);border-color:var(--terra)}
+.stage.done .node{background:var(--ink);border-color:var(--ink)}
+.stage-head{display:grid;grid-template-columns:124px 1fr;gap:16px;align-items:start}
+.stage-fig{overflow:hidden;background:var(--paper-2)}
+.stage-fig img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover}
+.stage-body{min-width:0;padding-top:2px}
+.stage-line{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.stage-num{font-family:var(--num);font-size:22px;line-height:1;letter-spacing:.02em;color:var(--terra);font-variant-numeric:tabular-nums}
+.stage-line .period{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.stage-title{
+  font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.22;letter-spacing:-.025em;
+  margin:8px 0 4px;
+}
+.stage-goal{font-size:12px;color:var(--ink-2);line-height:1.55;letter-spacing:-.01em}
+.stage-prog{display:flex;align-items:center;gap:9px;margin-top:13px}
+.cnt{font-family:var(--num);font-size:10.5px;letter-spacing:.08em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{flex:1;height:1.5px;background:var(--line);max-width:150px;overflow:hidden;display:block}
+.track.wide{max-width:none;margin-top:11px}
+.track i{display:block;height:100%;width:0;background:var(--terra);transition:width .3s ease}
+.items{display:grid;grid-template-columns:1fr;gap:9px;margin-top:16px}
+
+/* ---------- 아이템 카드 ---------- */
+.item{
+  display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--line);
+  padding:13px 15px 0;transition:border-color .2s,background .2s;
+}
+.item-top{display:flex;align-items:center;gap:9px}
+.item-top .meta-line{flex:1;min-width:0}
+.meta-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:10px;line-height:1.5;letter-spacing:.06em}
+.mk{font-weight:650;letter-spacing:.08em;color:var(--terra)}
+.mk.rock{font-weight:450;color:var(--muted);letter-spacing:.04em}
+.dot{color:var(--line-2);font-size:9px}
+.tick{
+  flex:0 0 auto;width:22px;height:22px;border:1px solid var(--line-2);
+  display:flex;align-items:center;justify-content:center;color:transparent;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.tick svg{width:13px;height:13px}
+.item.on .tick{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.item-title{font-size:14px;font-weight:650;line-height:1.42;letter-spacing:-.012em;margin-top:9px}
+.point{
+  font-size:12px;line-height:1.55;color:var(--ink-2);letter-spacing:-.012em;
+  margin-top:4px;
+}
+.go{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:auto;border-top:1px solid var(--line);margin-top:12px;
+  padding:10px 0 11px;font-size:10px;font-weight:600;letter-spacing:.13em;color:var(--ink-2);
+}
+.go .arw{width:14px;height:14px;flex:0 0 auto;transition:transform .18s;color:var(--terra)}
+.go:active .arw{transform:translateX(2px)}
+.item.on{background:var(--paper-2);border-color:var(--line-2)}
+.item.on .go{border-top-color:var(--line-2)}
+
+/* ---------- 편집자 메모 ---------- */
+.memo{margin-top:12px;border-top:1px solid var(--line-2);padding-top:22px}
+.memo h3{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.3;margin:9px 0 14px;letter-spacing:-.02em}
+.memo ol{list-style:none;counter-reset:m}
+.memo li{counter-increment:m;position:relative;padding-left:24px;margin-bottom:10px;font-size:12px;line-height:1.6;color:var(--muted)}
+.memo li::before{
+  content:counter(m,decimal-leading-zero);position:absolute;left:0;top:1px;
+  font-family:var(--num);font-size:10.5px;color:var(--terra);letter-spacing:.06em;
+}
+.memo li b{color:var(--ink);font-weight:650}
+
+/* ---------- 시즌·핫템 ---------- */
+.season-hero{position:relative;overflow:hidden;margin-bottom:6px;background:var(--paper-2)}
+.season-hero img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;max-height:340px}
+.season-hero .ov{
+  position:absolute;left:0;right:0;bottom:0;padding:34px 20px 18px;
+  background:linear-gradient(0deg,var(--paper) 0%,var(--veil) 22%,var(--veil-2) 62%,transparent 96%);
+}
+.season-hero h2{
+  font-family:var(--serif);font-weight:400;font-size:clamp(23px,7vw,30px);
+  line-height:1.2;letter-spacing:-.025em;margin:9px 0 0;
+}
+.saved{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line-2);font-size:10px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.saved .pcount{font-family:var(--num);font-size:11px;letter-spacing:.08em}
+.grp{margin-top:26px}
+.grp-head{padding-bottom:9px;border-bottom:1px solid var(--line-2);color:var(--ink);font-weight:650;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+.rows{display:block}
+.srow{
+  display:grid;grid-template-columns:auto 1fr auto;gap:13px;
+  padding:16px 0;border-bottom:1px solid var(--line);align-items:start;
+}
+.srow .idx{padding-top:3px}
+.sbody{min-width:0;display:flex;flex-direction:column}
+.sbody .item-title{margin-top:7px}
+.sbody .go{border-top:0;margin-top:9px;padding:0;justify-content:flex-start;gap:7px;color:var(--terra);letter-spacing:.1em}
+.save{
+  width:29px;height:29px;border:1px solid var(--line-2);
+  display:flex;align-items:center;justify-content:center;color:var(--muted);
+  transition:background .18s,color .18s,border-color .18s;
+}
+.save svg{width:14px;height:14px}
+.srow.picked .save{background:var(--terra);border-color:var(--terra);color:var(--paper)}
+.srow.picked .save svg{fill:currentColor}
+.srow.picked .idx{color:var(--terra)}
+.season-note{margin-top:16px;font-size:11px;line-height:1.6;color:var(--muted);letter-spacing:.01em}
+
+/* ---------- 체크리스트 ---------- */
+.cl-block{margin-bottom:30px}
+.cl-head{padding-bottom:12px}
+.cl-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cl-title{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.28;letter-spacing:-.025em;margin:8px 0 5px}
+.cl-desc{font-size:11.5px;line-height:1.6;color:var(--muted)}
+.cl-list{list-style:none;border-top:1px solid var(--line-2)}
+.cl-row{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:12px 0;border-bottom:1px solid var(--line);
+}
+.cb{
+  flex:0 0 auto;width:18px;height:18px;border:1px solid var(--line-2);
+  display:flex;align-items:center;justify-content:center;color:transparent;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.cb svg{width:11px;height:11px}
+.cl-name{font-size:12.5px;line-height:1.5;color:var(--ink-2);letter-spacing:-.01em}
+.cl-row.done .cb{background:var(--sage);border-color:var(--sage);color:var(--paper)}
+.cl-row.done .cl-name{color:var(--muted)}
+.cl-warn{font-size:11px;line-height:1.6;color:var(--muted);margin-top:13px;padding-left:11px;border-left:2px solid var(--terra-soft)}
+
+/* ---------- 보너스 · 초대 ---------- */
+.extra{margin-top:38px;border-top:1px solid var(--line-2);padding-top:22px}
+.extra h3{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.3;margin:9px 0 2px;letter-spacing:-.02em}
+.xrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.xrow .xt{font-size:12.5px;font-weight:650;line-height:1.45;letter-spacing:-.01em}
+.xrow .xs{display:block;font-size:10px;font-weight:500;color:var(--muted);line-height:1.5;margin-top:3px;letter-spacing:.1em;text-transform:uppercase}
+.xrow .arw{width:14px;height:14px;flex:0 0 auto;color:var(--terra)}
+.invite{margin-top:32px;border:1px solid var(--line-2);padding:20px 18px;background:var(--card)}
+.invite h3{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.35;margin:9px 0 7px;letter-spacing:-.02em}
+.invite p{font-size:11.5px;color:var(--muted);line-height:1.6}
+.invite code{font-family:var(--num);font-size:12.5px;letter-spacing:.18em;color:var(--ink);border:1px solid var(--line-2);padding:1px 7px;margin:0 2px}
+.invite-btn{display:inline-flex;align-items:center;gap:7px;margin-top:13px;font-size:11px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.invite-btn .arw{width:13px;height:13px}
+.ftc-bottom{margin-top:28px;border-top:1px solid var(--line);padding:15px 0 0;font-size:10.5px;line-height:1.6;color:var(--muted)}
+footer{margin:20px 0 0;padding-top:15px;border-top:1px solid var(--line);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:center;line-height:1.9}
+
+/* ---------- 하단 고정 바 ---------- */
+.dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:var(--dock);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  padding:10px 22px calc(10px + env(safe-area-inset-bottom));
+}
+.dock-in{max-width:760px;margin:0 auto;display:flex;gap:8px}
+.dock-main{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--ink);color:var(--paper);
+  padding:13px 14px;font-size:11.5px;font-weight:650;letter-spacing:.1em;
+}
+.dock-main svg{width:14px;height:14px}
+.dock-top{
+  flex:0 0 auto;width:46px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line-2);color:var(--ink-2);
+}
+.dock-top svg{width:15px;height:15px}
+
+/* ---------- 공유 시트 ---------- */
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;
+  padding:0 22px calc(74px + env(safe-area-inset-bottom));
+}
+.sheet.open{display:block}
+.sheet-in{
+  max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line-2);
+  padding:16px 16px 14px;box-shadow:0 -8px 40px rgba(23,19,14,.12);
+}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.sheet-head .eyebrow{color:var(--ink)}
+.sheet-close{width:26px;height:26px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.sheet-close svg{width:14px;height:14px}
+.sheet p{font-size:11px;line-height:1.6;color:var(--muted)}
+.urlbox{
+  margin-top:10px;font-size:11px;line-height:1.5;color:var(--ink);
+  border:1px solid var(--line);background:var(--paper);padding:10px 11px;
+  word-break:break-all;-webkit-user-select:text;user-select:text;
+}
+.urlbox[hidden]{display:none}
+
+/* ---------- 토스트 ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));
+  transform:translate(-50%,8px);z-index:60;
+  background:var(--toast-bg);color:var(--toast-fg);
+  font-size:11px;font-weight:500;line-height:1.5;letter-spacing:.02em;
+  padding:11px 15px;max-width:min(90vw,420px);text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 넓은 화면 ---------- */
+@media (min-width:680px){
+  .items{grid-template-columns:1fr 1fr}
+  .item{gap:0}
+  .hero-fig img{aspect-ratio:21/9}
+  .season-hero img{aspect-ratio:16/9}
+  .stage-head{grid-template-columns:186px 1fr;gap:24px}
+  .stage-title{font-size:26px}
+  .mapthumb{max-width:112px}
+  .timeline{padding-left:34px}
+  .node{left:-34px}
+  .timeline::before{left:3px}
+}
+@media (min-width:980px){
+  .shell{padding:0 28px}
+  .switch{margin:0 -28px;padding:0 28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- 공정위 고지 · 첫 쿠팡 링크보다 위 -->
+  <div class="ftc" id="ftcNotice">
+    <span class="lb">안내</span>
+    <span>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 링크를 통해 구매하셔도 추가 비용은 없습니다.</span>
+  </div>
+
+  <header class="mast">
+    <span class="eyebrow">WISECHOICE · 육아 큐레이션</span>
+    <h1>국민 육아템<br>로드맵</h1>
+    <p class="dek">출산 준비부터 만 3세까지, 둘째까지 키우며 실제로 손이 갔던 것만.</p>
+    <div class="meta">
+      <span>2026.12</span><span class="sep"></span><span>22 + 7 아이템</span>
+      <span class="sp"></span>
+      <button class="share-mini" id="shareTop" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4M8 7.5L12 3.5l4 4"/><path d="M5 13.5v5.5h14v-5.5"/></svg>공유·저장</button>
+    </div>
+    <figure class="hero-fig">
+      <img src="hero.jpg" alt="나무 무지개 스태커와 니트 아기 신발, 무명천이 놓인 아이보리 배경" width="1400" height="933">
+    </figure>
+    <div class="hero-cap"><span>STAGE 00 → 04</span><span>22 ITEMS · 7 SEASONAL</span></div>
+
+    <div class="prog">
+      <div class="prog-row">
+        <span class="eyebrow">PREPARED · 챙긴 개수</span>
+        <span class="prog-val"><b id="progTxt">00</b><small> / 22</small></span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+  </header>
+
+  <nav class="switch" id="switch" aria-label="보기 전환">
+    <button class="sw on" type="button" data-view="roadmap">로드맵</button>
+    <button class="sw" type="button" data-view="season">시즌·핫템</button>
+    <button class="sw" type="button" data-view="lists">체크리스트</button>
+  </nav>
+
+  <main id="main">
+
+    <!-- ① 전체 로드맵 -->
+    <section class="view" data-viewpane="roadmap">
+      <div class="view-head">
+        <span class="eyebrow">ROAD MAP · 00 → 04</span>
+        <h2>한 장으로 보는 3년</h2>
+        <p>지금 아이 나이의 단계만 보셔도 됩니다.</p>
+      </div>
+
+      <div class="map" aria-label="단계별 준비율">
+        <a class="mapcol" href="#stage-00">
+          <span class="mapthumb"><img src="stage0.jpg" alt="" width="800" height="999" loading="lazy" decoding="async"></span>
+          <span class="mapnum">00</span>
+          <span class="maptrack"><i data-map-bar="00"></i></span>
+          <span class="mapname">출산 준비</span>
+          <span class="mapcnt" data-map-count="00">0/3</span>
+        </a>        <a class="mapcol" href="#stage-01">
+          <span class="mapthumb"><img src="stage1.jpg" alt="" width="800" height="999" loading="lazy" decoding="async"></span>
+          <span class="mapnum">01</span>
+          <span class="maptrack"><i data-map-bar="01"></i></span>
+          <span class="mapname">0~3개월</span>
+          <span class="mapcnt" data-map-count="01">0/8</span>
+        </a>        <a class="mapcol" href="#stage-02">
+          <span class="mapthumb"><img src="stage2.jpg" alt="" width="800" height="999" loading="lazy" decoding="async"></span>
+          <span class="mapnum">02</span>
+          <span class="maptrack"><i data-map-bar="02"></i></span>
+          <span class="mapname">4~6개월</span>
+          <span class="mapcnt" data-map-count="02">0/5</span>
+        </a>        <a class="mapcol" href="#stage-03">
+          <span class="mapthumb"><img src="stage3.jpg" alt="" width="800" height="999" loading="lazy" decoding="async"></span>
+          <span class="mapnum">03</span>
+          <span class="maptrack"><i data-map-bar="03"></i></span>
+          <span class="mapname">7~12개월</span>
+          <span class="mapcnt" data-map-count="03">0/3</span>
+        </a>        <a class="mapcol" href="#stage-04">
+          <span class="mapthumb"><img src="stage4.jpg" alt="" width="800" height="999" loading="lazy" decoding="async"></span>
+          <span class="mapnum">04</span>
+          <span class="maptrack"><i data-map-bar="04"></i></span>
+          <span class="mapname">1~3세+</span>
+          <span class="mapcnt" data-map-count="04">0/3</span>
+        </a>
+      </div>
+
+      <ol class="timeline">
+      <li class="stage" id="stage-00" data-stage="00">
+        <span class="node" aria-hidden="true"></span>
+        <header class="stage-head">
+          <figure class="stage-fig">
+            <img src="stage0.jpg" alt="무명천과 분홍 니트 모자, 접은 아기 담요와 젖병을 놓은 아이보리 스튜디오 정물" width="800" height="999" loading="lazy" decoding="async">
+          </figure>
+          <div class="stage-body">
+            <div class="stage-line"><span class="stage-num">00</span><span class="period">D-30 → 출산</span></div>
+            <h3 class="stage-title">출산 준비</h3>
+            <p class="stage-goal">가방은 산모 것부터</p>
+            <div class="stage-prog">
+              <span class="cnt" data-stage-count="00">0 / 3</span>
+              <span class="track"><i data-stage-bar="00"></i></span>
+            </div>
+          </div>
+        </header>
+        <div class="items">
+          <article class="item" data-id="1495710795">
+            <div class="item-top">
+              <span class="idx">01</span>
+              <div class="meta-line"><span class="mk">임신 보습</span><span class="dot">/</span><span class="mk rock">로켓배송</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="아토팜 매터니티 튼살크림 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">아토팜 매터니티 튼살크림</h4>
+            <p class="point">한 가지만 꾸준히. 흡수 빠른 크림</p>
+            <a class="go" href="https://link.coupang.com/a/jrCBCOWjo4" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="item" data-id="9749242692">
+            <div class="item-top">
+              <span class="idx">02</span>
+              <div class="meta-line"><span class="mk">입원 가방</span><span class="dot">/</span><span class="mk rock">로켓배송</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="맘스픽 출산 입원 준비물 8종 세트 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">맘스픽 출산 입원 준비물 8종 세트</h4>
+            <p class="point">산모용 빠뜨리지 않게 세트로</p>
+            <a class="go" href="https://link.coupang.com/a/jm76THFXdk" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="item" data-id="9751791208">
+            <div class="item-top">
+              <span class="idx">03</span>
+              <div class="meta-line"><span class="mk">산후 회복</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="라이프엠디 메쉬 산후 복대 와이드 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">라이프엠디 메쉬 산후 복대 와이드</h4>
+            <p class="point">아랫배 안 누르는 메쉬 타입</p>
+            <a class="go" href="https://link.coupang.com/a/jfI2R9MNpc" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+        </div>
+      </li>
+      <li class="stage" id="stage-01" data-stage="01">
+        <span class="node" aria-hidden="true"></span>
+        <header class="stage-head">
+          <figure class="stage-fig">
+            <img src="stage1.jpg" alt="따뜻한 저녁 빛 아래 놓인 롤 스와들, 젖병, 무명수건, 작은 사기 그릇" width="800" height="999" loading="lazy" decoding="async">
+          </figure>
+          <div class="stage-body">
+            <div class="stage-line"><span class="stage-num">01</span><span class="period">조리원 퇴소 → 100일</span></div>
+            <h3 class="stage-title">0~3개월</h3>
+            <p class="stage-goal">새벽 수유를 버티는 최소한</p>
+            <div class="stage-prog">
+              <span class="cnt" data-stage-count="01">0 / 8</span>
+              <span class="track"><i data-stage-bar="01"></i></span>
+            </div>
+          </div>
+        </header>
+        <div class="items">
+          <article class="item" data-id="9524976913">
+            <div class="item-top">
+              <span class="idx">01</span>
+              <div class="meta-line"><span class="mk">새벽 수유</span><span class="dot">/</span><span class="mk rock">로켓배송</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="리틀그립 뒤집으면 꺼지는 국민 수유등 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">리틀그립 뒤집으면 꺼지는 국민 수유등</h4>
+            <p class="point">뒤집으면 켜지는 새벽 수유등</p>
+            <a class="go" href="https://link.coupang.com/a/jr2PduQHJY" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="item" data-id="7342144886">
+            <div class="item-top">
+              <span class="idx">02</span>
+              <div class="meta-line"><span class="mk">분유 수유</span><span class="dot">/</span><span class="mk rock">로켓배송</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="브라비 스마트 국민 분유포트 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">브라비 스마트 국민 분유포트</h4>
+            <p class="point">40도 보온, 30초 만에 분유</p>
+            <a class="go" href="https://link.coupang.com/a/jr2PgyzYaa" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="item" data-id="9350025772">
+            <div class="item-top">
+              <span class="idx">03</span>
+              <div class="meta-line"><span class="mk">수유 시작</span><span class="dot">/</span><span class="mk rock">로켓배송</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="마더케이 PPSU 신생아 젖병 트윈팩 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">마더케이 PPSU 신생아 젖병 트윈팩</h4>
+            <p class="point">첫 달은 150ml 트윈팩</p>
+            <a class="go" href="https://link.coupang.com/a/jrCSaCsEQS" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="item" data-id="7192104209">
+            <div class="item-top">
+              <span class="idx">04</span>
+              <div class="meta-line"><span class="mk">젖병 위생</span><span class="dot">/</span><span class="mk rock">로켓배송</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="마더케이 디아 젖병 세정제 500ml 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">마더케이 디아 젖병 세정제 500ml</h4>
+            <p class="point">퇴소 날 급히 사는 1순위</p>
+            <a class="go" href="https://link.coupang.com/a/jrtZhXarIq" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="item" data-id="9058284142">
+            <div class="item-top">
+              <span class="idx">05</span>
+              <div class="meta-line"><span class="mk">모로반사</span><span class="dot">/</span><span class="mk rock">로켓배송</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="마티앙쥬 업다운지퍼 스와들 속싸개 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">마티앙쥬 업다운지퍼 스와들 속싸개</h4>
+            <p class="point">아래로도 열리는 업다운 지퍼</p>
+            <a class="go" href="https://link.coupang.com/a/jrHyKWtGq4" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="item" data-id="9687972485">
+            <div class="item-top">
+              <span class="idx">06</span>
+              <div class="meta-line"><span class="mk">밤중 수유</span><span class="dot">/</span><span class="mk rock">로켓배송</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="토트랩 야광 쪽쪽이 + 소독케이스 1단계 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">토트랩 야광 쪽쪽이 + 소독케이스 1단계</h4>
+            <p class="point">밤에도 찾기 쉬운 야광 꼭지</p>
+            <a class="go" href="https://link.coupang.com/a/iTIKKhfiay" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="item" data-id="8589833943">
+            <div class="item-top">
+              <span class="idx">07</span>
+              <div class="meta-line"><span class="mk">아기침대</span><span class="dot">/</span><span class="mk rock">로켓배송</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="아이레빗 논슬립 순면 방수패드 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">아이레빗 논슬립 순면 방수패드</h4>
+            <p class="point">뒤척여도 안 밀리는 논슬립</p>
+            <a class="go" href="https://link.coupang.com/a/jm1zFJh72O" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="item" data-id="9409772324">
+            <div class="item-top">
+              <span class="idx">08</span>
+              <div class="meta-line"><span class="mk">아기 빨래</span><span class="dot">/</span><span class="mk rock">로켓배송</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="도크민 무형광 이중필터 세탁망 6종 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">도크민 무형광 이중필터 세탁망 6종</h4>
+            <p class="point">어른 빨래와 나눠 돌리기</p>
+            <a class="go" href="https://link.coupang.com/a/jm1AkbYtNc" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+        </div>
+      </li>
+      <li class="stage" id="stage-02" data-stage="02">
+        <span class="node" aria-hidden="true"></span>
+        <header class="stage-head">
+          <figure class="stage-fig">
+            <img src="stage2.jpg" alt="실리콘 흡착 그릇과 스푼, 린넨 턱받이, 캔버스 파우치를 놓은 정물" width="800" height="999" loading="lazy" decoding="async">
+          </figure>
+          <div class="stage-body">
+            <div class="stage-line"><span class="stage-num">02</span><span class="period">외출 · 이유식 시작</span></div>
+            <h3 class="stage-title">4~6개월</h3>
+            <p class="stage-goal">외출 수단과 이유식 위생</p>
+            <div class="stage-prog">
+              <span class="cnt" data-stage-count="02">0 / 5</span>
+              <span class="track"><i data-stage-bar="02"></i></span>
+            </div>
+          </div>
+        </header>
+        <div class="items">
+          <article class="item" data-id="9269557342">
+            <div class="item-top">
+              <span class="idx">01</span>
+              <div class="meta-line"><span class="mk">외출 필수</span><span class="dot">/</span><span class="mk rock">로켓배송</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="조이로 JR2 초경량 기내반입 유모차 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">조이로 JR2 초경량 기내반입 유모차</h4>
+            <p class="point">가볍게 접히는 기내반입용</p>
+            <a class="go" href="https://link.coupang.com/a/jr2PjCVAUm" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="item" data-id="9726346938">
+            <div class="item-top">
+              <span class="idx">02</span>
+              <div class="meta-line"><span class="mk">유모차 외출</span><span class="dot">/</span><span class="mk rock">로켓배송</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="봉봉하니 유모차 방풍 방한커버 EVA 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">봉봉하니 유모차 방풍 방한커버 EVA</h4>
+            <p class="point">실내에서 1초에 벗기는 U지퍼</p>
+            <a class="go" href="https://link.coupang.com/a/jrSFdwDXZk" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="item" data-id="8589979143">
+            <div class="item-top">
+              <span class="idx">03</span>
+              <div class="meta-line"><span class="mk">이유식 위생</span><span class="dot">/</span><span class="mk rock">로켓배송</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="글라스락 베이비 TPU 도마 3P 세트 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">글라스락 베이비 TPU 도마 3P 세트</h4>
+            <p class="point">이유식 도마는 따로 쓰기</p>
+            <a class="go" href="https://link.coupang.com/a/jrpAPQiCrY" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="item" data-id="9700552467">
+            <div class="item-top">
+              <span class="idx">04</span>
+              <div class="meta-line"><span class="mk">이유식 소분</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="밀폐 이유식 보관용기 4개입 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">밀폐 이유식 보관용기 4개입</h4>
+            <p class="point">냄새 안 배는 밀폐용기</p>
+            <a class="go" href="https://link.coupang.com/a/jncOymcaIu" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="item" data-id="9838094366">
+            <div class="item-top">
+              <span class="idx">05</span>
+              <div class="meta-line"><span class="mk">아기방 습도</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="한경희 4L 통세척 상부급수 가습기 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">한경희 4L 통세척 상부급수 가습기</h4>
+            <p class="point">통째로 씻는 상부급수 가습기</p>
+            <a class="go" href="https://link.coupang.com/a/jcEbcfdfSm" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+        </div>
+      </li>
+      <li class="stage" id="stage-03" data-stage="03">
+        <span class="node" aria-hidden="true"></span>
+        <header class="stage-head">
+          <figure class="stage-fig">
+            <img src="stage3.jpg" alt="실리콘 빨대컵, 나무 식판, 무지개 링 스태커, 실리콘 턱받이 정물" width="800" height="999" loading="lazy" decoding="async">
+          </figure>
+          <div class="stage-body">
+            <div class="stage-line"><span class="stage-num">03</span><span class="period">앉기 · 자기주도 시작</span></div>
+            <h3 class="stage-title">7~12개월</h3>
+            <p class="stage-goal">빨대컵 · 식탁 의자 · 수면 의식</p>
+            <div class="stage-prog">
+              <span class="cnt" data-stage-count="03">0 / 3</span>
+              <span class="track"><i data-stage-bar="03"></i></span>
+            </div>
+          </div>
+        </header>
+        <div class="items">
+          <article class="item" data-id="8519740611">
+            <div class="item-top">
+              <span class="idx">01</span>
+              <div class="meta-line"><span class="mk">빨대컵 연습</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="더블하트 추빨대 핸들세트 240ml 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">더블하트 추빨대 핸들세트 240ml</h4>
+            <p class="point">무게추 달려 어느 각도로도</p>
+            <a class="go" href="https://link.coupang.com/a/jqNYwEoAh2" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="item" data-id="8750573612">
+            <div class="item-top">
+              <span class="idx">02</span>
+              <div class="meta-line"><span class="mk">식탁 의자</span><span class="dot">/</span><span class="mk rock">로켓배송</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="라이프업 2-way 아기 식탁 하이체어 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">라이프업 2-way 아기 식탁 하이체어</h4>
+            <p class="point">식탁에 붙이는 2-way 의자</p>
+            <a class="go" href="https://link.coupang.com/a/jrHyQ1qZaK" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="item" data-id="8717757835">
+            <div class="item-top">
+              <span class="idx">03</span>
+              <div class="meta-line"><span class="mk">수면 의식</span><span class="dot">/</span><span class="mk rock">로켓배송</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="YOPENCE 물결 무선 16색 수면 무드등 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">YOPENCE 물결 무선 16색 수면 무드등</h4>
+            <p class="point">잠 30분 전, 큰 불 대신</p>
+            <a class="go" href="https://link.coupang.com/a/iRGKWM4Rps" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+        </div>
+      </li>
+      <li class="stage" id="stage-04" data-stage="04">
+        <span class="node" aria-hidden="true"></span>
+        <header class="stage-head">
+          <figure class="stage-fig">
+            <img src="stage4.jpg" alt="캔버스 백팩과 아기 캔버스 신발, 나무 수저 세트, 도시락통 정물" width="800" height="999" loading="lazy" decoding="async">
+          </figure>
+          <div class="stage-body">
+            <div class="stage-line"><span class="stage-num">04</span><span class="period">유아식 · 어린이집</span></div>
+            <h3 class="stage-title">1~3세+</h3>
+            <p class="stage-goal">스스로 먹고 등원하는 습관</p>
+            <div class="stage-prog">
+              <span class="cnt" data-stage-count="04">0 / 3</span>
+              <span class="track"><i data-stage-bar="04"></i></span>
+            </div>
+          </div>
+        </header>
+        <div class="items">
+          <article class="item" data-id="9131761738">
+            <div class="item-top">
+              <span class="idx">01</span>
+              <div class="meta-line"><span class="mk">실내 놀이</span><span class="dot">/</span><span class="mk rock">로켓배송</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="콜콜러브 KC인증 접이식 놀이텐트 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">콜콜러브 KC인증 접이식 놀이텐트</h4>
+            <p class="point">접어 세우는 아이 아지트</p>
+            <a class="go" href="https://link.coupang.com/a/iSRV8OOHZI" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="item" data-id="8708581077">
+            <div class="item-top">
+              <span class="idx">02</span>
+              <div class="meta-line"><span class="mk">유아식 식판</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="아띠래빗 국내제조 5구 에코젠 식판 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">아띠래빗 국내제조 5구 에코젠 식판</h4>
+            <p class="point">가볍고 안 깨지는 에코젠</p>
+            <a class="go" href="https://link.coupang.com/a/jm77SXsCv6" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="item" data-id="172058172">
+            <div class="item-top">
+              <span class="idx">03</span>
+              <div class="meta-line"><span class="mk">어린이집 준비</span></div>
+              <button class="tick" type="button" aria-pressed="false" aria-label="네임코코 방수 네임스티커 실속 패키지 챙김 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>
+            </div>
+            <h4 class="item-title">네임코코 방수 네임스티커 실속 패키지</h4>
+            <p class="point">입소 첫 주에 금방 동나요</p>
+            <a class="go" href="https://link.coupang.com/a/jqA3onei6K" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </article>
+        </div>
+      </li>
+      </ol>
+
+      <aside class="memo">
+        <span class="eyebrow">EDITORS' NOTE</span>
+        <h3>둘째까지 키우고 남은 셋</h3>
+        <ol>
+          <li><b>미리 다 사지 않기.</b> 아기 체질을 보고 늦게 사도 됩니다.</li>
+          <li><b>산모 것부터.</b> 수유등·산모패드·복대가 먼저입니다.</li>
+          <li><b>소모품은 다 쓰고.</b> 쟁여두면 집만 어수선해집니다.</li>
+        </ol>
+      </aside>
+    </section>
+
+    <!-- ② 시즌·핫템 -->
+    <section class="view" data-viewpane="season" hidden>
+      <div class="season-hero">
+        <img src="season.jpg" alt="아이보리 배경 위에 놓인 색지로 싼 사탕 세 알과 아기 양말" width="1100" height="825">
+        <div class="ov">
+          <span class="eyebrow">SEASON · HOT ITEMS</span>
+          <h2>이번 주 새로<br>들어온 것</h2>
+        </div>
+      </div>
+      <div class="saved">
+        <span>북마크</span>
+        <span class="pcount" id="pickedCount">0 / 7</span>
+      </div>
+
+      <div class="grp">
+        <h3 class="grp-head">하리보 크리스마스 신상 3종</h3>
+        <div class="rows">
+        <article class="srow" data-pick="7720888054">
+          <span class="idx">01</span>
+          <div class="sbody">
+            <div class="meta-line"><span class="mk">신상</span><span class="dot">/</span><span class="mk rock">민트초코</span></div>
+            <h4 class="item-title">하리보 민트초코 트라움</h4>
+            <p class="point">민트초코 신상, 선물도 무난</p>
+            <a class="go" href="https://link.coupang.com/a/juQ5foajMO" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <button class="save" type="button" aria-pressed="false" aria-label="하리보 민트초코 트라움 저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4.5h11v15l-5.5-4-5.5 4z"/></svg></button>
+        </article>
+        <article class="srow" data-pick="7881097378">
+          <span class="idx">02</span>
+          <div class="sbody">
+            <div class="meta-line"><span class="mk">신상</span><span class="dot">/</span><span class="mk rock">크리스마스</span></div>
+            <h4 class="item-title">하리보 펄볼 크리스마스 펄쿠겔</h4>
+            <p class="point">트리 장식·파티 간식으로</p>
+            <a class="go" href="https://link.coupang.com/a/juQ5gVYdeC" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <button class="save" type="button" aria-pressed="false" aria-label="하리보 펄볼 크리스마스 펄쿠겔 저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4.5h11v15l-5.5-4-5.5 4z"/></svg></button>
+        </article>
+        <article class="srow" data-pick="7881097290">
+          <span class="idx">03</span>
+          <div class="sbody">
+            <div class="meta-line"><span class="mk">신상</span><span class="dot">/</span><span class="mk rock">선물용</span></div>
+            <h4 class="item-title">하리보 메리 크리스마스 젤리</h4>
+            <p class="point">산타·트리 모양 젤리</p>
+            <a class="go" href="https://link.coupang.com/a/juQ5iRuZhY" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <button class="save" type="button" aria-pressed="false" aria-label="하리보 메리 크리스마스 젤리 저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4.5h11v15l-5.5-4-5.5 4z"/></svg></button>
+        </article>
+        </div>
+      </div>
+      <div class="grp">
+        <h3 class="grp-head">12/14 실제 전환 상위 4</h3>
+        <div class="rows">
+        <article class="srow" data-pick="9726386596">
+          <span class="idx">01</span>
+          <div class="sbody">
+            <div class="meta-line"><span class="mk">실내놀이</span></div>
+            <h4 class="item-title">리틀어바웃 워셔블 빅 도트물감 8종</h4>
+            <p class="point">물로 지워지는 겨울 실내놀이</p>
+            <a class="go" href="https://link.coupang.com/a/iSdw7ipDS8" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <button class="save" type="button" aria-pressed="false" aria-label="리틀어바웃 워셔블 빅 도트물감 8종 저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4.5h11v15l-5.5-4-5.5 4z"/></svg></button>
+        </article>
+        <article class="srow" data-pick="1972800626">
+          <span class="idx">02</span>
+          <div class="sbody">
+            <div class="meta-line"><span class="mk">겨울 기본템</span></div>
+            <h4 class="item-title">유니프랜드 히트 발열 9부 실내복</h4>
+            <p class="point">하루 두 번 갈아입는 여벌</p>
+            <a class="go" href="https://link.coupang.com/a/iN748T3Hj2" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <button class="save" type="button" aria-pressed="false" aria-label="유니프랜드 히트 발열 9부 실내복 저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4.5h11v15l-5.5-4-5.5 4z"/></svg></button>
+        </article>
+        <article class="srow" data-pick="5274151519">
+          <span class="idx">03</span>
+          <div class="sbody">
+            <div class="meta-line"><span class="mk">소모품</span></div>
+            <h4 class="item-title">마더케이 멸균 구강티슈 30p</h4>
+            <p class="point">이앓이·첫니 시기 소모품</p>
+            <a class="go" href="https://link.coupang.com/a/jqA6K83DRA" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <button class="save" type="button" aria-pressed="false" aria-label="마더케이 멸균 구강티슈 30p 저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4.5h11v15l-5.5-4-5.5 4z"/></svg></button>
+        </article>
+        <article class="srow" data-pick="8541484890">
+          <span class="idx">04</span>
+          <div class="sbody">
+            <div class="meta-line"><span class="mk">촉감놀이</span></div>
+            <h4 class="item-title">아띠래빗 도넛 촉감완구</h4>
+            <p class="point">돌 전후 촉감놀이, 선물용</p>
+            <a class="go" href="https://link.coupang.com/a/i9hPFKxfky" target="_blank" rel="noopener"><span>쿠팡에서 보기</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <button class="save" type="button" aria-pressed="false" aria-label="아띠래빗 도넛 촉감완구 저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4.5h11v15l-5.5-4-5.5 4z"/></svg></button>
+        </article>
+        </div>
+      </div>
+
+      <p class="season-note">가격과 재고는 그날그날 달라 숫자로 적지 않았습니다. 링크를 누르면 그때 쿠팡 기준 가격과 후기를 볼 수 있어요.</p>
+    </section>
+
+    <!-- ③ 상황별 체크리스트 -->
+    <section class="view" data-viewpane="lists" hidden>
+      <div class="view-head">
+        <span class="eyebrow">SITUATION CHECKLISTS</span>
+        <h2>상황별 준비물</h2>
+        <p>급할 때만 필요한 세 가지. 누른 항목은 저장됩니다.</p>
+      </div>
+      <section class="cl-block" data-list="ec">
+        <header class="cl-head">
+          <div class="cl-top"><span class="eyebrow">LIST 01</span><span class="cnt" data-count="ec">0 / 12</span></div>
+          <h3 class="cl-title">어린이집 준비물</h3>
+          <p class="cl-desc">입소 첫 주에 급하게 사는 것부터.</p>
+          <span class="track wide"><i data-list-bar="ec"></i></span>
+        </header>
+        <ul class="cl-list">
+          <li><button class="cl-row" type="button" data-key="chk_ec_01" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">여벌옷 2벌 (상의·하의)</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_ec_02" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">실내복 2벌</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_ec_03" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">물통 (이름 표기)</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_ec_04" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">낮잠이불 세트</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_ec_05" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">기저귀 또는 팬티 5장</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_ec_06" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">물티슈 1팩</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_ec_07" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">손수건 3장</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_ec_08" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">네임스티커 (소형 다량)</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_ec_09" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">실내화</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_ec_10" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">가방 (보조가방 포함)</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_ec_11" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">양치컵·칫솔</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_ec_12" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">여분 양말</span></button></li>
+        </ul>
+      </section>
+      <section class="cl-block" data-list="win">
+        <header class="cl-head">
+          <div class="cl-top"><span class="eyebrow">LIST 02</span><span class="cnt" data-count="win">0 / 10</span></div>
+          <h3 class="cl-title">겨울 외출템</h3>
+          <p class="cl-desc">겉옷과 안감을 나눠 챙기면 벗기기 쉽습니다.</p>
+          <span class="track wide"><i data-list-bar="win"></i></span>
+        </header>
+        <ul class="cl-list">
+          <li><button class="cl-row" type="button" data-key="chk_win_01" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">패딩 점퍼</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_win_02" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">기모 내복 상하</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_win_03" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">방한 모자 (귀 덮개)</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_win_04" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">목 워머</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_win_05" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">장갑 (벙어리)</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_win_06" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">방한 부츠</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_win_07" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">유모차 방한커버</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_win_08" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">유모차 담요</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_win_09" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">보온 물통</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_win_10" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">핫팩 (아이 손 닿지 않게 주머니에)</span></button></li>
+        </ul>
+      </section>
+      <section class="cl-block" data-list="med">
+        <header class="cl-head">
+          <div class="cl-top"><span class="eyebrow">LIST 03</span><span class="cnt" data-count="med">0 / 10</span></div>
+          <h3 class="cl-title">아기 비상약</h3>
+          <p class="cl-desc">밤에 열이 날 때 한곳에 모아둘 것.</p>
+          <span class="track wide"><i data-list-bar="med"></i></span>
+        </header>
+        <ul class="cl-list">
+          <li><button class="cl-row" type="button" data-key="chk_med_01" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">체온계 (귀·이마)</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_med_02" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">해열 시럽 (소아과 상담 후)</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_med_03" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">콧물 흡입기</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_med_04" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">생리식염수 (코 세척)</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_med_05" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">습윤 밴드·멸균 거즈</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_med_06" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">기저귀 발진 연고</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_med_07" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">전해질 보충 음료</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_med_08" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">유산균 (소아과 상담 후)</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_med_09" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">저자극 보습제</span></button></li>
+          <li><button class="cl-row" type="button" data-key="chk_med_10" aria-pressed="false"><span class="cb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="cl-name">투약 메모 (먹인 시간·용량)</span></button></li>
+        </ul>
+        <p class="cl-warn">약 이름·용량은 아이 나이·체중에 따라 다릅니다. 소아청소년과 상담 후 준비하고, 먹인 시간·용량은 메모해 두세요.</p>
+      </section>
+    </section>
+
+  </main>
+
+  <section class="extra">
+    <span class="eyebrow">MORE FROM WISECHOICE</span>
+    <h3>애 둘 재우고 틈틈이 만든 정리표</h3>
+    <a class="xrow" href="https://drive.google.com/file/d/15GnchDnWt_qHQT-Ud8Nd23QKXjfJ17Zq/view?usp=sharing" target="_blank" rel="noopener">
+      <span class="xt">육아맘 하루 15분 정리 루틴 7선
+        <span class="xs">무료 PDF</span>
+      </span>
+      <svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="xrow" href="https://kmong.com/gig/875052" target="_blank" rel="noopener">
+      <span class="xt">폰 15분으로 부수입 만들기 가이드
+        <span class="xs">크몽</span>
+      </span>
+      <svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+    </a>
+  </section>
+
+  <section class="invite">
+    <span class="eyebrow">PICKLE</span>
+    <h3>이런 정리, 피클이 대신</h3>
+    <p>육아 기록·장보기·일정 정리를 폰 속 비서에게.<br>초대 코드 <code>CPB7SD</code></p>
+    <a class="invite-btn" href="https://pickle.com/join" target="_blank" rel="noopener">피클 시작하기<svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  </section>
+
+  <div class="ftc-bottom">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 링크를 통해 구매하셔도 추가 비용은 발생하지 않으며, 가격과 재고는 쿠팡 실시간 기준입니다.
+  </div>
+
+  <footer>
+    WISECHOICE · THREADS @wisechoice_archive
+  </footer>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="sheet-in">
+    <div class="sheet-head">
+      <span class="eyebrow">SAVE · SHARE</span>
+      <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <p id="sheetHint"></p>
+    <div class="urlbox" id="sheetUrl" hidden></div>
+  </div>
+</div>
+
+<div class="dock">
+  <div class="dock-in">
+    <button class="dock-main" id="shareDock" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4M8 7.5L12 3.5l4 4"/><path d="M5 13.5v5.5h14v-5.5"/></svg>이 페이지 저장·공유</button>
+    <button class="dock-top" id="topBtn" type="button" aria-label="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var LS = window.localStorage;
+  var get = function(k){ try { return LS.getItem(k); } catch(e){ return null; } };
+  var set = function(k,v){ try { LS.setItem(k,v); } catch(e){} };
+  var on = function(k){ return get(k) === '1'; };
+
+  var items   = [].slice.call(document.querySelectorAll('.item[data-id]'));
+  var stages  = [].slice.call(document.querySelectorAll('.stage'));
+  var picks   = [].slice.call(document.querySelectorAll('.srow[data-pick]'));
+  var clRows  = [].slice.call(document.querySelectorAll('.cl-row[data-key]'));
+  var progFill= document.getElementById('progFill');
+  var progTxt = document.getElementById('progTxt');
+  var pickTxt = document.getElementById('pickedCount');
+  var TOTAL   = items.length;
+
+  function refresh(){
+    var done = 0;
+    items.forEach(function(el){
+      var s = on('item_' + el.dataset.id);
+      el.classList.toggle('on', s);
+      el.querySelector('.tick').setAttribute('aria-pressed', s ? 'true' : 'false');
+      if (s) done++;
+    });
+    var pct = TOTAL ? Math.round(done / TOTAL * 100) : 0;
+    progFill.style.width = pct + '%';
+    progTxt.textContent = String(done).padStart(2,'0');
+
+    stages.forEach(function(st){
+      var n = st.dataset.stage;
+      var list = st.querySelectorAll('.item');
+      var c = 0;
+      list.forEach(function(it){ if (it.classList.contains('on')) c++; });
+      st.querySelector('[data-stage-count="' + n + '"]').textContent = c + ' / ' + list.length;
+      st.querySelector('[data-stage-bar="' + n + '"]').style.width = (list.length ? Math.round(c/list.length*100) : 0) + '%';
+      var mc = document.querySelector('[data-map-count="' + n + '"]');
+      var mb = document.querySelector('[data-map-bar="' + n + '"]');
+      if (mc) mc.textContent = c + '/' + list.length;
+      if (mb) mb.style.height = (list.length ? Math.round(c/list.length*100) : 0) + '%';
+      st.classList.toggle('done', c === list.length && list.length > 0);
+      st.classList.toggle('part', c > 0 && c < list.length);
+    });
+
+    var p = 0;
+    picks.forEach(function(el){
+      var s = on('picks_' + el.dataset.pick);
+      el.classList.toggle('picked', s);
+      el.querySelector('.save').setAttribute('aria-pressed', s ? 'true' : 'false');
+      if (s) p++;
+    });
+    if (pickTxt) pickTxt.textContent = p + ' / ' + picks.length;
+
+    [].slice.call(document.querySelectorAll('.cl-block')).forEach(function(block){
+      var k = block.dataset.list;
+      var rows = block.querySelectorAll('.cl-row');
+      var c = 0;
+      rows.forEach(function(r){ var d = on(r.dataset.key); r.classList.toggle('done', d); if (d) c++; });
+      block.querySelector('[data-count="' + k + '"]').textContent = c + ' / ' + rows.length;
+      block.querySelector('[data-list-bar="' + k + '"]').style.width = Math.round(c/rows.length*100) + '%';
+    });
+  }
+
+  items.forEach(function(el){
+    el.querySelector('.tick').addEventListener('click', function(){
+      var key = 'item_' + el.dataset.id;
+      set(key, on(key) ? '0' : '1');
+      refresh();
+    });
+  });
+
+  picks.forEach(function(el){
+    el.querySelector('.save').addEventListener('click', function(){
+      var key = 'picks_' + el.dataset.pick;
+      set(key, on(key) ? '0' : '1');
+      refresh();
+    });
+  });
+
+  clRows.forEach(function(r){
+    r.addEventListener('click', function(){
+      var key = r.dataset.key;
+      set(key, on(key) ? '0' : '1');
+      refresh();
+    });
+  });
+
+  /* 뷰 전환 */
+  var switchNav = document.getElementById('switch');
+  var panes = [].slice.call(document.querySelectorAll('[data-viewpane]'));
+  function setView(v, scroll){
+    document.querySelectorAll('.sw').forEach(function(b){ b.classList.toggle('on', b.dataset.view === v); });
+    panes.forEach(function(p){ p.hidden = p.dataset.viewpane !== v; });
+    try { sessionStorage.setItem('hub_view', v); } catch(e){}
+    if (scroll) {
+      var y = switchNav.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo({ top: Math.max(0, y - 1), behavior: 'smooth' });
+    }
+  }
+  document.querySelectorAll('.sw').forEach(function(b){
+    b.addEventListener('click', function(){ setView(b.dataset.view, true); });
+  });
+  var saved = null;
+  try { saved = sessionStorage.getItem('hub_view'); } catch(e){}
+  setView(saved && ['roadmap','season','lists'].indexOf(saved) >= 0 ? saved : 'roadmap', false);
+
+  /* 지도에서 단계로 이동 */
+  document.querySelectorAll('.mapcol').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var t = document.querySelector(a.getAttribute('href'));
+      if (!t) return;
+      var y = t.getBoundingClientRect().top + window.pageYOffset - 52;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
+  });
+
+  /* 토스트 */
+  var toastEl = document.getElementById('toast'), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 4200);
+  }
+
+  /* 공유 시트 */
+  var sheet = document.getElementById('sheet');
+  var sheetHint = document.getElementById('sheetHint');
+  var sheetUrl = document.getElementById('sheetUrl');
+  function openSheet(url, hint){
+    sheetHint.textContent = hint;
+    if (url) { sheetUrl.textContent = url; sheetUrl.hidden = false; }
+    else { sheetUrl.hidden = true; }
+    sheet.classList.add('open');
+  }
+  document.getElementById('sheetClose').addEventListener('click', function(){
+    sheet.classList.remove('open');
+  });
+
+  async function share(){
+    var url = window.location.href;
+    var isWeb = /^https?:/i.test(url);
+    if (isWeb && navigator.share) {
+      try {
+        await navigator.share({
+          title: document.title,
+          text: '출산~3세 육아템 로드맵과 이번 주 시즌 핫템을 한 장으로 정리했어요.',
+          url: url
+        });
+        toast("공유창에서 카톡 '나와의 채팅'을 고르면 저장돼요");
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    if (isWeb) {
+      openSheet(url, "아래 주소를 길게 눌러 복사한 뒤, 카톡 '나와의 채팅'에 붙여넣어 두세요.");
+      return;
+    }
+    openSheet('', "지금은 앱 안에서 열려 있어 카톡으로 보낼 주소가 없어요. 오른쪽 위 ⋯ → 공유에서 '보기 전용 링크'를 켜면 웹 주소가 생깁니다. 이 앱 안에서는 아래 탭 목록에 그대로 남아 있어요.");
+  }
+  document.getElementById('shareTop').addEventListener('click', share);
+  document.getElementById('shareDock').addEventListener('click', share);
+  document.getElementById('topBtn').addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
