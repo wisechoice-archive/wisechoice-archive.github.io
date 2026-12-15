@@ -1,0 +1,3160 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EDEDE8">
+<title>알루틴 — 영양제 루틴 타임라인</title>
+<style>
+/* ============================================================
+   ALRUTIN — editorial apothecary system
+   ============================================================ */
+:root{
+  --bg:#EDEDE8; --bg-deep:#E4E2D9;
+  --surface:#FBFAF6; --surface-2:#F3F2EB; --raised:#FFFFFF;
+  --ink:#141821; --ink-2:#3A4152; --muted:#6F7688;
+  --line:#E2E0D6; --line-2:#CFCDC1;
+  --navy:#1E3A5F; --navy-soft:#EAEFF6; --amber:#A8792F; --amber-soft:#F5EAD6;
+  --danger:#A83A2C; --danger-soft:#FAE5E0;
+  --s-fasting:#6C79AC; --s-morning:#C8962B; --s-noon:#4B93C9;
+  --s-afternoon:#BE7259; --s-evening:#C8603A; --s-night:#3B3562;
+  --shadow-sm:0 1px 1px rgba(20,24,32,.03), 0 2px 6px rgba(20,24,32,.035);
+  --shadow:0 2px 4px rgba(20,24,32,.03), 0 16px 32px -18px rgba(20,24,32,.18);
+  --shadow-lg:0 24px 64px -20px rgba(12,16,24,.42);
+  --font-sans:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-serif:Hahmlet,"Nanum Myeongjo","Apple SD Gothic Neo",serif;
+  --font-display:"Bodoni Moda","Didot","Times New Roman",serif;
+  --font-num:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1116; --bg-deep:#090B0F;
+    --surface:#171A21; --surface-2:#1C2029; --raised:#20242E;
+    --ink:#ECEFF4; --ink-2:#C4CAD6; --muted:#8D94A4;
+    --line:#262B36; --line-2:#343A48;
+    --navy:#88ABDB; --navy-soft:#1E2A3C; --amber:#D9AF68; --amber-soft:#332818;
+    --danger:#E2978A; --danger-soft:#3B2420;
+    --s-fasting:#9AA6D8; --s-morning:#E5C071; --s-noon:#7FC0EA;
+    --s-afternoon:#DFA491; --s-evening:#EC8A63; --s-night:#9E97D4;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+    --shadow:0 2px 6px rgba(0,0,0,.28), 0 18px 40px -22px rgba(0,0,0,.7);
+    --shadow-lg:0 24px 64px -18px rgba(0,0,0,.72);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1116; --bg-deep:#090B0F;
+  --surface:#171A21; --surface-2:#1C2029; --raised:#20242E;
+  --ink:#ECEFF4; --ink-2:#C4CAD6; --muted:#8D94A4;
+  --line:#262B36; --line-2:#343A48;
+  --navy:#88ABDB; --navy-soft:#1E2A3C; --amber:#D9AF68; --amber-soft:#332818;
+  --danger:#E2978A; --danger-soft:#3B2420;
+  --s-fasting:#9AA6D8; --s-morning:#E5C071; --s-noon:#7FC0EA;
+  --s-afternoon:#DFA491; --s-evening:#EC8A63; --s-night:#9E97D4;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+  --shadow:0 2px 6px rgba(0,0,0,.28), 0 18px 40px -22px rgba(0,0,0,.7);
+  --shadow-lg:0 24px 64px -18px rgba(0,0,0,.72);
+}
+
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--bg-deep)}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-sans);font-size:15px;line-height:1.6;letter-spacing:-.005em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+body.sheet-open{overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:left}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+img{max-width:100%}
+svg{display:block;width:18px;height:18px;flex-shrink:0}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:8px}
+::selection{background:var(--amber-soft);color:var(--ink)}
+
+.app{position:relative;max-width:100%}
+@media(min-width:860px){
+  .app{max-width:780px;margin:0 auto;background:var(--bg);min-height:100vh;
+       box-shadow:0 0 0 1px var(--line), 0 60px 120px -60px rgba(12,16,24,.5)}
+}
+.shell{max-width:640px;margin:0 auto;padding:0 20px}
+@media(min-width:860px){ .shell{max-width:700px;padding:0 34px} }
+
+/* ---------- type utilities ---------- */
+.mono{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.kicker{
+  font-family:var(--font-num);font-size:9px;font-weight:500;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted);
+}
+.kicker.amber{color:var(--amber)}
+.serif{font-family:var(--font-serif)}
+.display{font-family:var(--font-display)}
+.screen{padding:20px 0 12px}
+.screen.enter{animation:screenIn .34s cubic-bezier(.16,1,.3,1)}
+@keyframes screenIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb,var(--bg) 84%,transparent);
+  backdrop-filter:saturate(160%) blur(18px);-webkit-backdrop-filter:saturate(160%) blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{
+  width:27px;height:27px;border-radius:9px;flex-shrink:0;position:relative;display:grid;place-items:center;
+  background:linear-gradient(150deg,#28496F,#16304F);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 2px 6px -2px rgba(22,48,79,.7);
+}
+.brand-mark::after{content:"";width:11px;height:4.6px;border-radius:3px;background:linear-gradient(90deg,#D8AE68,#A8792F);transform:rotate(-32deg)}
+.brand-txt{display:flex;flex-direction:column;line-height:1}
+.brand-txt b{font-family:var(--font-display);font-size:16.5px;font-weight:500;letter-spacing:.24em;color:var(--ink)}
+.brand-txt small{font-family:var(--font-num);font-size:7.5px;letter-spacing:.14em;color:var(--muted);margin-top:5px}
+.icon-btn{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;color:var(--ink-2);transition:background .18s,color .18s,transform .18s;
+}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:16px;height:16px}
+
+/* ---------- emblem / slot marks ---------- */
+.emb{
+  width:34px;height:34px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--c) 10%,transparent);
+  border:1px solid color-mix(in srgb,var(--c) 17%,transparent);
+  color:color-mix(in srgb,var(--c) 92%,var(--ink));
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1);
+}
+.emb svg{width:19px;height:19px;stroke-width:1.35}
+.emb-sm{width:27px;height:27px;border-radius:8px}
+.emb-sm svg{width:15px;height:15px}
+.emb-xs{width:17px;height:17px;border-radius:50%;border-color:transparent;background:color-mix(in srgb,var(--c) 16%,transparent)}
+.emb-xs svg{width:11px;height:11px;stroke-width:1.5}
+.slot-badge{
+  width:32px;height:32px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
+  color:var(--slot);background:color-mix(in srgb,var(--slot) 9%,transparent);
+  border:1px solid color-mix(in srgb,var(--slot) 18%,transparent);
+}
+.slot-badge svg{width:18px;height:18px;stroke-width:1.4}
+
+/* ---------- tags ---------- */
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;border-radius:5px;padding:2px 6px;line-height:1.6;white-space:nowrap;letter-spacing:.01em}
+.tag.strong{color:var(--navy);background:var(--navy-soft)}
+.tag.mid{color:#5C6432;background:#EEF0DB}
+.tag.low{color:var(--amber);background:var(--amber-soft)}
+:root[data-theme="dark"] .tag.mid{color:#C6CE92;background:#2A2D1F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag.mid{color:#C6CE92;background:#2A2D1F}}
+.tag.ghost{color:var(--muted);background:transparent;border:1px solid var(--line);font-weight:600}
+
+/* ---------- buttons ---------- */
+.btn-primary{
+  width:100%;height:54px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(170deg,#264A73,#18324F);color:#fff;
+  font-size:14px;font-weight:700;letter-spacing:-.01em;
+  box-shadow:0 12px 28px -16px rgba(24,50,79,.9), inset 0 1px 0 rgba(255,255,255,.14);
+  transition:transform .18s,box-shadow .18s;
+}
+.btn-primary:active{transform:scale(.99)}
+.btn-primary:disabled{background:var(--line-2);color:var(--surface);box-shadow:none;opacity:.9}
+.btn-ghost{
+  width:100%;height:46px;display:grid;place-items:center;border-radius:12px;
+  font-size:12.5px;font-weight:600;color:var(--ink-2);margin-top:8px;
+}
+.linkish{font-size:10.5px;color:var(--ink-2);font-weight:650;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
+.ghostish{font-size:10.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.mini-btn{
+  flex-shrink:0;padding:6px 11px;border-radius:8px;border:1px solid var(--line);
+  background:var(--surface);font-size:10px;font-weight:700;color:var(--ink-2);
+}
+.confirm-inline{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;color:var(--danger);font-weight:700}
+.confirm-inline button{border-radius:6px;padding:3px 8px;font-size:10.5px;font-weight:700}
+.confirm-inline .yes{background:var(--danger);color:#fff}
+.confirm-inline .no{background:var(--surface-2);color:var(--ink-2)}
+
+/* ============================================================
+   WELCOME
+   ============================================================ */
+.welcome{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;background:var(--bg)}
+.w-hero{position:relative;height:44vh;min-height:290px;max-height:420px;overflow:hidden;border-radius:0 0 26px 26px;background:var(--surface-2)}
+.w-hero img{width:100%;height:100%;object-fit:cover;object-position:52% 44%;display:block}
+.w-hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(10,14,22,.46),rgba(10,14,22,.08) 34%,transparent 58%);
+}
+.w-top{
+  position:absolute;left:0;right:0;top:0;z-index:2;
+  display:flex;align-items:flex-start;justify-content:space-between;
+  padding:calc(env(safe-area-inset-top) + 20px) 22px 0;
+}
+.w-brand{display:flex;align-items:center;gap:11px;color:#fff}
+.w-brand .brand-mark{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.34);backdrop-filter:blur(4px)}
+.w-brand b{display:block;font-family:var(--font-display);font-size:17px;font-weight:500;letter-spacing:.24em}
+.w-brand small{display:block;font-family:var(--font-num);font-size:7.5px;letter-spacing:.16em;opacity:.82;margin-top:5px}
+.w-top .icon-btn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.26);color:#fff;backdrop-filter:blur(6px)}
+
+.w-body{padding:24px 22px 0;flex:1;display:flex;flex-direction:column}
+.w-title{font-family:var(--font-serif);font-size:27px;line-height:1.44;font-weight:600;letter-spacing:-.025em;margin-top:12px;color:var(--ink)}
+.w-title em{font-style:normal;color:var(--navy);display:inline-block}
+.w-copy{font-size:12.7px;line-height:1.82;color:var(--muted);margin-top:14px;max-width:370px;letter-spacing:-.005em}
+.w-values{
+  display:grid;grid-template-columns:1fr 1fr;margin-top:24px;
+  border-top:1px solid var(--line);border-left:1px solid var(--line);
+}
+.w-value{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 12px 14px}
+.w-value i{font-style:normal;font-family:var(--font-num);font-size:8.5px;letter-spacing:.14em;color:var(--amber)}
+.w-value b{display:block;font-size:12px;font-weight:700;margin-top:6px;letter-spacing:-.01em;color:var(--ink)}
+.w-value span{display:block;font-size:10px;color:var(--muted);margin-top:3px;line-height:1.55}
+.w-foot{margin-top:auto;padding:26px 22px calc(26px + env(safe-area-inset-bottom))}
+.w-legal{font-size:9.5px;color:var(--muted);line-height:1.75;text-align:center;margin-top:16px;letter-spacing:.01em}
+.w-legal b{font-family:var(--font-num);font-weight:500;letter-spacing:.16em;display:block;margin-top:7px;color:var(--ink-2)}
+
+/* ============================================================
+   ONBOARDING / ADV ANCED
+   ============================================================ */
+.ob{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 20px) 22px calc(24px + env(safe-area-inset-bottom))}
+.ob-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}
+.dots{display:flex;gap:6px;flex:1;max-width:190px;align-items:center}
+.dots i{flex:1;height:2px;border-radius:2px;background:var(--line)}
+.dots i.on{background:var(--navy)}
+.back-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-2);background:var(--surface)}
+.back-btn svg{width:16px;height:16px}
+.ob h2{font-family:var(--font-serif);font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1.46}
+.ob .hint{font-size:11.5px;color:var(--muted);margin-top:9px;line-height:1.7}
+.opt-list{display:flex;flex-direction:column;gap:7px;margin-top:22px}
+.opt{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:15px 15px;border-radius:13px;border:1px solid var(--line);background:var(--surface);
+  font-size:13.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em;
+  transition:border-color .18s,background .18s,transform .16s;
+}
+.opt:active{transform:scale(.988)}
+.opt[aria-pressed="true"]{border-color:color-mix(in srgb,var(--navy) 55%,transparent);background:var(--navy-soft)}
+.opt .mk{width:16px;height:16px;border-radius:50%;border:1.4px solid var(--line-2);flex-shrink:0;display:grid;place-items:center;transition:border-color .18s,background .18s}
+.opt[aria-pressed="true"] .mk{border-color:var(--navy);background:var(--navy)}
+.opt[aria-pressed="true"] .mk::after{content:"";width:5.5px;height:5.5px;border-radius:50%;background:#fff}
+.ob-bottom{margin-top:auto;padding-top:28px}
+.ob-skip{width:100%;margin-top:4px;height:42px;display:grid;place-items:center;font-size:12px;color:var(--muted)}
+.ob-count{text-align:center;font-family:var(--font-num);font-size:9.5px;letter-spacing:.12em;color:var(--muted);margin-top:12px}
+
+/* ============================================================
+   HOME
+   ============================================================ */
+.dayband{
+  display:grid;grid-template-columns:1fr 122px;border:1px solid var(--line);border-radius:20px;
+  background:var(--surface);overflow:hidden;box-shadow:var(--shadow);
+}
+.dayband-txt{padding:16px 4px 16px 17px;min-width:0}
+.dayband-date{font-family:var(--font-num);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.dayband-title{font-family:var(--font-serif);font-size:16.5px;font-weight:600;letter-spacing:-.02em;margin-top:8px;color:var(--ink)}
+.dayband-count{display:flex;align-items:baseline;gap:5px;margin-top:1px}
+.dayband-count b{font-family:var(--font-display);font-size:46px;font-weight:500;line-height:1.06;letter-spacing:-.04em;color:var(--ink)}
+.dayband-count span{font-family:var(--font-num);font-size:13.5px;color:var(--muted);font-weight:500}
+.dayband-count em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted);margin-left:2px;letter-spacing:.02em}
+.dayband-img{position:relative;overflow:hidden;min-height:132px;border-left:1px solid var(--line)}
+.dayband-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 48%;display:block}
+.dayband-img img{transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.streak{
+  display:inline-flex;align-items:center;gap:5px;margin-top:9px;
+  font-size:9.5px;font-weight:700;color:var(--amber);letter-spacing:.01em;
+  border:1px solid color-mix(in srgb,var(--amber) 32%,transparent);
+  background:color-mix(in srgb,var(--amber) 8%,transparent);
+  border-radius:999px;padding:3px 9px 3px 7px;
+}
+.streak svg{width:11px;height:11px;stroke-width:1.6}
+
+.toolbar{display:flex;align-items:center;gap:12px;margin-top:15px}
+.goal-line{flex:1;min-width:0;font-size:11px;line-height:1.6;color:var(--muted)}
+.goal-line b{color:var(--ink-2);font-weight:650}
+.goal-line .linkish{font-size:10.5px}
+.seg{display:inline-flex;align-items:center;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--surface);flex-shrink:0}
+.seg button{padding:5px 11px;border-radius:999px;font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:.01em;transition:background .2s,color .2s}
+.seg button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.pastbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:9px 2px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pastbar span{font-size:10px;letter-spacing:.06em;color:var(--muted)}
+
+/* ---------- week ---------- */
+.week{margin-top:15px;padding:14px 12px 10px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.week-top{display:flex;align-items:baseline;justify-content:space-between;padding:0 5px 11px}
+.week-top span{font-family:var(--font-num);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.week-top b{font-family:var(--font-serif);font-size:11.5px;font-weight:600;color:var(--ink-2);letter-spacing:-.01em}
+.week-days{display:flex;justify-content:space-between;gap:2px}
+.wday{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;min-width:0;padding:2px 0 4px;border-radius:10px}
+.wday em{font-style:normal;font-size:9px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+.wday.is-today em{color:var(--ink);font-weight:800}
+.wday .dot{position:relative;width:31px;height:31px;display:grid;place-items:center}
+.wday .dot .ring{position:absolute;inset:0;width:31px;height:31px}
+.wday .dot b{
+  position:relative;font-family:var(--font-num);font-size:10.5px;font-weight:600;color:var(--ink-2);
+  font-variant-numeric:tabular-nums;
+}
+.wday[aria-current="true"] .dot::after{
+  content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid color-mix(in srgb,var(--navy) 45%,transparent);
+}
+.wday.is-today .dot b{color:var(--ink);font-weight:800}
+
+/* ---------- day arc ---------- */
+.arc-wrap{margin-top:15px;padding:14px 10px 4px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.arc-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 6px 2px}
+.arc-head span{font-family:var(--font-num);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.arc-svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;overflow:visible}
+.arc-caption{padding:4px 6px 12px;text-align:center;font-size:10.5px;line-height:1.6;color:var(--muted)}
+.arc-caption b{color:var(--ink-2);font-weight:700}
+.arc-node{cursor:pointer;transform-box:fill-box;transform-origin:center}
+.arc-pop{animation:nodePop .44s cubic-bezier(.34,1.56,.64,1)}
+@keyframes nodePop{0%{transform:scale(.55);opacity:.3}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pill-marker{animation:markerGlow 3.4s ease-in-out infinite}
+@keyframes markerGlow{0%,100%{opacity:.95}50%{opacity:.55}}
+
+/* ---------- strip CTA / banner ---------- */
+.strip{
+  display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;padding:13px 14px;
+  border-radius:14px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm);
+  transition:transform .16s,border-color .16s;
+}
+.strip:active{transform:scale(.99)}
+.strip-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--amber-soft);color:var(--amber);flex-shrink:0}
+.strip-ic svg{width:15px;height:15px;stroke-width:1.6}
+.strip-tx{flex:1;min-width:0}
+.strip-tx b{display:block;font-size:12px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.strip-tx i{display:block;font-style:normal;font-family:var(--font-num);font-size:8.5px;letter-spacing:.06em;color:var(--muted);margin-top:3px}
+.strip-ar{color:var(--muted);flex-shrink:0}
+.strip-ar svg{width:15px;height:15px}
+.banner{
+  display:flex;align-items:center;gap:10px;margin-top:16px;padding:13px 15px;border-radius:14px;
+  background:var(--navy-soft);border:1px solid color-mix(in srgb,var(--navy) 22%,transparent);
+  color:var(--navy);font-size:12px;font-weight:700;
+}
+.banner svg{width:15px;height:15px}
+.banner.pop{animation:bannerPop .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bannerPop{from{opacity:0;transform:scale(.95) translateY(-4px)}to{opacity:1;transform:none}}
+
+/* ---------- slot rows ---------- */
+.slots{margin-top:8px;display:flex;flex-direction:column}
+.row{display:flex;align-items:flex-start;gap:12px;width:100%;padding:15px 2px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row.empty{align-items:center;padding:11px 2px;border-bottom-style:dotted;border-bottom-color:var(--line)}
+.row.empty .slot-badge{width:26px;height:26px;opacity:.7;background:transparent;border-color:transparent}
+.row.empty .slot-badge svg{width:15px;height:15px}
+.row-main{flex:1;min-width:0}
+.row-head{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.row-title{font-size:13px;font-weight:750;color:var(--ink);letter-spacing:-.01em}
+.row-time{font-family:var(--font-num);font-size:9.5px;color:var(--muted);letter-spacing:.02em}
+.row-count{font-family:var(--font-num);font-size:8.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 5px;line-height:1.5;margin-left:1px}
+.row-empty{margin-left:auto;font-size:9.5px;color:var(--muted);letter-spacing:.02em}
+.row.empty .row-title{font-size:12px;font-weight:600;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.supp{
+  display:inline-flex;align-items:center;gap:6px;
+  border-radius:999px;background:var(--surface);border:1px solid var(--line);
+  padding:4px 10px 4px 4px;font-size:11.5px;font-weight:650;color:var(--ink);line-height:1.45;
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1),border-color .18s,background .18s;
+}
+.supp:active{transform:scale(.965);border-color:var(--line-2);background:var(--surface-2)}
+.supp .nm{letter-spacing:-.01em}
+.supp i{font-style:normal;font-size:9px;font-weight:600;color:var(--muted);letter-spacing:.01em;white-space:nowrap}
+.supp i::before{content:"·";margin-right:4px;color:var(--line-2)}
+.supp i.w{color:var(--amber)}
+.supp i.d{color:var(--danger);font-weight:700}
+.supp i.d::before{color:color-mix(in srgb,var(--danger) 40%,transparent)}
+.check{
+  width:29px;height:29px;border-radius:50%;border:1.4px solid var(--line-2);flex-shrink:0;margin-top:1px;
+  display:grid;place-items:center;transition:background .2s,border-color .2s,transform .2s;
+}
+.check:active{transform:scale(.9)}
+.check svg{width:14px;height:14px;opacity:0;transform:scale(.5);transition:opacity .18s,transform .26s cubic-bezier(.34,1.56,.64,1)}
+.check[aria-pressed="true"]{background:var(--navy);border-color:var(--navy)}
+.check[aria-pressed="true"] svg{opacity:1;transform:scale(1);color:#fff}
+.row.done .row-title{color:var(--muted)}
+.row.done .supp{opacity:.6}
+.row.done .emb{opacity:.7}
+
+/* timeline view */
+.slots.timeline{gap:8px;margin-top:12px}
+.slots.timeline .row{
+  padding:14px;border:1px solid var(--line);border-radius:16px;
+  background:var(--surface);box-shadow:var(--shadow-sm);align-items:flex-start;
+}
+.slots.timeline .row.empty{border-style:dashed;background:transparent;box-shadow:none;padding:12px 14px}
+.slots.timeline .row:last-child{border-bottom:1px solid var(--line)}
+.slots.timeline .row.empty:last-child{border-bottom:1px dashed var(--line-2)}
+
+/* ---------- foot ---------- */
+.foot{margin-top:22px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center}
+.foot p{font-size:10px;color:var(--muted);line-height:1.75;max-width:340px;letter-spacing:.005em}
+.foot .sign{font-family:var(--font-num);font-size:8.5px;letter-spacing:.2em;color:var(--line-2);margin-top:2px}
+
+/* ============================================================
+   PAGE HEAD (calendar / insight / shop / evidence)
+   ============================================================ */
+.page-head{padding:2px 0 0}
+.page-head .right{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.page-head h1{font-family:var(--font-serif);font-size:22px;font-weight:600;letter-spacing:-.025em;margin-top:10px;line-height:1.4}
+.page-head p{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.75;max-width:430px}
+.page-head .kicker{display:flex;align-items:center;gap:9px}
+.page-head .kicker::after{content:"";width:34px;height:1px;background:var(--line-2)}
+
+.banner-img{position:relative;height:150px;margin-top:18px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2);box-shadow:var(--shadow-sm)}
+.banner-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.banner-img::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(270deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 86%,transparent) 18%,color-mix(in srgb,var(--bg) 34%,transparent) 46%,transparent 72%);
+}
+.banner-txt{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:6px;padding:0 16px;text-align:right}
+.banner-txt b{font-family:var(--font-serif);font-size:16.5px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.banner-txt small{font-family:var(--font-num);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+@media(min-width:860px){ .banner-img{height:196px} .banner-txt b{font-size:19px} }
+
+/* ---------- ftc ---------- */
+.ftc{display:flex;gap:10px;padding:12px 13px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:10px;line-height:1.7;color:var(--muted);margin-top:16px}
+.ftc svg{width:13px;height:13px;flex-shrink:0;color:var(--amber);margin-top:2px}
+.ftc b{color:var(--ink-2);font-weight:700;letter-spacing:.01em}
+
+/* ---------- calendar ---------- */
+.cal-card{margin-top:16px;padding:16px 14px 16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.cal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:0 2px}
+.cal-month{font-family:var(--font-display);font-size:19px;font-weight:500;letter-spacing:.02em;color:var(--ink)}
+.cal-month em{font-style:normal;font-family:var(--font-num);font-size:9px;letter-spacing:.14em;color:var(--muted);margin-left:8px;text-transform:uppercase}
+.cal-nav{display:flex;gap:6px}
+.cal-nav button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink-2)}
+.cal-nav button svg{width:13px;height:13px}
+.cal-grid-head{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:7px}
+.cal-grid-head span{text-align:center;font-family:var(--font-num);font-size:8.5px;font-weight:500;color:var(--muted);letter-spacing:.06em}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px 0}
+.cal-cell{aspect-ratio:1/1.04;display:grid;place-items:center;border-radius:10px;min-width:0;position:relative}
+.cal-cell.future{color:var(--line-2);font-family:var(--font-num);font-size:10.5px}
+.cal-cell.sel{background:color-mix(in srgb,var(--navy) 7%,transparent)}
+.cal-ring{position:relative;width:32px;height:32px;display:grid;place-items:center}
+.cal-ring svg{position:absolute;inset:0;width:32px;height:32px}
+.cal-ring b{position:relative;font-family:var(--font-num);font-size:10.5px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.cal-cell.today .cal-ring b{color:var(--ink);font-weight:800}
+.cal-cell.today .cal-ring::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:1px solid color-mix(in srgb,var(--navy) 40%,transparent)}
+.cal-sum{display:flex;gap:18px;margin-top:16px;padding-top:13px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);flex-wrap:wrap}
+.cal-sum b{font-family:var(--font-num);color:var(--ink);font-weight:700;font-size:11px;margin-left:3px}
+.cal-legend{display:flex;gap:14px;margin-top:11px;font-size:9.5px;color:var(--muted);flex-wrap:wrap}
+.cal-legend span{display:flex;align-items:center;gap:5px}
+.cal-legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.note-box{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:10.5px;color:var(--muted);line-height:1.75}
+
+/* ---------- insight ---------- */
+.rank-list{margin-top:16px;border-top:1px solid var(--line)}
+.rank-row{display:flex;gap:14px;padding:16px 2px;border-bottom:1px solid var(--line)}
+.rank-no{font-family:var(--font-display);font-size:21px;font-weight:500;color:var(--muted);opacity:.55;line-height:1.2;width:30px;flex-shrink:0;letter-spacing:-.02em}
+.rank-row.top .rank-no{color:var(--amber);opacity:1}
+.rank-name{font-size:13.5px;font-weight:750;display:flex;align-items:center;gap:7px;flex-wrap:wrap;letter-spacing:-.01em}
+.rank-stat{font-size:11.5px;color:var(--ink-2);margin-top:6px;line-height:1.65}
+.rank-note{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.6}
+
+/* ---------- shop ---------- */
+.shop-group{margin-top:22px}
+.grp-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 2px 10px;border-bottom:1px solid var(--line)}
+.grp-title{font-family:var(--font-serif);font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.grp-count{font-family:var(--font-num);font-size:8.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.prow{display:flex;gap:12px;align-items:flex-start;padding:15px 2px;border-bottom:1px solid var(--line);transition:background .18s}
+.prow:last-child{border-bottom:0}
+.prow:active{background:var(--surface-2)}
+.prow .emb{width:38px;height:38px;border-radius:11px;margin-top:2px}
+.prow .emb svg{width:21px;height:21px}
+.prow-main{flex:1;min-width:0}
+.prow-top{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.prow-top b{font-size:12.5px;font-weight:750;letter-spacing:-.01em;color:var(--ink)}
+.prow-sub{font-size:9.5px;color:var(--muted);letter-spacing:.01em}
+.prow-prod{font-size:10.5px;color:var(--ink-2);line-height:1.55;margin-top:4px;letter-spacing:-.005em}
+.prow-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;min-height:27px}
+.price{font-family:var(--font-num);font-size:10.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.badge-rocket{font-size:8px;font-weight:800;color:#fff;background:#2E6FD9;border-radius:4px;padding:1px 4px;letter-spacing:.02em}
+.badge-mine{font-size:8.5px;font-weight:700;color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 34%,transparent);background:color-mix(in srgb,var(--amber) 8%,transparent);border-radius:4px;padding:0 4px;line-height:1.7}
+.badge-time{font-family:var(--font-num);font-size:8.5px;color:var(--muted);letter-spacing:.02em}
+.prow-meta .pill-go{margin-left:auto}
+.pill-go{
+  display:inline-flex;align-items:center;gap:4px;flex-shrink:0;align-self:center;
+  height:27px;padding:0 11px;border-radius:999px;border:1px solid var(--line-2);
+  color:var(--ink);background:transparent;font-size:9.5px;font-weight:750;letter-spacing:-.01em;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.prow:active .pill-go{background:var(--ink);color:var(--bg)}
+.pill-go svg{width:11px;height:11px}
+.shop-note{font-size:10px;color:var(--muted);margin-top:14px;line-height:1.8}
+.shop-note.legal{padding-top:13px;border-top:1px solid var(--line)}
+
+/* ---------- evidence ---------- */
+.acc{margin-top:6px;border-top:1px solid var(--line)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-head{display:flex;align-items:center;gap:11px;width:100%;padding:14px 2px;transition:background .18s}
+.acc-head:active{background:var(--surface-2)}
+.acc-head .emb{width:34px;height:34px}
+.acc-t{flex:1;min-width:0}
+.acc-t b{display:block;font-size:13px;font-weight:750;letter-spacing:-.01em;color:var(--ink);line-height:1.5}
+.acc-t span{display:block;font-family:var(--font-num);font-size:8.5px;letter-spacing:.03em;color:var(--muted);margin-top:3px}
+.acc-head .tag{flex-shrink:0}
+.acc-head .cv{color:var(--muted);transition:transform .26s;flex-shrink:0}
+.acc-head .cv svg{width:14px;height:14px}
+.acc-item.open .acc-head .cv{transform:rotate(180deg)}
+.acc-body{padding:0 2px 16px 47px;display:flex;flex-direction:column;gap:9px;animation:bodyIn .26s ease}
+@keyframes bodyIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.paper{font-size:11px;color:var(--ink-2);line-height:1.78;padding-left:11px;border-left:1px solid var(--line-2);letter-spacing:-.005em}
+.paper.caution{border-left-color:color-mix(in srgb,var(--amber) 60%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--amber) 7%,transparent),transparent 72%);padding:8px 10px;border-radius:0 8px 8px 0}
+.paper a{color:var(--navy);font-weight:650;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.acc-note{font-size:10px;color:var(--muted);line-height:1.7;padding:9px 11px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line)}
+
+/* ---------- sheets ---------- */
+.backdrop{position:fixed;inset:0;z-index:60;background:rgba(10,12,18,.46);backdrop-filter:blur(2px);display:flex;align-items:flex-end;animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet{
+  width:100%;max-width:780px;margin:0 auto;max-height:88vh;overflow-y:auto;
+  background:var(--surface);border-radius:26px 26px 0 0;
+  padding:8px 22px calc(26px + env(safe-area-inset-bottom));
+  box-shadow:var(--shadow-lg);animation:sheetUp .36s cubic-bezier(.16,1,.3,1);
+  border-top:1px solid var(--line);
+}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+.grip{width:36px;height:4px;border-radius:3px;background:var(--line-2);margin:8px auto 18px}
+.sheet-head{display:flex;align-items:flex-start;gap:13px;justify-content:space-between}
+.sheet-head .emb{width:42px;height:42px;border-radius:12px}
+.sheet-head .emb svg{width:23px;height:23px}
+.sheet h2{font-family:var(--font-serif);font-size:20px;font-weight:600;letter-spacing:-.025em;line-height:1.4;color:var(--ink)}
+.sheet .sub{font-family:var(--font-num);font-size:9px;letter-spacing:.06em;color:var(--muted);margin-top:6px}
+.sheet-sec{margin-top:20px}
+.sheet-sec h3{font-family:var(--font-num);font-size:8.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sheet-sec h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.reason-line{display:flex;flex-wrap:wrap;gap:5px}
+.buy{margin-top:4px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2)}
+.buy-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.buy-name{font-size:11.5px;font-weight:700;line-height:1.5;color:var(--ink)}
+.buy-meta{font-size:10px;color:var(--muted);margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.disc{font-size:9.5px;color:var(--muted);line-height:1.75;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.close-btn{width:100%;margin-top:16px;height:48px;border-radius:13px;background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:750;text-align:center;display:grid;place-items:center}
+.source-row{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line);font-size:11px;line-height:1.7}
+.source-row:first-of-type{border-top:0}
+.source-row b{width:98px;flex-shrink:0;font-size:11px;color:var(--ink);font-weight:700}
+.source-row span{flex:1;color:var(--muted)}
+
+/* ---------- bottom nav ---------- */
+.nav{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:40;width:100%;max-width:780px;
+  background:color-mix(in srgb,var(--surface) 90%,transparent);
+  backdrop-filter:saturate(170%) blur(20px);-webkit-backdrop-filter:saturate(170%) blur(20px);
+  border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);
+}
+.nav-in{display:flex;max-width:700px;margin:0 auto}
+.nav button{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:9px 0 7px;color:var(--muted);font-size:9.5px;font-weight:650;letter-spacing:.01em;
+}
+.nav button svg{width:18px;height:18px;stroke-width:1.5}
+.nav button[aria-current="true"]{color:var(--ink)}
+.nav button[aria-current="true"] svg{stroke-width:1.9}
+.nav button .bar{width:3px;height:3px;border-radius:50%;background:transparent;margin-top:2px}
+.nav button[aria-current="true"] .bar{background:var(--amber)}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 68px);transform:translate(-50%,-8px);
+  z-index:80;display:flex;align-items:center;gap:8px;
+  background:color-mix(in srgb,var(--ink) 94%,transparent);color:var(--bg);
+  font-size:11px;font-weight:650;letter-spacing:-.005em;
+  padding:8px 14px 8px 11px;border-radius:999px;opacity:0;pointer-events:none;
+  transition:opacity .26s,transform .26s;max-width:86vw;text-align:left;
+  box-shadow:0 12px 30px -14px rgba(0,0,0,.6);
+}
+.toast svg{width:13px;height:13px;opacity:.85}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+
+/* ---------- late refinements ---------- */
+.prow-prod{display:block}
+.prow-top{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.pill-go.solid{background:var(--ink);color:var(--bg);border-color:var(--ink);padding:0 12px}
+.pill-go.solid:active{opacity:.9}
+.buy .pill-go.solid{height:32px}
+.sheet h2{margin:0}
+.acc-head .tag{align-self:center}
+.cal-month em{font-style:normal}
+.w-value i{display:block}
+.foot p.sign{letter-spacing:.18em}
+.dayband-txt .streak{margin-bottom:1px}
+
+/* ---------- image tone in dark ---------- */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .dayband-img img,
+  :root:not([data-theme="light"]) .banner-img img,
+  :root:not([data-theme="light"]) .w-hero img{filter:brightness(.8) saturate(.9) contrast(1.02)}
+}
+:root[data-theme="dark"] .dayband-img img,
+:root[data-theme="dark"] .banner-img img,
+:root[data-theme="dark"] .w-hero img{filter:brightness(.8) saturate(.9) contrast(1.02)}
+@media(min-width:860px){
+  .dayband{grid-template-columns:1fr 190px}
+  .dayband-img{min-height:150px}
+}
+
+/* ============================================================
+   BM v2 — 밸런스 · 빈틈 · 원탭 · 컨디션 · 내 루틴
+   ============================================================ */
+.brand-txt b.ko{font-family:var(--font-serif);font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+.brand-txt small{margin-top:4px}
+.w-brand b.ko{font-family:var(--font-serif);font-weight:700;letter-spacing:-.01em}
+
+/* ---------- 밸런스 카드 ---------- */
+.bal{
+  margin-top:15px;padding:15px 15px 13px;border-radius:20px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.bal-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bal-k{font-family:var(--font-num);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.bal-basis{
+  font-size:9.5px;font-weight:700;letter-spacing:-.01em;padding:5px 9px;border-radius:999px;
+  border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface-2);
+}
+.bal-basis.on{color:var(--navy);border-color:color-mix(in srgb,var(--navy) 34%,transparent);background:var(--navy-soft)}
+.bal-main{display:flex;align-items:center;gap:14px;margin-top:11px}
+.gauge{width:92px;height:92px;flex-shrink:0}
+.gauge-svg{width:92px;height:92px}
+.axes{flex:1;min-width:0}
+.ax{display:grid;grid-template-columns:62px 1fr 22px;gap:8px;align-items:center}
+.ax+.ax{margin-top:9px}
+.ax>span{font-size:10px;font-weight:650;color:var(--ink-2);letter-spacing:-.02em;white-space:nowrap}
+.ax>i{display:block;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.ax>i>b{display:block;height:100%;border-radius:3px;transition:width .5s cubic-bezier(.16,1,.3,1)}
+.ax>em{font-style:normal;font-family:var(--font-num);font-size:9px;color:var(--muted);text-align:right}
+.bal-verdict{margin-top:11px;padding-top:10px;border-top:1px solid var(--line);font-size:10.5px;line-height:1.7;color:var(--ink-2)}
+
+/* ---------- 빈틈 카드 ---------- */
+.gaphead{display:flex;align-items:center;gap:8px;margin:16px 0 9px}
+.gaphead b{font-family:var(--font-serif);font-size:12.5px;font-weight:600;letter-spacing:-.02em;color:var(--ink-2)}
+.gaplist{display:flex;flex-direction:column;gap:8px}
+.gapc{
+  display:flex;gap:11px;padding:12px;border-radius:15px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.gapc .emb{width:32px;height:32px;border-radius:10px;margin-top:1px}
+.gapc-main{flex:1;min-width:0}
+.gapc-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gapc-top b{font-size:12.5px;font-weight:750;letter-spacing:-.02em}
+.gapc-plus{
+  margin-left:auto;font-family:var(--font-num);font-size:9.5px;font-weight:700;
+  color:var(--navy);background:var(--navy-soft);border-radius:6px;padding:2px 6px;line-height:1.6;
+}
+.gapc-why{margin-top:5px;font-size:10px;line-height:1.65;color:var(--muted)}
+.gapc-act{display:flex;align-items:center;gap:6px;margin-top:9px}
+.chipbtn{
+  font-size:10px;font-weight:700;padding:6px 10px;border-radius:999px;
+  border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface-2);line-height:1.4;
+}
+.chipbtn.go{background:var(--navy);color:#fff;border-color:transparent;display:inline-flex;align-items:center;gap:4px}
+.chipbtn.go svg{width:11px;height:11px;stroke-width:2}
+.chipbtn:active{transform:scale(.97)}
+.ftc-inline{font-size:8.5px;line-height:1.65;color:var(--muted);margin-top:8px;letter-spacing:-.01em}
+.gapnote{
+  margin-top:14px;padding:12px 13px;border-radius:14px;font-size:10.5px;line-height:1.7;
+  color:var(--ink-2);background:var(--surface-2);border:1px dashed var(--line-2);
+}
+
+/* ---------- 원탭 체크 ---------- */
+.onepotbar{display:flex;gap:7px;margin-top:15px}
+.onepot{
+  flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:15px;
+  background:linear-gradient(170deg,#264A73,#18324F);color:#fff;
+  box-shadow:0 12px 26px -18px rgba(24,50,79,.95), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.onepot>svg{width:17px;height:17px;flex-shrink:0;stroke-width:2}
+.onepot span{flex:1;min-width:0;display:block}
+.onepot b{display:block;font-size:12px;font-weight:750;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.onepot i{display:block;font-style:normal;font-family:var(--font-num);font-size:8.5px;letter-spacing:.04em;opacity:.75;margin-top:3px}
+.onepot em{
+  font-style:normal;font-family:var(--font-num);font-size:10px;font-weight:700;
+  width:22px;height:22px;border-radius:999px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex-shrink:0;
+}
+.onepot:active{transform:scale(.99)}
+.onepot-all{
+  flex-shrink:0;padding:0 13px;border-radius:15px;border:1px solid var(--line-2);
+  font-size:10px;font-weight:700;color:var(--ink-2);background:var(--surface);
+}
+.onepot.done{
+  display:flex;align-items:center;gap:10px;margin-top:15px;padding:12px 14px;border-radius:15px;
+  background:var(--navy-soft);color:var(--navy);
+}
+.onepot.done svg{width:16px;height:16px;stroke-width:2.2}
+.onepot.done b{display:block;font-size:11.5px;font-weight:750}
+.onepot.done i{display:block;font-style:normal;font-size:9px;opacity:.8;margin-top:2px}
+
+/* ---------- 컨디션 기록 ---------- */
+.cond{
+  margin-top:15px;padding:13px 14px 11px;border-radius:18px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.cond-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
+.cond-head b{font-family:var(--font-serif);font-size:12px;font-weight:600;letter-spacing:-.02em;color:var(--ink-2)}
+.cond-head span{font-family:var(--font-num);font-size:8.5px;letter-spacing:.04em;color:var(--muted)}
+.cond-row{display:flex;align-items:center;gap:10px;padding:5px 0}
+.cond-l{width:38px;flex-shrink:0;font-size:10.5px;font-weight:650;color:var(--ink-2)}
+.cond-dots{display:flex;gap:5px;flex:1}
+.cdot{
+  width:25px;height:25px;border-radius:999px;border:1px solid var(--line-2);
+  display:grid;place-items:center;font-family:var(--font-num);font-size:8.5px;
+  color:var(--muted);background:transparent;transition:background .16s,color .16s,border-color .16s,transform .16s;
+}
+.cdot.on{background:var(--navy);border-color:transparent;color:var(--bg);font-weight:700}
+.cdot:active{transform:scale(.9)}
+.cond-v{width:26px;text-align:right;font-family:var(--font-num);font-size:8.5px;color:var(--muted);flex-shrink:0}
+.cond-note{margin-top:7px;font-size:9px;line-height:1.6;color:var(--muted)}
+
+/* ---------- 인사이트 ---------- */
+.ins-card{
+  margin-top:14px;padding:14px 14px 12px;border-radius:18px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.ins-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+.ins-head b{font-family:var(--font-serif);font-size:12.5px;font-weight:600;letter-spacing:-.02em;color:var(--ink-2)}
+.ins-head span{font-family:var(--font-num);font-size:9px;color:var(--muted)}
+.trend{display:flex;align-items:flex-end;gap:3px;height:62px}
+.tbar{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}
+.tbar i{display:block;width:100%;border-radius:4px 4px 2px 2px;background:color-mix(in srgb,var(--navy) 62%,transparent)}
+.tbar.today i{background:var(--navy)}
+.tbar em{font-style:normal;font-family:var(--font-num);font-size:7.5px;color:var(--muted)}
+.ins-note{margin-top:11px;font-size:9px;line-height:1.6;color:var(--muted)}
+.ins-empty{margin-top:2px;font-size:10.5px;line-height:1.7;color:var(--ink-2)}
+.cmp-legend{display:flex;gap:12px;margin:-4px 0 10px}
+.cmp-legend span{display:inline-flex;align-items:center;gap:5px;font-size:9px;color:var(--muted);font-family:var(--font-num)}
+.cmp-legend i{width:8px;height:8px;border-radius:3px;display:block}
+.cmp-legend .g i{background:var(--navy)}
+.cmp-legend .l i{background:color-mix(in srgb,var(--amber) 70%,transparent)}
+.cmp-row{display:flex;align-items:center;gap:10px;padding:5px 0}
+.cmp-l{width:38px;flex-shrink:0;font-size:10.5px;font-weight:650;color:var(--ink-2)}
+.cmp-bars{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.cmp-b{position:relative;height:15px;border-radius:5px;background:var(--surface-2);overflow:hidden}
+.cmp-b i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;transition:width .5s cubic-bezier(.16,1,.3,1)}
+.cmp-b.good i{background:color-mix(in srgb,var(--navy) 78%,transparent)}
+.cmp-b.low i{background:color-mix(in srgb,var(--amber) 62%,transparent)}
+.cmp-b b{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:var(--font-num);font-size:8px;font-weight:700;color:var(--ink-2)}
+.ins-sec{margin:22px 0 10px}
+
+/* ---------- 내 루틴 시트 ---------- */
+.stk-list{margin-top:2px}
+.stk{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.stk:last-child{border-bottom:0}
+.stk .emb{width:26px;height:26px;border-radius:8px}
+.stk-main{flex:1;min-width:0}
+.stk-main b{display:block;font-size:11.5px;font-weight:700;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stk-main span{display:block;font-family:var(--font-num);font-size:8.5px;color:var(--muted);margin-top:2px}
+.stk-chip{display:flex;gap:4px;flex-shrink:0}
+.stk-chip.in-sheet{margin-top:2px}
+.sc{
+  font-size:9.5px;font-weight:700;padding:5px 8px;border-radius:8px;line-height:1.4;
+  border:1px solid var(--line);color:var(--muted);background:transparent;white-space:nowrap;
+}
+.sc.on{color:var(--bg);border-color:transparent;background:var(--navy)}
+.sc.on.want{background:var(--amber)}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tcell{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:9px 12px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);
+}
+.tcell span{font-size:10.5px;font-weight:650;color:var(--ink-2)}
+.tcell input{width:54px;border:0;background:transparent;font-family:var(--font-num);font-size:12px;color:var(--ink);text-align:right;padding:0}
+.tcell input:focus{outline:none}
+.copybox{
+  margin-top:16px;padding:14px;border-radius:13px;border:1px dashed var(--line-2);background:var(--surface-2);
+  font-size:11.5px;line-height:1.85;white-space:pre-wrap;color:var(--ink-2);
+  user-select:all;-webkit-user-select:all;
+}
+
+/* ---------- 성분 상세 시트 추가분 ---------- */
+.tipbox{padding:11px 13px;border-radius:12px;background:var(--navy-soft);font-size:11px;line-height:1.75;color:var(--ink-2)}
+.tipbox-src{display:block;margin-top:7px;font-family:var(--font-num);font-size:8px;letter-spacing:.05em;color:var(--muted)}
+.uline{font-family:var(--font-num);font-size:10.5px;line-height:1.7;color:var(--ink-2)}
+.dosenote{margin-top:10px;padding:9px 11px;border-radius:10px;background:var(--amber-soft);font-size:10px;line-height:1.7;color:var(--ink-2)}
+
+.supp{
+  max-width:100%;
+}
+.supp .nm{white-space:nowrap;flex-shrink:0}
+.supp i{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* ---------- 진단 리스트 ---------- */
+.dxhead{display:flex;align-items:center;gap:8px;margin:16px 0 9px}
+.dxhead b{font-family:var(--font-serif);font-size:12.5px;font-weight:600;letter-spacing:-.02em;color:var(--ink-2)}
+.dxlist{display:flex;flex-direction:column;gap:6px}
+.dx{display:flex;gap:9px;padding:10px 12px;border-radius:13px;background:var(--surface-2);border:1px solid var(--line)}
+.dx>svg{width:13px;height:13px;flex-shrink:0;margin-top:2px;color:var(--muted);stroke-width:2}
+.dx b{display:block;font-size:10.5px;font-weight:750;letter-spacing:-.02em;color:var(--ink-2)}
+.dx span{display:block;font-size:9.5px;line-height:1.6;color:var(--muted);margin-top:2px}
+.dx.danger{background:var(--danger-soft);border-color:color-mix(in srgb,var(--danger) 26%,transparent)}
+.dx.danger>svg,.dx.danger b{color:var(--danger)}
+.dx.warn{background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 26%,transparent)}
+.dx.warn>svg,.dx.warn b{color:var(--amber)}
+.dx.good>svg,.dx.good b{color:var(--navy)}
+.evtip{margin-bottom:9px;padding:9px 11px;border-radius:10px;background:var(--surface-2);font-size:10px;line-height:1.7;color:var(--ink-2)}
+.evtip b{display:block;font-family:var(--font-num);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+
+/* ---------- 슬롯 · 쇼핑 보조 ---------- */
+.tip{font-size:9.5px;line-height:1.65;color:var(--muted);margin-top:7px;letter-spacing:-.01em}
+.badge-want{font-size:8px;font-weight:700;padding:2px 5px;border-radius:4px;background:var(--amber-soft);color:var(--amber)}
+.shop-group.fill .grp-title{color:var(--navy)}
+.grp-sub{font-size:9.5px;line-height:1.6;color:var(--muted);margin:-3px 0 9px}
+.shop-cta{display:flex;align-items:center;gap:10px;margin-top:14px}
+.shop-cta span{font-size:9.5px;color:var(--muted);line-height:1.5}
+
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<header class="topbar" id="topbar" hidden></header>
+<main id="screen"></main>
+<nav class="nav" id="nav" hidden></nav>
+</div>
+<div id="sheetRoot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   알루틴 ALRUTIN — 영양제 루틴 타임라인  (ALRUTIN × wisechoice)
+   - 데이터: 원본 스타터 seed.sql v0.3 / rules.js v0.2 / ranking.js
+   - 저장: localStorage (pilo_profile, pilo_advanced, pilo_theme,
+           pilo_check_{date}_{slotId})
+   ===================================================================== */
+
+/* ---------------- 1. 성분 카탈로그 (seed.sql v0.3) ---------------- */
+var SLOTS = [
+  { id:'fasting',   label:'아침 공복', time:'07:00', v:'var(--s-fasting)' },
+  { id:'morning',   label:'오전',      time:'08:00', v:'var(--s-morning)' },
+  { id:'noon',      label:'점심',      time:'12:30', v:'var(--s-noon)' },
+  { id:'afternoon', label:'오후',      time:'15:00', v:'var(--s-afternoon)' },
+  { id:'evening',   label:'저녁',      time:'19:00', v:'var(--s-evening)' },
+  { id:'night',     label:'취침전',    time:'22:30', v:'var(--s-night)' }
+];
+var SLOT_BY_ID = {};
+SLOTS.forEach(function(s){ SLOT_BY_ID[s.id] = s; });
+
+var SUPPLEMENTS = [
+  { id:'vitamin_d',        name:'비타민D',            slot:'morning',   strength:'강함' },
+  { id:'vitamin_b_complex',name:'비타민B 컴플렉스',   slot:'morning',   strength:'보통' },
+  { id:'lutein',           name:'루테인',             slot:'morning',   strength:'보통' },
+  { id:'milk_thistle',     name:'밀크씨슬',           slot:'fasting',   strength:'보통' },
+  { id:'omega_3',          name:'오메가3',            slot:'evening',   strength:'제한적' },
+  { id:'magnesium',        name:'마그네슘',           slot:'night',     strength:'보통' },
+  { id:'iron',             name:'철분',               slot:'morning',   strength:'강함' },
+  { id:'calcium',          name:'칼슘',               slot:'noon',      strength:'보통' },
+  { id:'vitamin_b2',       name:'비타민B2(리보플라빈)', slot:null,      strength:'보통' },
+  { id:'vitamin_c',        name:'비타민C',            slot:'morning',   strength:'보통' },
+  { id:'folic_acid',       name:'엽산',               slot:'morning',   strength:'강함' },
+  { id:'zinc',             name:'아연',               slot:null,        strength:'제한적' },
+  { id:'curcumin',         name:'커큐민(강황 추출물)', slot:'noon',     strength:'보통' },
+  { id:'probiotics',       name:'프로바이오틱스',     slot:'noon',      strength:'보통' },
+  { id:'coq10',            name:'코엔자임Q10',        slot:'afternoon', strength:'보통' }
+];
+var SUPP = {};
+SUPPLEMENTS.forEach(function(s){ SUPP[s.id] = s; });
+
+/* 기본(Tier1) — 목표·조건과 무관하게 항상 추천 */
+var BASE_IDS = ['vitamin_d'];
+
+/* ---------------- 2. 추천 규칙 (rules.js) ---------------- */
+var RULES = [
+  { type:'general', supp:'omega_3' },
+
+  { type:'goal', goal:'피로',     supp:'vitamin_b_complex', label:'피로' },
+  { type:'goal', goal:'피로',     supp:'magnesium',         label:'피로' },
+  { type:'goal', goal:'수면',     supp:'magnesium',         label:'수면' },
+  { type:'goal', goal:'소화',     supp:'milk_thistle',      label:'소화' },
+  { type:'goal', goal:'소화',     supp:'probiotics',        label:'소화' },
+  { type:'goal', goal:'눈 건강',  supp:'lutein',            label:'눈 건강' },
+  { type:'goal', goal:'면역',     supp:'vitamin_d',         label:'면역' },
+  { type:'goal', goal:'피부',     supp:'vitamin_c',         label:'피부' },
+  { type:'goal', goal:'스트레스', supp:'magnesium',         label:'스트레스' },
+  { type:'goal', goal:'관절',     supp:'curcumin',          label:'관절' },
+
+  { type:'gender', gender:'여성', supp:'iron', label:'성별 맞춤' },
+  { type:'age_gender', gender:'여성', ages:['40대','50대 이상'], supp:'calcium', label:'연령·성별 맞춤' },
+  { type:'age_gender', gender:'남성', ages:['40대','50대 이상'], supp:'omega_3', label:'연령 맞춤' },
+
+  { type:'pregnancy', preg:'임신 중',   supp:'folic_acid',       label:'임신 중 권장' },
+  { type:'lifestyle', life:'흡연',              supp:'vitamin_c',        label:'흡연자 맞춤(결핍 보정)' },
+  { type:'lifestyle', life:'음주(주 3회 이상)', supp:'vitamin_b_complex', label:'음주 빈도 고려' },
+  { type:'medication', med:'콜레스테롤약(스타틴)', supp:'coq10', label:'스타틴 복용자 맞춤' }
+];
+
+/* ---------------- 3. 안전 경고 규칙 (seed.sql) ---------------- */
+var WARNINGS = [
+  { supp:'omega_3', trigger:'medication', value:'항응고제·혈전용해제', label:'약물 상호작용 가능 · 상담 필요' },
+  { supp:'omega_3', trigger:'allergy',    value:'생선(오메가3 원료)',  label:'알레르기 주의 · 상담 필요' },
+  { supp:'lutein',  trigger:'allergy',    value:'대두',                label:'원료 확인 필요 · 상담 필요' },
+  { supp:'vitamin_b_complex', trigger:'medication', value:'당뇨약', label:'당뇨약(메트포르민 계열) 장기 복용 시 B12 결핍이 보고돼요 · 정기 검사 권장' }
+];
+
+/* ---------------- 4. 근거 문헌 (seed.sql evidence_papers) ---------------- */
+var EVIDENCE = {
+  vitamin_d: [
+    { t:'다국가 무작위대조군 메타분석(BMJ, 2017) — 혈중 비타민D 저농도군에서 급성 호흡기감염 발생이 낮아진 결과' },
+    { t:'코호트 연구 — 겨울철 실내 근무자의 혈중 농도 저하 경향 보고' }
+  ],
+  vitamin_b_complex: [
+    { t:'직장인 대상 소규모 RCT — 피로도 자가보고 점수 개선 경향, 표본 수 제한적' }
+  ],
+  lutein: [
+    { t:'미국 국립안연구소 AREDS2 연구 — 이미 황반변성이 진행 중인 경우 후기 진행 위험을 약 10% 낮춘 결과' },
+    { t:'안과 전문의 다수 의견 — 정상 시력군의 예방 효과·블루라이트 피로 개선은 근거가 약함' }
+  ],
+  milk_thistle: [
+    { t:'간 수치 관련 메타분석 — 일부 지표 개선, 연구 간 결과 편차 큼' }
+  ],
+  omega_3: [
+    { t:'심혈관 관련 대규모 RCT 다수 — 일반 인구 대상 효과는 일관되지 않음' }
+  ],
+  magnesium: [
+    { t:'수면의 질 관련 RCT — 입면 시간 단축 경향, 효과 크기는 크지 않음' },
+    { t:'Moabedi 등, Frontiers in Psychiatry 2023 — 우울 증상이 있는 성인 대상 소규모 메타분석(7개 RCT, 325명)에서 우울 점수 개선, 표본이 작아 추가 검증 필요' },
+    { t:'불안·스트레스 관련 체계적 문헌고찰(2017) — 불안 취약군 일부에서 개선 경향, 근거 질은 낮은 편으로 평가됨' }
+  ],
+  iron: [
+    { t:'가임기 여성 대상 다수 연구 — 철결핍성 빈혈 예방·개선에 근거가 탄탄한 편' },
+    { t:'성인 남성·폐경 후 여성은 과다 섭취 위험이 있어 무분별한 보충은 권장되지 않음', c:1 }
+  ],
+  calcium: [
+    { t:'국민건강영양조사 — 한국 성인의 섭취량이 권장량 대비 지속적으로 부족' },
+    { t:'보충제 형태의 흡수·골절 예방 효과는 식품 섭취 대비 근거가 상대적으로 약한 편' }
+  ],
+  vitamin_b2: [
+    { t:'국민건강영양조사 부족 영양소 상위권 — 에너지 대사 관여, 피로 개선 근거는 개인차가 큼' }
+  ],
+  vitamin_c: [
+    { t:'Hemilä & Chalker, Cochrane Database of Systematic Reviews 2013(CD000980) — 매일 규칙적으로 복용 시 감기 지속 기간이 성인 약 8%, 어린이 약 14% 짧아졌지만, 일반 인구의 감기 예방(발생률 감소) 효과는 확인되지 않음', src:'https://doi.org/10.1002/14651858.CD000980.pub4' },
+    { t:'미국 국립과학원 식품영양위원회(FNB) 영양섭취기준 — 흡연은 산화 스트레스를 높이고 체내 비타민C 농도를 낮춰서, 흡연자 권장 섭취량이 비흡연자보다 하루 35mg 더 높게 설정됨', src:'https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/' },
+    { t:'주의 — 위 권장량 상향은 "결핍 위험이 커서 필요량이 늘어난다"는 의미이지, 보충이 흡연으로 인한 건강 위험 자체를 상쇄해준다는 뜻은 아닙니다. 흡연 관련 위험을 낮추는 가장 확실한 방법은 금연입니다.', c:1 }
+  ],
+  folic_acid: [
+    { t:'MRC Vitamin Study Research Group, Lancet 1991 — 임신 전후 엽산 보충이 신경관결손(NTD) 재발 위험을 약 71% 낮춘 대규모 무작위대조군 연구', src:'https://pubmed.ncbi.nlm.nih.gov/1677062/' },
+    { t:'미국 질병통제예방센터(CDC)·미국소아과학회(AAP) 권고 — 임신 가능성이 있는 모든 여성에게 하루 400마이크로그램 엽산 섭취를 권장', src:'https://www.cdc.gov/folic-acid/about/index.html' }
+  ],
+  zinc: [
+    { t:'Nault 등, Cochrane Database of Systematic Reviews 2024(CD014914) — 34개 연구를 분석했지만 아연이 감기를 예방한다는 근거는 없었고, 이미 시작된 감기의 기간을 줄이는 효과도 "근거 수준이 낮음"으로 평가됨(제형·용량 편차가 커서 결론이 엇갈림)', src:'https://doi.org/10.1002/14651858.CD014914.pub2' }
+  ],
+  curcumin: [
+    { t:'Bideshki 등, 2024 우산형 메타분석(11개 메타분석 종합) — 무릎 관절염 환자의 통증·기능이 유의미하게 개선됨' },
+    { t:'Su Wai 등, BMC Complementary Medicine 2025(네트워크 메타분석) — WOMAC 통증 점수가 위약 대비 유의하게 감소' },
+    { t:'2025년 방법론 비평 리뷰 — 효과 신호는 반복적으로 관찰되지만, 개별 연구 품질은 대부분 낮음~매우 낮음으로 평가돼 추가 검증 필요' },
+    { t:'주의 — 커큐민은 체내 흡수율이 매우 낮아 지방이 포함된 식사와 함께 섭취해야 효과를 기대할 수 있어요', c:1 }
+  ],
+  probiotics: [
+    { t:'Goodoory 등, Gastroenterology 2023 메타분석(과민성장증후군 환자 대상) — 전반적 증상·복부 통증·더부룩함 개선' },
+    { t:'2023~2025년 다수 메타분석 — Bifidobacterium·Lactobacillus 균주에서 개선 효과가 반복 관찰되지만, 균주·용량별 편차가 커서 특정 제품을 콕 집어 권장하긴 어려움' }
+  ],
+  coq10: [
+    { t:'Qu 등, J Am Heart Assoc 메타분석(12개 RCT, 575명) — 스타틴 복용으로 인한 근육통·근력저하 증상이 위약 대비 유의하게 개선' },
+    { t:'Q-SYMBIO 임상시험 — 심부전 환자에서 기능 상태·심장 관련 사망률 개선, 심부전 보조요법으로는 근거가 비교적 탄탄한 편' },
+    { t:'주의 — 스타틴을 복용하지 않는 일반 인구에게는 보충 효과에 대한 근거가 뚜렷하지 않아요. 최근 메타분석 중에는 스타틴 근육통에 유의한 효과가 없었다고 보고한 것도 있어 결과가 완전히 일치하진 않습니다.', c:1 }
+  ]
+};
+var EVIDENCE_NOTE = {
+  vitamin_b2: '기본 스케줄에는 넣지 않고 근거 탭에서만 조회합니다 — 국민건강영양조사에서 부족 상위권이지만 개인별 편차가 커서 일률 편성은 과하다고 판단했어요.',
+  zinc: '2024 Cochrane 리뷰가 "감기 예방 근거 없음, 치료 근거도 약함"으로 평가해 일상 스케줄에서 제외했습니다. 근거 탭에서만 볼 수 있어요.',
+  coq10: '스타틴(콜레스테롤약)을 복용한다고 상세설정에 답한 경우에만 스케줄에 나타납니다.'
+};
+
+/* ---------------- 5. 한국인 다빈도 부족 영양소 (ranking.js) ---------------- */
+var RANKING = [
+  { rank:1, supp:'vitamin_d', name:'비타민D', strength:'강함', stat:'국민건강영양조사 기준 성인 결핍률 남성 87%·여성 93% 수준', note:'실내 근무·자외선차단제 사용 비율이 높아 한국인 결핍이 특히 흔해요' },
+  { rank:2, supp:'calcium', name:'칼슘', strength:'보통', stat:'국민건강영양조사에서 오랫동안 가장 부족한 영양소 1위로 꼽혀요', note:'권장 섭취량 대비 격차가 크지만, 보충제 흡수율은 식품 섭취보다 낮은 편' },
+  { rank:3, supp:'vitamin_b2', name:'비타민B2(리보플라빈)', strength:'보통', stat:'국민건강영양조사 부족 영양소 상위권에 반복적으로 포함', note:'에너지 대사에 관여, 피로감과 연관짓는 연구가 있지만 개인차가 커요' },
+  { rank:4, supp:'iron', name:'철분', strength:'강함', stat:'가임기 여성을 중심으로 부족이 흔하게 보고돼요', note:'여성·성장기에는 근거가 탄탄한 편, 성인 남성은 과다 섭취 주의' },
+  { rank:5, supp:'omega_3', name:'오메가3', strength:'제한적', stat:'국내 조사에서 지속적으로 섭취 부족 영양소로 언급돼요', note:'일반 인구 대상 심혈관 효과는 대규모 연구에서도 결과가 엇갈려요' }
+];
+
+/* ---------------- 6. 구매 링크 (쿠팡 파트너스 /a/, 2026-12-15 조회) ---------------- */
+var CHECKED_AT = '2026-12-15';
+var FTC = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
+var PRODUCTS = {
+  vitamin_d:         { name:'닥터스베스트 비타민 D3 5000 IU 소프트젤', price:12780, rocket:false, url:'https://link.coupang.com/a/ju9pJFAkp2' },
+  omega_3:           { name:'커클랜드시그니춰 슈퍼오메가3', price:27120, rocket:false, url:'https://link.coupang.com/a/ju9iZb3FHo' },
+  magnesium:         { name:'여에스더 마그네슘 x 비타민B군 (국민영양 프로젝트)', price:26670, rocket:false, url:'https://link.coupang.com/a/ju9pK0TR80' },
+  vitamin_b_complex: { name:'에스더포뮬러 여에스더 비타민B 컴플렉스 30g', price:29700, rocket:true,  url:'https://link.coupang.com/a/ju9jdea2oK' },
+  lutein:            { name:'뉴트리디데이 프리미엄 루테인 골드', price:19710, rocket:true,  url:'https://link.coupang.com/a/ju9jhrMniC' },
+  milk_thistle:      { name:'나우푸드 맥시멈 스트렝스 밀크 씨슬 추출물 750mg', price:22850, rocket:false, url:'https://link.coupang.com/a/ju9jpOFyMe' },
+  probiotics:        { name:'내츄럴플러스 프로바이오틱 혼합유산균', price:16050, rocket:true,  url:'https://link.coupang.com/a/ju9jzj3b76' },
+  curcumin:          { name:'아이비알 닥터다니엘 수용성 리포좀 커큐민 플러스 피페린', price:29700, rocket:true,  url:'https://link.coupang.com/a/ju9jDHyeZM' },
+  coq10:             { name:'뉴트리코스트 코엔자임 Q10 120정', price:24900, rocket:true,  url:'https://link.coupang.com/a/ju9jHTZtS0' },
+  iron:              { name:'닥터라인 헤모씨 플러스 철분제 엽산', price:33550, rocket:true,  url:'https://link.coupang.com/a/ju9nE0M4Hs' },
+  calcium:           { name:'뉴트리코스트 칼슘 1200MG 비타민D3 타블렛 240정', price:23900, rocket:false, url:'https://link.coupang.com/a/ju9nGrsKjc' },
+  vitamin_c:         { name:'종근당건강 프리미엄 비타C 1000플러스', price:29610, rocket:true,  url:'https://link.coupang.com/a/ju9j5EkPzE' },
+  folic_acid:        { name:'한국암웨이 아이언폴릭 철분엽산제 (120정)', price:29980, rocket:false, url:'https://link.coupang.com/a/ju9nHKxEbI' }
+};
+var PRODUCT_ORDER = ['vitamin_d','omega_3','magnesium','vitamin_b_complex','lutein','milk_thistle','probiotics','curcumin','coq10','iron','calcium','vitamin_c','folic_acid'];
+
+/* ---------------- 7. 저장 헬퍼 ---------------- */
+function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function lsSet(k,v){ try { localStorage.setItem(k,v); return true; } catch(e){ return false; } }
+function lsDel(k){ try { localStorage.removeItem(k); return true; } catch(e){ return false; } }
+function lsJson(k, fb){ var v = lsGet(k); if(!v) return fb; try { return JSON.parse(v); } catch(e){ return fb; } }
+
+function pad(n){ return (n<10?'0':'')+n; }
+function dateKey(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function parseKey(k){ var p = String(k).split('-'); return new Date(Number(p[0]), Number(p[1])-1, Number(p[2])); }
+function todayKey(){ return dateKey(new Date()); }
+function shiftKey(k, days){ var d = parseKey(k); d.setDate(d.getDate()+days); return dateKey(d); }
+function dayLabel(k){
+  var d = parseKey(k);
+  return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+['일','월','화','수','목','금','토'][d.getDay()]+'요일';
+}
+function shortLabel(k){
+  var d = parseKey(k);
+  return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+['일','월','화','수','목','금','토'][d.getDay()]+'요일';
+}
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function comma(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+/* ---------------- 8. 추천 엔진 ---------------- */
+function normalizeGoal(g){ if(Array.isArray(g)) return g; if(typeof g === 'string' && g) return [g]; return []; }
+
+function computeSchedule(profile, advanced){
+  var slots = {};
+  SLOTS.forEach(function(s){ slots[s.id] = []; });
+
+  var included = {};            // suppId -> true
+  var base = {};                // suppId -> true
+  var goalReasons = {};         // suppId -> { goalName: true }
+  var otherReasons = {};        // suppId -> { label: true }
+
+  BASE_IDS.forEach(function(id){ if(SUPP[id]){ included[id] = true; base[id] = true; } });
+
+  RULES.forEach(function(rule){
+    if(!matches(rule, profile, advanced)) return;
+    included[rule.supp] = true;
+    if(rule.type === 'general') return;
+    if(rule.type === 'goal'){
+      goalReasons[rule.supp] = goalReasons[rule.supp] || {};
+      goalReasons[rule.supp][rule.label] = true;
+    } else if(rule.label){
+      otherReasons[rule.supp] = otherReasons[rule.supp] || {};
+      otherReasons[rule.supp][rule.label] = true;
+    }
+  });
+
+  Object.keys(included).forEach(function(id){
+    var s = SUPP[id];
+    if(!s || !s.slot) return;
+    var parts = [];
+    if(base[id]) parts.push('기본 추천');
+    var goals = goalReasons[id] ? Object.keys(goalReasons[id]) : [];
+    if(goals.length) parts.push('목표: ' + goals.join(', '));
+    var others = otherReasons[id] ? Object.keys(otherReasons[id]) : [];
+    if(others.length) others.forEach(function(o){ parts.push(o); });
+
+    slots[s.slot].push({
+      id: id,
+      name: s.name,
+      strength: s.strength,
+      reason: parts.length ? parts.join(' · ') : null,
+      warning: warningFor(id, advanced)
+    });
+  });
+
+  /* 내 루틴에 직접 추가한 성분도 타임라인에 넣는다 */
+  SUPPLEMENTS.forEach(function(sup){
+    if(included[sup.id]) return;
+    if(stackOf(sup.id) !== 'owned') return;
+    if(!sup.slot || !slots[sup.slot]) return;
+    included[sup.id] = true;
+    slots[sup.slot].push({
+      id: sup.id,
+      name: sup.name,
+      strength: sup.strength,
+      reason: '내 루틴에 추가',
+      warning: warningFor(sup.id, advanced)
+    });
+  });
+  return slots;
+}
+
+function matches(rule, profile, advanced){
+  if(rule.type === 'general') return true;
+  if(rule.type === 'pregnancy')    return !!(advanced && advanced.pregnancy === rule.preg);
+  if(rule.type === 'lifestyle')    return !!(advanced && (advanced.lifestyle||[]).indexOf(rule.life) > -1);
+  if(rule.type === 'medication')   return !!(advanced && (advanced.medications||[]).indexOf(rule.med) > -1);
+  if(!profile) return false;
+  if(rule.type === 'goal')         return normalizeGoal(profile.goal).indexOf(rule.goal) > -1;
+  if(rule.type === 'gender')       return profile.gender === rule.gender;
+  if(rule.type === 'age_gender'){
+    var gOk = !rule.gender || rule.gender === profile.gender;
+    var aOk = !rule.ages || rule.ages.indexOf(profile.age) > -1;
+    return gOk && aOk;
+  }
+  return false;
+}
+
+function warningFor(suppId, advanced){
+  if(!advanced) return null;
+  for(var i=0;i<WARNINGS.length;i++){
+    var w = WARNINGS[i];
+    if(w.supp !== suppId) continue;
+    if(w.trigger === 'medication' && (advanced.medications||[]).indexOf(w.value) > -1) return w.label;
+    if(w.trigger === 'allergy'    && (advanced.allergies||[]).indexOf(w.value) > -1) return w.label;
+    if(w.trigger === 'pregnancy'  && advanced.pregnancy && advanced.pregnancy !== '해당 없음') return w.label;
+  }
+  return null;
+}
+
+function scheduleFor(profile, advanced){
+  var slots = computeSchedule(profile, advanced);
+  var total = 0;
+  SLOTS.forEach(function(s){ if(slots[s.id].length) total++; });
+  return { slots: slots, total: total, scheduledIds: (function(){
+    var ids = [];
+    SLOTS.forEach(function(s){ slots[s.id].forEach(function(it){ ids.push(it.id); }); });
+    return ids;
+  })() };
+}
+
+/* ---------------- 9. 체크 상태 ---------------- */
+var checkCache = {};
+function checksOf(date){
+  if(!checkCache[date]){
+    var o = {};
+    SLOTS.forEach(function(s){
+      if(lsGet('pilo_check_'+date+'_'+s.id) === '1') o[s.id] = true;
+    });
+    checkCache[date] = o;
+  }
+  return checkCache[date];
+}
+function setCheck(date, slotId, on){
+  var key = 'pilo_check_'+date+'_'+slotId;
+  if(on) lsSet(key, '1'); else lsDel(key);
+  var o = checksOf(date);
+  if(on) o[slotId] = true; else delete o[slotId];
+}
+function doneCount(date, slots){
+  var c = checksOf(date), n = 0;
+  SLOTS.forEach(function(s){ if(slots[s.id].length && c[s.id]) n++; });
+  return n;
+}
+function streakDays(slots){
+  var total = 0;
+  SLOTS.forEach(function(s){ if(slots[s.id].length) total++; });
+  if(!total) return 0;
+  var n = 0, key = todayKey();
+  for(var i=0;i<120;i++){
+    var c = checksOf(key), done = 0;
+    SLOTS.forEach(function(s){ if(slots[s.id].length && c[s.id]) done++; });
+    if(done >= total) { n++; key = shiftKey(key, -1); }
+    else break;
+  }
+  return n;
+}
+
+/* ---------------- 10. 테마 ---------------- */
+function applyTheme(t){
+  if(t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+  else document.documentElement.removeAttribute('data-theme');
+  var m = document.querySelector('meta[name="theme-color"]');
+  var dark = t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if(m) m.setAttribute('content', dark ? '#111319' : '#EDEDE8');
+}
+function currentTheme(){ var t = lsGet('pilo_theme'); return (t === 'dark' || t === 'light') ? t : null; }
+function isDark(){
+  var t = currentTheme();
+  if(t) return t === 'dark';
+  return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+}
+
+/* ---------------- 11. 앱 상태 ---------------- */
+var state = {
+  route: 'home',
+  date: todayKey(),
+  view: 'list',
+  openEvidence: 'vitamin_d',
+  openSheet: null,
+  showSource: false,
+  calYear: new Date().getFullYear(),
+  calMonth: new Date().getMonth(),
+  confirmReset: false,
+  justChecked: null,
+  openRoutine: false,
+  copyText: null,
+  ob: { step:0, gender:'남성', age:'30대', goal:[] },
+  adv: { step:0, pregnancy:null, medications:[], allergies:[], lifestyle:[] }
+};
+(function initSession(){
+  try {
+    var tab = sessionStorage.getItem('pilo_tab');
+    if(tab) state.route = tab;
+    var v = sessionStorage.getItem('pilo_view');
+    if(v === 'timeline' || v === 'list') state.view = v;
+  } catch(e){}
+})();
+
+function profile(){ return lsJson('pilo_profile', null); }
+function advanced(){ return lsJson('pilo_advanced', null); }
+
+/* ---------------- 12. 아이콘 ---------------- */
+
+/* 시간대 모노라인 아이콘 */
+var SLOT_ICON = {
+  fasting:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 18.4h18.8"/><path d="M7 18.4a5 5 0 0 1 10 0"/><path d="M12 5.2v2.3M6.3 7.5l1.6 1.6M17.7 7.5l-1.6 1.6"/></svg>',
+  morning:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.9"/><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>',
+  noon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="12" r="6.3" stroke-dasharray="1.4 2.6"/><path d="M12 1.5v1.5M12 21v1.5M1.5 12H3M21 12h1.5"/></svg>',
+  afternoon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 10.2h10.6v3.9a4 4 0 0 1-4 4H8.6a4 4 0 0 1-4-4v-3.9Z"/><path d="M15.2 11.3h1.5a2.3 2.3 0 0 1 0 4.6h-1.5"/><path d="M7.3 7.3c.9-.8.9-1.6 0-2.4M10.7 7.3c.9-.8.9-1.6 0-2.4"/><path d="M3.4 20.4h13.2"/></svg>',
+  evening:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 15.4h18.4"/><path d="M7.4 15.4a4.6 4.6 0 0 1 9.2 0"/><path d="M12 4.2v1.8M6.6 6.4l1.3 1.3M17.4 6.4l-1.3 1.3"/><path d="M6.6 18.8h2.2M10.9 18.8h2.2M15.2 18.8h2.2" opacity=".8"/></svg>',
+  night:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 15.6A6.7 6.7 0 0 1 8.9 6.5a6.8 6.8 0 1 0 8.9 9.1Z"/><path d="M5.4 5v2.2M4.3 6.1h2.2"/><path d="M9.4 13v1.7M8.55 13.85h1.7"/><path d="M19.6 10v1.4M18.9 10.7h1.4"/></svg>'
+};
+
+/* 성분별 임상·보태니컬 엠블럼 */
+var EMBLEM = {
+  vitamin_d:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.4"/><path d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.9 5.9l1.5 1.5M16.6 16.6l1.5 1.5M18.1 5.9l-1.5 1.5M7.4 16.6l-1.5 1.5"/></svg>',
+  omega_3:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c3.6 4 5.6 6.6 5.6 9.1A5.6 5.6 0 0 1 12 20.8a5.6 5.6 0 0 1-5.6-8.5c0-2.5 2-5.1 5.6-9.1Z"/><path d="M8.7 13.6c1.1 1 2.2 1 3.3 0s2.2-1 3.3 0"/></svg>',
+  magnesium:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16.9 15.7A6.4 6.4 0 0 1 9.7 5.5a6.6 6.6 0 1 0 7.2 10.2Z"/><path d="M4 19.6c1-1 2-1 3 0s2 1 3 0"/></svg>',
+  vitamin_b_complex:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l7 4v9l-7 4-7-4v-9z"/><path d="M12 8.2l3.2 1.9v3.8L12 15.8l-3.2-1.9v-3.8z"/></svg>',
+  lutein:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 12S6.4 6.4 12 6.4 21.2 12 21.2 12 17.6 17.6 12 17.6 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="2.7"/></svg>',
+  milk_thistle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c0 8-4.4 12.6-11.4 12.6H5.2C5.2 9 10 4 20 4Z"/><path d="M4.4 20.2c1.8-4.8 5.2-8.2 9.6-10.4"/><path d="M8.6 14.4l.3 3.2M11.8 11.4l.3 3.2"/></svg>',
+  probiotics:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 3.4c0 4.4 7.6 5.6 7.6 10s-7.6 2.9-7.6 7.2"/><path d="M15.8 3.4c0 4.4-7.6 5.6-7.6 10s7.6 2.9 7.6 7.2"/><path d="M9.2 6.7h5.6M9.2 17.3h5.6"/></svg>',
+  curcumin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l4.6 5.4-4.6 9.2-4.6-9.2z"/><path d="M7.4 8.6h9.2M12 8.6v9.2"/></svg>',
+  coq10:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M7 12h2.3l1.5-2.9 2.1 5.8 1.6-3.6H17"/></svg>',
+  iron:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4c3.7 4.2 5.7 6.8 5.7 9.2A5.7 5.7 0 0 1 12 18.3a5.7 5.7 0 0 1-5.7-5.7c0-2.4 2-5 5.7-9.2Z"/><circle cx="12" cy="12.6" r="2.1"/></svg>',
+  calcium:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9.1 3.4h5.8l3.1 5.2-6 12.2-6-12.2z"/><path d="M6.4 8.6h11.2M12 8.6v12.2"/></svg>',
+  vitamin_c:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="1.3"/><path d="M12 6.3v2.6M12 15.1v2.6M6.3 12h2.6M15.1 12h2.6M8 8l1.8 1.8M14.2 14.2 16 16M16 8l-1.8 1.8M9.8 14.2 8 16"/></svg>',
+  folic_acid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.4" r="3.3"/><circle cx="8.4" cy="15.2" r="3.3"/><circle cx="15.6" cy="15.2" r="3.3"/></svg>',
+  vitamin_b2:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 4.4a7.6 7.6 0 0 1 0 15.2"/><path d="M12 19.6a7.6 7.6 0 0 1 0-15.2"/></svg>',
+  zinc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.3l6.6 2.6v6.3c0 4-3 7-6.6 8.5-3.6-1.5-6.6-4.5-6.6-8.5V5.9z"/><path d="M9.5 12.1l1.9 1.9 3.3-3.4"/></svg>'
+};
+
+/* UI 아이콘 */
+var ICON = {
+  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.2 5.2l1.5 1.5M17.3 17.3l1.5 1.5M18.8 5.2l-1.5 1.5M6.7 17.3l-1.5 1.5"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.6 8.6 0 1 0 10.6 10.6Z"/></svg>',
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6 12 4l8 6.6V20h-5.4v-5.6H9.4V20H4Z"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5.2" width="16.8" height="15.4" rx="2.6"/><path d="M8 3.2v4M16 3.2v4M3.6 10.4h16.8"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 20V11.2M9.8 20V5.2M15.2 20v-6.4M20.6 20V8.6"/></svg>',
+  bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5.6 8.4h12.8l-1 11.2H6.6Z"/><path d="M9.2 8.4V6.2a2.8 2.8 0 0 1 5.6 0v2.2"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 5A1.8 1.8 0 0 1 6 3.2h5.2v17.6H6A1.8 1.8 0 0 1 4.2 19Z"/><path d="M19.8 5a1.8 1.8 0 0 0-1.8-1.8h-5.2v17.6H18a1.8 1.8 0 0 0 1.8-1.8Z"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 12.4l4.6 4.6L19.2 7.2"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 12h14.4M12.8 6.2 18.6 12l-5.8 5.8"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5.6M12 7.8v.2"/></svg>',
+  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.4l6 6 6-6"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3.4c.7 4.4 1.6 5.3 6 6-4.4.7-5.3 1.6-6 6-.7-4.4-1.6-5.3-6-6 4.4-.7 5.3-1.6 6-6Z"/></svg>'
+};
+
+function embColor(id){
+  var s = SUPP[id];
+  var slot = s && s.slot ? SLOT_BY_ID[s.slot] : null;
+  if(slot) return slot.v;
+  return id === 'vitamin_b2' ? 'var(--amber)' : 'var(--s-noon)';
+}
+function emblemHtml(id, size){
+  var svg = EMBLEM[id] || EMBLEM.vitamin_d;
+  return '<span class="emb' + (size ? ' emb-' + size : '') + '" style="--c:' + embColor(id) + '" aria-hidden="true">' + svg + '</span>';
+}
+function slotIconHtml(slotId){
+  return '<span class="slot-badge" style="--slot:var(--s-' + slotId + ')" aria-hidden="true">' + (SLOT_ICON[slotId] || SLOT_ICON.morning) + '</span>';
+}
+
+/* ---------------- 13. 화면 조각 ---------------- */
+function sectionLabel(t){ return '<div class="kicker">' + esc(t) + '</div>'; }
+function tagFor(strength){
+  var cls = strength === '강함' ? 'strong' : (strength === '보통' ? 'mid' : 'low');
+  return '<span class="tag ' + cls + '">근거 ' + esc(strength) + '</span>';
+}
+
+function suppChip(item){
+  var reason = item.reason ? '<i>' + esc(item.reason) + '</i>' : '';
+  var weak = item.strength === '제한적' ? '<i class="w">근거 제한적</i>' : '';
+  var warn = item.warning ? '<i class="d">' + esc(warnShort(item)) + '</i>' : '';
+  return '<button class="supp" data-act="open-supp" data-id="' + item.id + '" aria-label="' + esc(item.name) + ' 근거 보기">' +
+    emblemHtml(item.id, 'xs') + '<span class="nm">' + esc(item.name) + '</span>' + reason + weak + warn + '</button>';
+}
+
+function slotRow(slot, items, checked){
+  var empty = !items.length;
+  var icon = slotIconHtml(slot.id);
+  if(empty){
+    return '<div class="row empty" style="--slot:' + slot.v + '">' + icon +
+      '<div class="row-main"><div class="row-head"><span class="row-title">' + esc(slot.label) + '</span>' +
+      '<span class="row-time">' + slot.time + '</span>' +
+      '<span class="row-empty">성분 없음</span></div></div></div>';
+  }
+  var head = '<div class="row-head"><span class="row-title">' + esc(slot.label) + '</span>' +
+    '<span class="row-time">' + slot.time + '</span>' +
+    '<span class="row-count">' + items.length + '</span></div>';
+  var body = '<div class="chips">' + items.map(suppChip).join('') + '</div>' +
+    (SLOT_TIP[slot.id] ? '<p class="tip">' + SLOT_TIP[slot.id] + '</p>' : '');
+  var btn = '<button class="check" data-act="toggle" data-slot="' + slot.id + '" aria-pressed="' + (checked ? 'true' : 'false') + '" aria-label="' + esc(slot.label) + ' 복용 체크">' + ICON.check + '</button>';
+  return '<div class="row' + (checked ? ' done' : '') + '" style="--slot:' + slot.v + '">' + icon +
+    '<div class="row-main">' + head + body + '</div>' + btn + '</div>';
+}
+
+/* --- DayArc --- */
+function arcY(x, x0, x1, baseY, rise){
+  var t = (x - x0) / (x1 - x0);
+  return baseY - Math.sin(t * Math.PI) * rise;
+}
+
+function arcHtml(slotsData, date){
+  var W = 340, H = 142, x0 = 26, x1 = 314, baseY = 86, rise = 42, floor = 104;
+  var checked = checksOf(date);
+  var pts = SLOTS.map(function(s, i){
+    var t = SLOTS.length > 1 ? i / (SLOTS.length - 1) : 0;
+    var x = x0 + t * (x1 - x0);
+    return { s: s, i: i, x: x, y: arcY(x, x0, x1, baseY, rise) };
+  });
+
+  var d = '';
+  for(var x = x0; x <= x1; x += 3){
+    d += (x === x0 ? 'M' : 'L') + x + ' ' + arcY(x, x0, x1, baseY, rise).toFixed(1);
+  }
+  var area = d + ' L' + x1 + ' ' + floor + ' L' + x0 + ' ' + floor + ' Z';
+
+  var nodes = pts.map(function(p){
+    var has = slotsData[p.s.id].length > 0;
+    var on = has && checked[p.s.id];
+    var pop = (state.justChecked === p.s.id) ? ' arc-pop' : '';
+    var halo = has ? '<circle cx="' + p.x + '" cy="' + p.y + '" r="14" fill="' + p.s.v + '" opacity="' + (on ? '.14' : '.08') + '"/>' : '';
+    var core = on
+      ? '<circle cx="' + p.x + '" cy="' + p.y + '" r="8.4" fill="' + p.s.v + '"/>' +
+        '<path d="M' + (p.x - 3.6) + ' ' + (p.y + .2) + ' l2.6 2.7 l4.7-5.3" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'
+      : '<circle cx="' + p.x + '" cy="' + p.y + '" r="6.6" fill="var(--surface)" stroke="' + (has ? p.s.v : 'var(--line-2)') + '" stroke-width="1.5"' + (has ? '' : ' stroke-dasharray="2 2.6"') + '/>' +
+        (has ? '<circle cx="' + p.x + '" cy="' + p.y + '" r="2" fill="' + p.s.v + '"/>' : '');
+    return '<g class="arc-node' + pop + '" data-act="arc-select" data-slot="' + p.s.id + '">' + halo + core +
+      '<text x="' + p.x + '" y="119" text-anchor="middle" font-size="10" font-weight="' + (on ? 750 : 600) + '" fill="' + (on ? 'var(--ink)' : (has ? 'var(--ink-2)' : 'var(--muted)')) + '" style="font-family:var(--font-sans);letter-spacing:-.02em">' + esc(p.s.label) + '</text>' +
+      '<text x="' + p.x + '" y="132" text-anchor="middle" font-size="8" fill="var(--muted)" style="font-family:var(--font-num);letter-spacing:.02em">' + p.s.time + '</text>' +
+    '</g>';
+  }).join('');
+
+  /* 지금 위치 캡슐 마커 */
+  var marker = '';
+  if(date === todayKey()){
+    var now = new Date();
+    var mins = now.getHours() * 60 + now.getMinutes();
+    var seg = 0;
+    for(var i = 0; i < SLOTS.length; i++){
+      var t2 = SLOTS[i].time.split(':');
+      var sm = Number(t2[0]) * 60 + Number(t2[1]);
+      if(mins >= sm) seg = i;
+    }
+    var frac = 0;
+    if(seg < SLOTS.length - 1){
+      var a = SLOTS[seg].time.split(':'), b = SLOTS[seg + 1].time.split(':');
+      var am = Number(a[0]) * 60 + Number(a[1]), bm = Number(b[0]) * 60 + Number(b[1]);
+      frac = Math.max(0, Math.min(1, (mins - am) / (bm - am)));
+    }
+    var p0 = pts[seg], p1 = pts[Math.min(seg + 1, pts.length - 1)];
+    var mx = p0.x + (p1.x - p0.x) * frac;
+    var my = p0.y + (p1.y - p0.y) * frac;
+    var ang = Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180 / Math.PI;
+    marker = '<g class="pill-marker" transform="translate(' + mx.toFixed(1) + ',' + (my - 17).toFixed(1) + ') rotate(' + ang.toFixed(1) + ')" pointer-events="none">' +
+      '<rect x="-10" y="-4" width="20" height="8" rx="4" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.2"/>' +
+      '<rect x="-10" y="-4" width="10" height="8" rx="4" fill="var(--amber)"/>' +
+      '</g>';
+  }
+
+  return '<div class="arc-wrap">' +
+    '<div class="arc-head"><b style="font-family:var(--font-serif);font-size:11.5px;font-weight:600;color:var(--ink-2);letter-spacing:-.01em">하루의 흐름</b><span>Day arc</span></div>' +
+    '<svg class="arc-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="하루 6개 시간대 타임라인">' +
+      '<defs><linearGradient id="arcFill" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="var(--navy)" stop-opacity=".06"/>' +
+        '<stop offset="100%" stop-color="var(--navy)" stop-opacity="0"/>' +
+      '</linearGradient></defs>' +
+      '<path d="' + area + '" fill="url(#arcFill)" pointer-events="none"/>' +
+      '<path d="' + d + '" fill="none" stroke="var(--line-2)" stroke-width="1" stroke-linecap="round" pointer-events="none"/>' +
+      nodes + marker +
+    '</svg>' +
+    '<div class="arc-caption">' + arcCaption(slotsData, date) + '</div>' +
+  '</div>';
+}
+
+function toMin(t){ var p = t.split(':'); return Number(p[0]) * 60 + Number(p[1]); }
+function arcCaption(slotsData, date){
+  if(date !== todayKey()) return '<span>' + esc(shortLabel(date)) + ' 기록을 보고 있어요</span>';
+  var checked = checksOf(date);
+  var pending = [];
+  SLOTS.forEach(function(s){ if(slotsData[s.id].length && !checked[s.id]) pending.push(s); });
+  if(!pending.length){
+    var any = false;
+    SLOTS.forEach(function(s){ if(slotsData[s.id].length) any = true; });
+    if(!any) return '<span>온보딩을 마치면 오늘 스케줄이 채워져요</span>';
+    return '<b>오늘 권장 성분을 모두 확인했어요</b>';
+  }
+  var now = new Date();
+  var mins = now.getHours() * 60 + now.getMinutes();
+  var next = pending[0];
+  for(var i = 0; i < pending.length; i++){ if(toMin(pending[i].time) >= mins){ next = pending[i]; break; } }
+  var ahead = toMin(next.time) >= mins;
+  return '<span>' + (ahead ? '다음' : '남은 일정') + ' · <b>' + esc(next.label) + ' ' + next.time + '</b> · ' +
+    esc(slotsData[next.id].map(function(i){ return i.name; }).join(', ')) + '</span>';
+}
+
+/* --- 주간 스트립 --- */
+function ringSvg(pct){
+  var r = 13.2, c = 2 * Math.PI * r;
+  var on = pct > 0;
+  var dash = on ? (c * Math.min(1, pct)).toFixed(1) : '0';
+  return '<svg class="ring" viewBox="0 0 32 32" aria-hidden="true">' +
+    '<circle cx="16" cy="16" r="' + r + '" fill="none" stroke="var(--line)" stroke-width="1.4"/>' +
+    (on ? '<circle cx="16" cy="16" r="' + r + '" fill="none" stroke="var(--navy)" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="' + dash + ' ' + c.toFixed(1) + '" transform="rotate(-90 16 16)"/>' : '') +
+  '</svg>';
+}
+
+function weekHtml(schedule){
+  var labels = ['일', '월', '화', '수', '목', '금', '토'];
+  var today = todayKey();
+  var cells = '';
+  for(var i = 6; i >= 0; i--){
+    var key = shiftKey(today, -i);
+    var d = parseKey(key);
+    var done = doneCount(key, schedule.slots);
+    var total = schedule.total;
+    var pct = total ? Math.min(1, done / total) : 0;
+    cells += '<button class="wday' + (key === today ? ' is-today' : '') + '" data-act="day" data-date="' + key + '" aria-current="' + (key === state.date) + '">' +
+      '<span class="dot">' + ringSvg(pct) + '<b>' + d.getDate() + '</b></span>' +
+      '<em>' + labels[d.getDay()] + '</em></button>';
+  }
+  return '<div class="week">' +
+    '<div class="week-top"><b>최근 7일</b><span>Last 7</span></div>' +
+    '<div class="week-days">' + cells + '</div>' +
+  '</div>';
+}
+
+/* =====================================================================
+   13.5 내 루틴 · 스택 진단 · 밸런스 엔진 (BM v2)
+   - 저장 키는 항목별로 하나씩 (pilo_stack_<id>, pilo_cond_<date>, pilo_remind_<slot>)
+   - 로드 시 자동 쓰기 없음: 사용자가 누를 때만 저장
+   - 근거: NIH ODS fact sheets, NCCIH, AREDS2(NEI), Cochrane, 식약처 UL
+   ===================================================================== */
+
+/* ---------- 13.5.1 복용 시간·상한·흡수 근거 ---------- */
+var TIMING = {
+  vitamin_d: {
+    why: '지용성이라 지방이 든 식사와 함께 먹을 때 흡수가 더 좋아요. 같은 용량에서 지방식과 함께 먹은 쪽이 약 32% 더 높게 측정된 연구가 있어요.',
+    ul: '상한 4,000 IU/일 (성인, 식품+보충제 합계)',
+    src: 'Dawson-Hughes 등 2015 · NIH ODS Vitamin D'
+  },
+  vitamin_b_complex: {
+    why: '수용성이라 시간대 제약이 크지 않아요. 다만 늦은 밤 복용 후 잠이 얕아졌다는 사람이 있어 아침 식후로 두었어요.',
+    ul: 'B6 상한 100mg/일 (US) · EFSA는 2023년 12mg/일로 더 낮게 권고',
+    src: 'NIH ODS Vitamin B6'
+  },
+  lutein: {
+    why: '카로티노이드라 식사 속 지방과 함께 흡수돼요. 3~5g 정도의 지방만 있어도 흡수가 도와요.',
+    ul: '상한 설정 없음 · 20mg/일 이하는 안전하다고 평가돼요',
+    src: 'Linus Pauling Institute · AREDS2(NEI)'
+  },
+  milk_thistle: {
+    why: '정해진 복용 시간 기준은 없어요. 위가 불편하면 식사와 함께 먹는 편이 좋아요.',
+    ul: '상한 설정 없음 (고품질 근거 부족)',
+    src: 'NCCIH Milk Thistle'
+  },
+  omega_3: {
+    why: '지용성이라 식사와 함께 먹으면 흡수가 좋고, 트림·속쓰림도 줄어요.',
+    ul: '상한 없음 · EPA+DHA 합계 5g/일 이하 권고(FDA)',
+    src: 'NIH ODS Omega-3 Fatty Acids'
+  },
+  magnesium: {
+    why: '취침 전에 두면 이완·수면 관련 연구와 맞물려요. 다만 근거 크기는 크지 않아요.',
+    ul: '상한 350mg/일 (보충제·의약품 기준)',
+    src: 'NIH ODS Magnesium'
+  },
+  iron: {
+    why: '공복 흡수가 좋지만 속이 불편하면 식사와 함께. 비타민C와 같이 먹으면 흡수가 도와요.',
+    ul: '상한 45mg/일 (성인)',
+    src: 'NIH ODS Iron'
+  },
+  calcium: {
+    why: '식사와 함께 먹을 때 흡수가 좋아요. 한 번에 500mg 이하로 나눠 먹는 게 유리해요.',
+    ul: '상한 2,500mg/일 (19~50세) · 2,000mg/일 (51세 이상)',
+    src: 'NIH ODS Calcium'
+  },
+  vitamin_b2: {
+    why: '수용성이라 시간대 제약이 없어요. 식사와 함께 먹으면 위장 부담이 적어요.',
+    ul: '상한 설정 없음',
+    src: 'NIH ODS Riboflavin'
+  },
+  vitamin_c: {
+    why: '위장이 예민하면 식후가 편해요. 1,000mg을 넘기면 흡수율이 떨어져 나눠 먹는 게 좋아요.',
+    ul: '상한 2,000mg/일',
+    src: 'NIH ODS Vitamin C'
+  },
+  folic_acid: {
+    why: '시간대 제약은 없어요. 임신 준비 중이라면 하루 400mcg를 꾸준히가 핵심이에요.',
+    ul: '상한 1,000mcg/일 (합성 엽산)',
+    src: 'NIH ODS Folate'
+  },
+  zinc: {
+    why: '공복 흡수가 좋지만 메스꺼울 수 있어 식사와 함께가 무난해요.',
+    ul: '상한 40mg/일 (성인)',
+    src: 'NIH ODS Zinc'
+  },
+  curcumin: {
+    why: '흡수율이 낮아 지방이 든 식사와 함께 먹어야 해요. 후추 추출물(피페린)이 들어간 제품이 흡수를 도와요.',
+    ul: '상한 설정 없음 · 흡수형 제품은 간 손상 보고가 있어요',
+    src: 'NCCIH Turmeric'
+  },
+  probiotics: {
+    why: '식사 직전이나 식사와 함께 먹을 때 균 생존율이 가장 높았어요(식후 30분은 가장 낮음).',
+    ul: '상한 설정 없음 · 균주별로 근거가 달라요',
+    src: 'Tompkins 등 2011 · NCCIH Probiotics'
+  },
+  coq10: {
+    why: '지용성이라 식사와 함께. 늦은 밤 복용 시 잠이 얕아졌다는 보고가 있어 오후로 두었어요.',
+    ul: '상한 설정 없음',
+    src: 'NCCIH Coenzyme Q10'
+  }
+};
+
+/* 시간대 한 줄 이유 */
+var SLOT_TIP = {
+  fasting: '공복에 두는 성분만 모았어요. 속이 쓰리면 식후로 옮겨도 괜찮아요.',
+  morning: '지용성·에너지 대사 성분을 아침 식후에 모았어요. 지방이 든 식사와 함께 드세요.',
+  noon: '점심 식사와 함께 흡수를 돕는 조합이에요.',
+  afternoon: '오후에 나눠 두면 한 번에 몰리지 않아요.',
+  evening: '저녁 식사와 함께 두면 흡수가 안정적이에요.',
+  night: '취침 전 이완 계열만 남겼어요. 수면을 방해할 수 있는 성분은 빼두었어요.'
+};
+
+/* 제품 단위로 꼭 봐야 하는 용량 메모 */
+var PRODUCT_NOTE = {
+  vitamin_d: '이 제품은 1정 5,000 IU예요. 성인 상한(4,000 IU/일)을 넘으니 격일 복용이 안전해요. 1,000~2,000 IU 제품이면 매일 드실 수 있어요.',
+  calcium: '칼슘은 한 번에 500mg 이하로 나눠 먹을 때 흡수가 좋아요. 라벨의 1일 섭취량을 확인하세요.',
+  iron: '철분 25mg 이상을 아연과 동시에 먹으면 아연 흡수가 줄어요. 라벨에서 함량을 확인하세요.',
+  vitamin_b_complex: 'B군 제품은 B6 함량을 보세요. 미국 상한은 100mg/일이지만 유럽식품안전청(EFSA)은 2023년 12mg/일로 더 낮게 잡았어요.',
+  magnesium: '마그네슘 보충제 상한은 350mg/일이에요. 설사가 나면 용량을 줄이세요.'
+};
+
+/* 칩에는 짧은 경고만 (전문은 상세 시트·진단 블록에) */
+function warnShort(item){
+  var w = String(item.warning || '');
+  var rules = [
+    [/갑상상약/, '갑상상약 4시간'],
+    [/갑상선약/, '갑상선약 4시간'],
+    [/출혈/, '출혈 주의'],
+    [/와파린/, '와파린 확인'],
+    [/알레르기/, '알레르기 주의'],
+    [/당뇨약/, 'B12 결핍'],
+    [/상호작용/, '상호작용 주의']
+  ];
+  for(var i = 0; i < rules.length; i++){ if(rules[i][0].test(w)) return rules[i][1]; }
+  return w.length > 14 ? w.slice(0, 13) + '…' : w;
+}
+
+/* ---------- 13.5.2 성분 간 상호작용 규칙 ---------- */
+var PAIRS = [
+  { a:'iron', b:'calcium', gap:120, kind:'spacing', title:'철분 ↔ 칼슘',
+    why:'칼슘이 철분 흡수를 방해할 수 있어 2시간 이상 떨어뜨리는 게 좋아요.' },
+  { a:'iron', b:'zinc', gap:120, kind:'spacing', title:'철분 ↔ 아연',
+    why:'철분 25mg 이상을 아연과 동시에 먹으면 아연 흡수가 줄어요.' },
+  { a:'calcium', b:'magnesium', gap:120, kind:'spacing', title:'칼슘 ↔ 마그네슘',
+    why:'고용량을 한 번에 먹으면 흡수 경쟁이 있어요. 시간대를 나누면 좋아요.' },
+  { a:'iron', b:'vitamin_c', kind:'good', title:'철분 + 비타민C',
+    why:'비타민C는 철분 흡수를 돕는 조합이에요.' },
+  { a:'calcium', b:'vitamin_d', kind:'good', title:'칼슘 + 비타민D',
+    why:'비타민D는 칼슘 흡수를 돕는 조합이에요.' },
+  { a:'vitamin_b_complex', b:'folic_acid', kind:'info', title:'B군 · 엽산 겹침',
+    why:'B 컴플렉스에 엽산이 들어있다면 합계를 확인하세요(엽산 상한 1,000mcg/일).' },
+  { a:'vitamin_b_complex', b:'vitamin_b2', kind:'info', title:'B군 · B2 겹침',
+    why:'B 컴플렉스에 B2가 들어있으면 따로 더 먹을 필요는 없어요.' }
+];
+
+/* 기존 경고 규칙에 근거 기반 항목 추가 */
+WARNINGS.push(
+  { supp:'iron', trigger:'medication', value:'갑상선약', label:'갑상선약(레보티록신)은 철분과 4시간 이상 떨어뜨려야 해요 · 처방의와 확인' },
+  { supp:'calcium', trigger:'medication', value:'갑상선약', label:'갑상선약(레보티록신)은 칼슘과 4시간 이상 떨어뜨려야 해요 · 처방의와 확인' },
+  { supp:'curcumin', trigger:'medication', value:'항응고제·혈전용해제', label:'출혈 위험 보고가 있어요 · 복용 전 상담 필요' },
+  { supp:'coq10', trigger:'medication', value:'항응고제·혈전용해제', label:'와파린 작용에 영향을 줄 수 있어 INR 확인이 필요해요' },
+  { supp:'probiotics', trigger:'medication', value:'면역억제제', label:'면역이 많이 떨어진 경우 감염 위험이 보고돼요 · 상담 필요' }
+);
+
+/* ---------- 13.5.3 목표 풀 · 타깃 ---------- */
+var TARGET_BASE = [
+  { id:'vitamin_d', w:1.0, why:'국민건강영양조사에서 결핍이 가장 흔한 성분이에요' },
+  { id:'omega_3',  w:0.8, why:'국내 조사에서 꾸준히 부족 영양소로 꼽혀요' }
+];
+var TARGET_STAT = [
+  { id:'calcium', w:0.5, why:'국민건강영양조사 부족 1위 · 다만 식품 섭취가 먼저예요' }
+];
+var GOAL_POOL = {
+  '피로':     [ {id:'vitamin_b_complex',w:1}, {id:'magnesium',w:1}, {id:'coq10',w:.6,gate:'statin'}, {id:'iron',w:.6,gate:'female'} ],
+  '수면':     [ {id:'magnesium',w:1} ],
+  '소화':     [ {id:'probiotics',w:1}, {id:'milk_thistle',w:1} ],
+  '눈 건강':  [ {id:'lutein',w:1} ],
+  '면역':     [ {id:'vitamin_d',w:1}, {id:'vitamin_c',w:.8} ],
+  '피부':     [ {id:'vitamin_c',w:1} ],
+  '스트레스': [ {id:'magnesium',w:1}, {id:'vitamin_b_complex',w:.8} ],
+  '관절':     [ {id:'curcumin',w:1} ]
+};
+
+function goalPool(g){
+  var pool = GOAL_POOL[g] || [];
+  var p = profile() || {};
+  var a = advanced() || {};
+  return pool.filter(function(x){
+    if(!x.gate) return true;
+    if(x.gate === 'female') return p.gender === '여성';
+    if(x.gate === 'statin') return (a.medications || []).indexOf('콜레스테롤약(스타틴)') > -1;
+    return false;
+  });
+}
+
+/* ---------- 13.5.4 내 루틴(스택) 상태 ---------- */
+var STACK_KEY = 'pilo_stack_';
+function stackOf(id){
+  var v = lsGet(STACK_KEY + id);
+  return (v === 'owned' || v === 'want') ? v : null;
+}
+function setStack(id, v){
+  if(v === 'owned' || v === 'want') lsSet(STACK_KEY + id, v);
+  else lsDel(STACK_KEY + id);
+}
+function stackIds(kind){
+  var out = [];
+  SUPPLEMENTS.forEach(function(s){ if(stackOf(s.id) === kind) out.push(s.id); });
+  return out;
+}
+function ownedIds(){ return stackIds('owned'); }
+function wantIds(){ return stackIds('want'); }
+
+/* 현재 루틴 = (먹는 중 표시) + (추천 스케줄 중 '찾는 중'이 아닌 것) */
+function stackModel(){
+  var p = profile(), a = advanced();
+  var sched = scheduleFor(p, a);
+  var ids = [], src = {}, set = {};
+  function add(id, k){
+    if(!SUPP[id] || set[id]) return;
+    set[id] = 1; ids.push(id); src[id] = k;
+  }
+  SUPPLEMENTS.forEach(function(s){ if(stackOf(s.id) === 'owned') add(s.id, 'own'); });
+  sched.scheduledIds.forEach(function(id){ if(stackOf(id) !== 'want') add(id, 'plan'); });
+  var mine = ids.length && Object.keys(src).every(function(k){ return src[k] === 'own'; });
+  return { ids:ids, src:src, set:set, basis: mine ? 'mine' : (ownedIds().length ? 'mixed' : 'plan') };
+}
+
+function evidenceScore(id){
+  var s = SUPP[id];
+  if(!s) return .5;
+  return s.strength === '강함' ? 1 : (s.strength === '보통' ? .7 : .4);
+}
+
+/* ---------- 13.5.5 충돌 진단 ---------- */
+function slotOfId(id){
+  var s = SUPP[id];
+  return s && s.slot ? s.slot : null;
+}
+function detectConflicts(ids){
+  var out = [];
+  for(var i = 0; i < PAIRS.length; i++){
+    var r = PAIRS[i];
+    if(ids.indexOf(r.a) === -1 || ids.indexOf(r.b) === -1) continue;
+    var sa = slotOfId(r.a), sb = slotOfId(r.b);
+    var gapH = (sa && sb) ? Math.abs(toMin(SLOT_BY_ID[sa].time) - toMin(SLOT_BY_ID[sb].time)) / 60 : null;
+    var ok = r.kind === 'spacing' ? (gapH === null ? null : gapH * 60 >= r.gap) : true;
+    out.push({ a:r.a, b:r.b, kind:r.kind, title:r.title, why:r.why, gapH:gapH, ok:ok });
+  }
+  return out;
+}
+function duplicateNotes(ids){
+  var out = [];
+  if(ids.indexOf('vitamin_b_complex') > -1 && ids.indexOf('vitamin_b2') > -1)
+    out.push('B 컴플렉스와 B2가 겹쳐요. B2를 따로 더 먹을 필요는 없어요.');
+  if(ids.indexOf('vitamin_b_complex') > -1 && ids.indexOf('folic_acid') > -1)
+    out.push('B 컴플렉스에 엽산이 들어있다면 합계가 1,000mcg를 넘지 않는지 확인하세요.');
+  return out;
+}
+
+/* ---------- 13.5.6 밸런스 점수 ---------- */
+function scoreStack(ids){
+  var p = profile() || {};
+  var set = {};
+  ids.forEach(function(i){ set[i] = 1; });
+
+  /* 축1 · 목표 적합도 */
+  var need = 0, got = 0;
+  TARGET_BASE.forEach(function(t){ need += t.w; if(set[t.id]) got += t.w; });
+  TARGET_STAT.forEach(function(t){ need += t.w; if(set[t.id]) got += t.w; });
+  var goals = normalizeGoal(p.goal);
+  goals.forEach(function(g){
+    var pool = goalPool(g);
+    if(!pool.length) return;
+    var tot = 0, hit = 0;
+    pool.forEach(function(x){ tot += x.w; if(set[x.id]) hit += x.w; });
+    need += 1;
+    got += tot ? (hit / tot) : 0;
+  });
+  var fit = need ? Math.max(0, Math.min(1, got / need)) : 0;
+
+  /* 축2 · 시간대 흡수 분산 */
+  var bySlot = {}, slotted = 0, noSlot = 0;
+  SLOTS.forEach(function(s){ bySlot[s.id] = 0; });
+  ids.forEach(function(id){
+    var sl = slotOfId(id);
+    if(sl && bySlot[sl] !== undefined){ bySlot[sl]++; slotted++; } else noSlot++;
+  });
+  var pen = 0;
+  var cap = 2;
+  SLOTS.forEach(function(s){ if(bySlot[s.id] > cap) pen += (bySlot[s.id] - cap) * 0.12; });
+  if(slotted === 1 && ids.length > 2) pen += 0.10;
+  if(noSlot) pen += noSlot * 0.08;
+  var conflicts = detectConflicts(ids);
+  var badSpacing = 0;
+  conflicts.forEach(function(c){ if(c.kind === 'spacing' && c.ok === false) badSpacing++; });
+  pen += badSpacing * 0.18;
+  var timing = Math.max(0, Math.min(1, 1 - pen));
+
+  /* 축3 · 안전·근거 */
+  var ev = 0;
+  ids.forEach(function(id){ ev += evidenceScore(id); });
+  ev = ids.length ? ev / ids.length : 0;
+  var safetyPen = 0, warns = [];
+  var a = advanced();
+  ids.forEach(function(id){
+    var w = warningFor(id, a);
+    if(w){ warns.push({ id:id, label:w }); safetyPen += 0.30; }
+  });
+  var dup = duplicateNotes(ids);
+  safetyPen += dup.length * 0.06;
+  var safety = Math.max(0, Math.min(1, ev - safetyPen));
+
+  var total = Math.round(45 * fit + 30 * timing + 25 * safety);
+  total = Math.max(0, Math.min(100, total));
+  return {
+    total: total,
+    fit: Math.round(fit * 100),
+    timing: Math.round(timing * 100),
+    safety: Math.round(safety * 100),
+    conflicts: conflicts, badSpacing: badSpacing, warns: warns, dup: dup,
+    bySlot: bySlot, empty: ids.length === 0
+  };
+}
+
+/* ---------- 13.5.7 빈틈 후보 ---------- */
+function gapWhy(id, kind){
+  if(kind === 'want') return '찾는 중으로 표시한 성분이에요';
+  var t = TARGET_BASE.concat(TARGET_STAT).filter(function(x){ return x.id === id; })[0];
+  if(t) return t.why;
+  var p = profile() || {};
+  var goals = normalizeGoal(p.goal);
+  for(var i = 0; i < goals.length; i++){
+    var pool = goalPool(goals[i]);
+    for(var j = 0; j < pool.length; j++){ if(pool[j].id === id) return '목표 ‘' + goals[i] + '’에 연결된 성분이에요'; }
+  }
+  return '루틴에 더하면 균형이 좋아지는 성분이에요';
+}
+
+function gapCandidates(model, base){
+  var cands = {}, order = [];
+  function mark(id, kind){
+    if(!SUPP[id] || !PRODUCTS[id]) return;
+    if(model.set[id]) return;
+    if(!cands[id]){ cands[id] = kind; order.push(id); }
+    else if(kind === 'want') cands[id] = 'want';
+  }
+  wantIds().forEach(function(id){ mark(id, 'want'); });
+  normalizeGoal((profile() || {}).goal).forEach(function(g){
+    goalPool(g).forEach(function(x){ mark(x.id, 'goal'); });
+  });
+  TARGET_BASE.concat(TARGET_STAT).forEach(function(t){ mark(t.id, 'base'); });
+
+  var out = [];
+  order.forEach(function(id){
+    var s = scoreStack(model.ids.concat([id]));
+    var d = s.total - base.total;
+    out.push({ id:id, delta:d, kind:cands[id], why:gapWhy(id, cands[id]), score:s });
+  });
+  out.sort(function(x, y){
+    if((x.kind === 'want') !== (y.kind === 'want')) return x.kind === 'want' ? -1 : 1;
+    return y.delta - x.delta;
+  });
+  return out.filter(function(x){ return x.delta > 0; }).slice(0, 2);
+}
+
+/* ---------- 13.5.8 컨디션 기록 ---------- */
+var COND = [
+  { k:'e', label:'에너지', lo:'낮음', hi:'좋음' },
+  { k:'s', label:'수면',   lo:'얕음', hi:'푹 잠' },
+  { k:'g', label:'속편함', lo:'불편', hi:'편함' }
+];
+function condOf(date){ var o = lsJson('pilo_cond_' + date, null); return (o && typeof o === 'object') ? o : {}; }
+function setCond(date, k, v){
+  var o = condOf(date);
+  if(o[k] === v) delete o[k]; else o[k] = v;
+  if(Object.keys(o).length) lsSet('pilo_cond_' + date, JSON.stringify(o));
+  else lsDel('pilo_cond_' + date);
+  return o;
+}
+function condDays(n, slots){
+  var out = [];
+  var today = todayKey();
+  for(var i = 0; i < n; i++){
+    var key = shiftKey(today, -i);
+    var cond = condOf(key);
+    var total = 0, done = 0;
+    SLOTS.forEach(function(s){
+      if(!slots || !slots[s.id] || !slots[s.id].length) return;
+      total++;
+      if(checksOf(key)[s.id]) done++;
+    });
+    out.push({ key:key, cond:cond, total:total, done:done, pct: total ? done / total : 0, has: Object.keys(cond).length > 0 });
+  }
+  return out;
+}
+
+/* ---------- 13.5.9 알림 시간 · .ics ---------- */
+var REMIND_SLOTS = [
+  { id:'morning', label:'아침' },
+  { id:'noon',    label:'점심' },
+  { id:'evening', label:'저녁' },
+  { id:'night',   label:'취침 전' }
+];
+function remindTime(slotId){
+  var v = lsGet('pilo_remind_' + slotId);
+  if(v && /^\d{2}:\d{2}$/.test(v)) return v;
+  return SLOT_BY_ID[slotId] ? SLOT_BY_ID[slotId].time : '08:00';
+}
+function setRemind(slotId, v){ if(/^\d{2}:\d{2}$/.test(v)) lsSet('pilo_remind_' + slotId, v); }
+
+/* 시간대별 내 루틴 성분 이름 */
+function slotItemsLabel(slotId){
+  var sched = scheduleFor(profile(), advanced());
+  var list = sched.slots[slotId] || [];
+  return list.map(function(i){ return i.name; }).join(', ');
+}
+
+function icsDate(d){
+  return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00';
+}
+function buildIcs(){
+  var sched = scheduleFor(profile(), advanced());
+  var stamp = new Date();
+  var lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//ALRUTIN//Supplement Routine//KO',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH'
+  ];
+  REMIND_SLOTS.forEach(function(rs){
+    var items = (sched.slots[rs.id] || []).map(function(i){ return i.name; });
+    if(!items.length) return;
+    var t = remindTime(rs.id).split(':');
+    var start = new Date(stamp.getFullYear(), stamp.getMonth(), stamp.getDate(), Number(t[0]), Number(t[1]), 0);
+    if(start.getTime() < stamp.getTime()) start.setDate(start.getDate() + 1);
+    lines.push('BEGIN:VEVENT');
+    lines.push('UID:alrutin-' + rs.id + '-' + Date.now() + '@alrutin');
+    lines.push('DTSTAMP:' + icsDate(stamp) + 'Z');
+    lines.push('DTSTART;TZID=Asia/Seoul:' + icsDate(start));
+    lines.push('DURATION:PT5M');
+    lines.push('RRULE:FREQ=DAILY');
+    lines.push('SUMMARY:' + rs.label + ' 영양제 — ' + items.join(', '));
+    lines.push('DESCRIPTION:알루틴에서 만든 복용 알림이에요. 일반 영양 정보이며 의학적 진단·처방이 아닙니다.');
+    lines.push('BEGIN:VALARM');
+    lines.push('TRIGGER:PT0M');
+    lines.push('ACTION:DISPLAY');
+    lines.push('DESCRIPTION:' + rs.label + ' 영양제 시간이에요');
+    lines.push('END:VALARM');
+    lines.push('END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n') + '\r\n';
+}
+
+/* 루틴 요약 텍스트 — 쿠팡 링크 없이 요약과 면책만 */
+function routineText(){
+  var sched = scheduleFor(profile(), advanced());
+  var p = profile() || {};
+  var goals = normalizeGoal(p.goal);
+  var out = [];
+  out.push('[알루틴] 내 영양제 루틴');
+  if(goals.length) out.push('목표: ' + goals.join(' · '));
+  out.push('');
+  SLOTS.forEach(function(s){
+    var list = sched.slots[s.id] || [];
+    if(!list.length) return;
+    out.push(s.label + ' ' + s.time);
+    list.forEach(function(i){ out.push('  · ' + i.name); });
+  });
+  out.push('');
+  var want = wantIds().map(function(id){ return SUPP[id].name; });
+  if(want.length) out.push('채우면 좋은 성분: ' + want.join(', '));
+  out.push('');
+  out.push('일반 영양 정보이며 의학적 진단·처방이 아닙니다.');
+  out.push('복용 중인 약이 있으면 전문가와 상담하세요.');
+  return out.join('\n');
+}
+
+/* 루틴 요약 — 클립보드는 환경에 따라 동작하지 않으므로, 항상 선택 가능한 글로 보여준다 */
+function copyText(t){
+  var ok = false;
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = t;
+    ta.setAttribute('readonly', 'readonly');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0';
+    ta.style.opacity = '0'; ta.style.fontSize = '16px';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+  } catch(e){ ok = false; }
+  return ok;
+}
+
+/* ---------- 13.5.10 UI 조각 ---------- */
+function scoreColor(v){
+  return v >= 75 ? 'var(--navy)' : (v >= 50 ? 'var(--amber)' : 'var(--danger)');
+}
+function gaugeSvg(v){
+  var r = 42, c = 2 * Math.PI * r;
+  var off = c * (1 - Math.max(0, Math.min(1, v / 100)));
+  return '<svg class="gauge-svg" viewBox="0 0 100 100" role="img" aria-label="밸런스 점수 ' + v + '점">' +
+    '<circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="7"' + (v === 0 ? ' stroke-dasharray="3 7"' : '') + '/>' +
+    (v > 0 ? '<circle cx="50" cy="50" r="42" fill="none" stroke="' + scoreColor(v) + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 50 50)"/>' : '') +
+    '<text x="50" y="55" text-anchor="middle" font-size="31" font-weight="500" fill="var(--ink)" style="font-family:var(--font-display)">' + v + '</text>' +
+    '<text x="50" y="70" text-anchor="middle" font-size="7.5" fill="var(--muted)" style="font-family:var(--font-num);letter-spacing:.16em">/100</text>' +
+  '</svg>';
+}
+
+function axisRow(label, v){
+  var w = Math.max(2, Math.round(v));
+  return '<div class="ax"><span>' + esc(label) + '</span>' +
+    '<i><b style="width:' + w + '%;background:' + scoreColor(v) + '"></b></i>' +
+    '<em>' + v + '</em></div>';
+}
+
+function balCardHtml(model, score, gaps){
+  var basis = model.basis === 'plan'
+    ? '<button class="bal-basis" data-act="open-routine">추천 기준 · 내 루틴 체크</button>'
+    : '<button class="bal-basis on" data-act="open-routine">내 루틴 ' + model.ids.length + '개</button>';
+
+  var verdict;
+  if(score.empty){
+    verdict = '먹고 있는 영양제를 체크하면 3축으로 진단해 드려요.';
+  } else if(score.warns.length){
+    verdict = '복용 중인 약과 확인할 성분이 ' + score.warns.length + '개 있어요. 아래 진단을 먼저 봐 주세요.';
+  } else if(score.badSpacing){
+    verdict = '같은 시간대에 부딪히는 성분이 ' + score.badSpacing + '쌍 있어요. 시간을 나누면 흡수가 좋아져요.';
+  } else if(gaps && gaps.length){
+    verdict = '가장 큰 빈틈은 ‘' + SUPP[gaps[0].id].name + '’예요. 채우면 ' + gaps[0].delta + '점 올라가요.';
+  } else {
+    verdict = '세 축에서 고르게 받고 있어요. 지금 루틴에 큰 빈틈은 없어요.';
+  }
+
+  return '<div class="bal">' +
+    '<div class="bal-top"><span class="bal-k">Alrutin balance</span>' + basis + '</div>' +
+    '<div class="bal-main">' +
+      '<div class="gauge">' + gaugeSvg(score.empty ? 0 : score.total) + '</div>' +
+      '<div class="axes">' +
+        axisRow('목표 적합도', score.fit) +
+        axisRow('시간대 분산', score.timing) +
+        axisRow('안전·근거', score.safety) +
+      '</div>' +
+    '</div>' +
+    '<p class="bal-verdict">' + esc(verdict) + '</p>' +
+  '</div>';
+}
+
+/* 진단: 약물·성분 상호작용과 시간 겹침 */
+function dxBlockHtml(model, score){
+  var rows = [];
+  score.warns.forEach(function(w){
+    rows.push('<div class="dx danger">' + ICON.info + '<div><b>' + esc(SUPP[w.id].name) + ' 주의</b><span>' + esc(w.label) + '</span></div></div>');
+  });
+  score.conflicts.forEach(function(c){
+    if(c.kind === 'spacing' && c.ok === false){
+      var gh = c.gapH === null ? '' : ' 지금 ' + (Math.round(c.gapH * 10) / 10) + '시간 차이예요.';
+      rows.push('<div class="dx warn">' + ICON.info + '<div><b>' + esc(c.title) + '</b><span>' + esc(c.why) + gh + '</span></div></div>');
+    }
+  });
+  var good = score.conflicts.filter(function(c){ return c.kind === 'spacing' && c.ok === true; });
+  if(good.length && rows.length === 0){
+    var g0 = good[0];
+    rows.push('<div class="dx good">' + ICON.check + '<div><b>' + esc(g0.title) + ' 간격 확보</b><span>' + (Math.round(g0.gapH * 10) / 10) + '시간 떨어져 있어요.</span></div></div>');
+  }
+  score.dup.forEach(function(d){
+    rows.push('<div class="dx">' + ICON.info + '<div><b>중복 확인</b><span>' + esc(d) + '</span></div></div>');
+  });
+  if(!rows.length) return '';
+  return '<div class="dxhead"><span class="kicker">Check</span><b>루틴 진단 ' + rows.length + '</b></div>' +
+    '<div class="dxlist">' + rows.join('') + '</div>';
+}
+
+function gapCardHtml(g){
+  var s = SUPP[g.id], pr = PRODUCTS[g.id];
+  var tag = tagFor(s.strength);
+  return '<div class="gapc">' +
+    emblemHtml(g.id) +
+    '<div class="gapc-main">' +
+      '<div class="gapc-top"><b>' + esc(s.name) + '</b>' + tag +
+        '<span class="gapc-plus">+' + g.delta + '</span></div>' +
+      '<p class="gapc-why">' + esc(g.why) + '</p>' +
+      '<div class="gapc-act">' +
+        '<button class="chipbtn" data-act="open-supp" data-id="' + g.id + '">자세히</button>' +
+        '<a class="chipbtn go" href="' + pr.url + '" target="_blank" rel="noopener noreferrer">쿠팡에서 보기' + ICON.arrow + '</a>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function gapBlockHtml(model, score, gaps){
+  if(!gaps.length){
+    if(model.basis === 'plan'){
+      return '<div class="gapnote">지금 추천 루틴에 근거 있는 빈틈은 없어요. 먹고 있는 성분을 체크하면 내 기준으로 다시 계산해요.</div>';
+    }
+    return '<div class="gapnote">지금 루틴에서 점수를 더 올릴 성분은 없어요. 목표를 바꾸거나 <button class="linkish" data-act="open-routine">내 루틴</button>을 조정해 보세요.</div>';
+  }
+  var label = gaps[0].kind === 'want' ? '찾는 중인 성분부터' : '지금 보완하면 좋은 성분';
+  return '<div class="gaphead"><span class="kicker">Gap</span><b>' + esc(label) + '</b></div>' +
+    '<div class="gaplist">' + gaps.map(gapCardHtml).join('') + '</div>' +
+    '<p class="ftc-inline">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. · 가격 ' + CHECKED_AT + ' 조회</p>';
+}
+
+/* 원탭 체크 */
+function dueSlotOf(sched, date){
+  var now = new Date();
+  var mins = now.getHours() * 60 + now.getMinutes();
+  var checked = checksOf(date);
+  var past = null, next = null;
+  SLOTS.forEach(function(s){
+    if(!sched.slots[s.id] || !sched.slots[s.id].length) return;
+    if(checked[s.id]) return;
+    if(toMin(s.time) <= mins){ if(!past) past = s; }
+    else if(!next) next = s;
+  });
+  return past || next;
+}
+function onepotHtml(sched, date){
+  var slot = dueSlotOf(sched, date);
+  var allDone = sched.total > 0 && doneCount(date, sched.slots) >= sched.total;
+  if(!slot){
+    return '<div class="onepot done">' + ICON.check + '<span><b>오늘 체크를 모두 마쳤어요</b><i>' +
+      (allDone ? '내일도 같은 시간에 만나요' : '남은 시간대가 없어요') + '</i></span></div>';
+  }
+  var n = sched.slots[slot.id].length;
+  var past = toMin(slot.time) <= (new Date().getHours() * 60 + new Date().getMinutes());
+  return '<div class="onepotbar">' +
+    '<button class="onepot" data-act="onepot" data-slot="' + slot.id + '">' +
+      ICON.check +
+      '<span><b>' + (past ? '지금 한 번에 체크' : '다음 시간대 미리 체크') + ' · ' + esc(slot.label) + '</b>' +
+      '<i>' + slot.time + ' · ' + n + '개 성분</i></span>' +
+      '<em>' + n + '</em>' +
+    '</button>' +
+    '<button class="onepot-all" data-act="allcheck">오늘 전체</button>' +
+  '</div>';
+}
+
+/* 컨디션 3초 기록 */
+function condHtml(date){
+  var o = condOf(date);
+  var rows = COND.map(function(c){
+    var v = o[c.k] || 0;
+    var dots = '';
+    for(var i = 1; i <= 5; i++){
+      dots += '<button class="cdot' + (v >= i ? ' on' : '') + '" data-act="cond" data-k="' + c.k + '" data-v="' + i + '" aria-pressed="' + (v === i) + '" aria-label="' + esc(c.label) + ' ' + i + '점">' + i + '</button>';
+    }
+    return '<div class="cond-row"><span class="cond-l">' + esc(c.label) + '</span>' +
+      '<span class="cond-dots">' + dots + '</span>' +
+      '<span class="cond-v">' + (v ? v + '/5' : '–') + '</span></div>';
+  }).join('');
+  var filled = Object.keys(o).length;
+  return '<div class="cond">' +
+    '<div class="cond-head"><b>컨디션 3초 기록</b><span>' + (filled ? filled + '/3 기록됨' : '1 낮음 · 5 좋음') + '</span></div>' +
+    rows +
+    '<p class="cond-note">기록이 쌓이면 인사이트에서 복용한 날과 비교해 드려요.</p>' +
+  '</div>';
+}
+
+/* 내 루틴 시트 */
+function routineSheetHtml(){
+  var slotOrder = {};
+  SLOTS.forEach(function(s, i){ slotOrder[s.id] = i; });
+  var ordered = SUPPLEMENTS.slice().sort(function(a, b){
+    var ia = a.slot ? slotOrder[a.slot] : 99;
+    var ib = b.slot ? slotOrder[b.slot] : 99;
+    return ia - ib;
+  });
+  var rows = ordered.map(function(s){
+    var st = stackOf(s.id);
+    var slot = s.slot ? SLOT_BY_ID[s.slot] : null;
+    var meta = slot ? slot.label + ' ' + slot.time : '기본 스케줄 제외';
+    var hasProd = !!PRODUCTS[s.id];
+    return '<div class="stk">' +
+      emblemHtml(s.id, 'xs') +
+      '<div class="stk-main"><b>' + esc(s.name) + '</b><span>' + esc(meta) + '</span></div>' +
+      '<div class="stk-chip">' +
+        '<button class="sc own' + (st === 'owned' ? ' on' : '') + '" data-act="stack" data-id="' + s.id + '" data-v="owned" aria-pressed="' + (st === 'owned') + '">먹는 중</button>' +
+        (hasProd ? '<button class="sc want' + (st === 'want' ? ' on' : '') + '" data-act="stack" data-id="' + s.id + '" data-v="want" aria-pressed="' + (st === 'want') + '">찾는 중</button>' : '') +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  var times = REMIND_SLOTS.map(function(rs){
+    return '<label class="tcell"><span>' + esc(rs.label) + '</span>' +
+      '<input type="text" inputmode="numeric" maxlength="5" value="' + remindTime(rs.id) + '" data-remind="' + rs.id + '" aria-label="' + esc(rs.label) + ' 알림 시간"></label>';
+  }).join('');
+
+  return '<div class="backdrop" data-act="close-routine">' +
+    '<div class="sheet" role="dialog" aria-modal="true" aria-label="내 루틴">' +
+      '<div class="grip"></div>' +
+      '<h2>내 루틴</h2>' +
+      '<p class="sub">먹는 중 · 찾는 중을 표시하면 밸런스 점수와 빈틈이 내 기준으로 바뀌어요.</p>' +
+      '<div class="sheet-sec"><h3>성분 15</h3><div class="stk-list">' + rows + '</div></div>' +
+      '<div class="sheet-sec"><h3>캘린더 알림 시간</h3>' +
+        '<div class="tgrid">' + times + '</div>' +
+        '<p class="acc-note" style="margin-top:10px">앱의 스케줄 시간은 그대로 두고, 휴대폰 캘린더에 넣을 알림만 이 시간으로 저장해요.</p>' +
+        '<button class="btn-primary" data-act="ics" style="margin-top:12px">캘린더 알림 파일(.ics) 받기</button>' +
+        '<button class="btn-ghost" data-act="copy-routine">루틴 요약 복사</button>' +
+      '</div>' +
+      '<p class="disc">일반 영양 정보이며 의학적 진단·처방이 아닙니다. 복용 중인 약이 있으면 전문가와 상담하세요.</p>' +
+      '<button class="close-btn" data-act="close-routine">닫기</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function copySheetHtml(){
+  return '<div class="backdrop" data-act="close-copy">' +
+    '<div class="sheet" role="dialog" aria-modal="true" aria-label="루틴 요약">' +
+      '<div class="grip"></div>' +
+      '<h2>루틴 요약</h2>' +
+      '<p class="sub">' + (state.copied ? '클립보드에 복사했어요 · 아래 글을 길게 눌러 확인할 수 있어요' : '아래 글을 길게 눌러 전체 선택 후 복사해 주세요') + '</p>' +
+      '<div class="copybox">' + esc(state.copyText || '') + '</div>' +
+      '<button class="btn-ghost" data-act="copy-again">한 번 더 복사</button>' +
+      '<button class="close-btn" data-act="close-copy">닫기</button>' +
+    '</div>' +
+  '</div>';
+}
+
+/* ---------------- 14. 홈 ---------------- */
+function homeHtml(){
+  var p = profile();
+  var a = advanced();
+  var schedule = scheduleFor(p, a);
+  var date = state.date;
+  var isToday = date === todayKey();
+  var checked = checksOf(date);
+  var done = doneCount(date, schedule.slots);
+  var total = schedule.total;
+  var allDone = total > 0 && done >= total;
+  var streak = streakDays(schedule.slots);
+  var dObj = parseKey(date);
+  var dateLine = pad(dObj.getMonth() + 1) + '.' + pad(dObj.getDate()) + ' · ' + ['일','월','화','수','목','금','토'][dObj.getDay()] + '요일';
+
+  var model = stackModel();
+  var score = scoreStack(model.ids);
+  var gaps = gapCandidates(model, score);
+
+  var goalText;
+  if(p && normalizeGoal(p.goal).length){
+    goalText = '<p class="goal-line"><b>' + esc(normalizeGoal(p.goal).join(', ')) + '</b> 목표에 맞춰 골랐어요 · ' +
+      '<button class="linkish" data-act="open-advanced">' + (a ? '상세설정 수정' : '더 자세히 설정') + '</button></p>';
+  } else {
+    goalText = '<p class="goal-line">온보딩을 마치면 목표에 맞춰 더 정확해져요 · ' +
+      '<button class="linkish" data-act="start-onboard">3문항 시작</button></p>';
+  }
+
+  var resetHtml = state.confirmReset
+    ? '<span class="confirm-inline">' + esc(isToday ? '오늘' : '이 날') + ' 기록을 지울까요? <button class="yes" data-act="reset-confirm">초기화</button><button class="no" data-act="reset-cancel">취소</button></span>'
+    : '<button class="ghostish" data-act="reset-ask">기록 초기화</button>';
+
+  var doneBanner = allDone
+    ? '<div class="banner' + (state.justChecked ? ' pop' : '') + '">' + ICON.check + '<span>' + esc(isToday ? '오늘' : '이 날') + ' 권장 성분을 모두 확인했어요</span></div>'
+    : '';
+
+  var rows = SLOTS.map(function(s){ return slotRow(s, schedule.slots[s.id], !!checked[s.id]); }).join('');
+
+  var band = '<div class="dayband">' +
+    '<div class="dayband-txt">' +
+      '<p class="dayband-date">' + esc(dateLine) + '</p>' +
+      '<h1 class="dayband-title">' + (isToday ? '오늘의 스케줄' : '지난 스케줄') + '</h1>' +
+      '<div class="dayband-count"><b>' + done + '</b><span>/ ' + total + '</span><em>완료</em></div>' +
+      (streak >= 2 ? '<span class="streak">' + ICON.spark + streak + '일 연속 완료</span>' : '') +
+    '</div>' +
+    '<div class="dayband-img"><img src="hero.jpg" alt="앰버 유리병과 골든 소프트젤 스틸라이프"></div>' +
+  '</div>';
+
+  var toolbar = '<div class="toolbar">' + goalText +
+    '<div class="seg" role="tablist" aria-label="보기 방식">' +
+      '<button role="tab" data-act="view" data-v="list" aria-selected="' + (state.view === 'list') + '">리스트</button>' +
+      '<button role="tab" data-act="view" data-v="timeline" aria-selected="' + (state.view === 'timeline') + '">타임라인</button>' +
+    '</div></div>';
+
+  var pastbar = !isToday
+    ? '<div class="pastbar"><span class="mono">' + esc(shortLabel(date)) + ' 기록</span><button class="mini-btn" data-act="today">오늘로</button></div>'
+    : '';
+
+  return '<div class="shell">' +
+    '<div class="screen">' +
+      band +
+      balCardHtml(model, score, gaps) +
+      gapBlockHtml(model, score, gaps) +
+      dxBlockHtml(model, score) +
+      (isToday ? onepotHtml(schedule, date) : '') +
+      toolbar + pastbar +
+      weekHtml(schedule) +
+      arcHtml(schedule.slots, date) +
+      doneBanner +
+      condHtml(date) +
+      '<div class="slots' + (state.view === 'timeline' ? ' timeline' : '') + '">' + rows + '</div>' +
+      (p ? '<div style="display:flex;justify-content:center;gap:16px;margin-top:18px">' +
+        '<button class="linkish" data-act="start-onboard">목표 다시 고르기</button>' +
+        '<button class="linkish" data-act="open-routine">내 루틴 관리</button></div>' : '') +
+      '<div class="foot">' +
+        '<div class="foot-links">' + resetHtml + '<button class="linkish" data-act="goto-evidence">근거·출처 보기</button></div>' +
+        '<p>일반적인 영양 정보이며 진단·처방이 아니에요. 복용 중인 약이나 질환이 있으면 전문가와 상담하세요. 체크 기록은 이 기기에 저장돼요.</p>' +
+        '<p class="sign">알루틴 × WISECHOICE</p>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+/* ---------------- 15. 캘린더 ---------------- */
+function calendarHtml(){
+  var p = profile(), a = advanced();
+  var schedule = scheduleFor(p, a);
+  var y = state.calYear, m = state.calMonth;
+  var firstDay = new Date(y, m, 1).getDay();
+  var daysIn = new Date(y, m + 1, 0).getDate();
+  var today = new Date();
+  var cells = [];
+  for(var i = 0; i < firstDay; i++) cells.push(null);
+  for(var dd = 1; dd <= daysIn; dd++){
+    var key = y + '-' + pad(m + 1) + '-' + pad(dd);
+    var dObj = new Date(y, m, dd);
+    var future = dObj > new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    cells.push({ key: key, day: dd, future: future, isToday: dateKey(dObj) === todayKey() });
+  }
+
+  var completeDays = 0, partialDays = 0;
+  cells.forEach(function(c){
+    if(!c || c.future) return;
+    var dn = doneCount(c.key, schedule.slots);
+    if(schedule.total && dn >= schedule.total) completeDays++;
+    else if(dn > 0) partialDays++;
+  });
+
+  var grid = cells.map(function(c){
+    if(!c) return '<div></div>';
+    if(c.future) return '<div class="cal-cell future">' + c.day + '</div>';
+    var dn = doneCount(c.key, schedule.slots);
+    var total = schedule.total;
+    var pct = total ? Math.min(1, dn / total) : 0;
+    var cls = 'cal-cell' + (c.isToday ? ' today' : '') + (state.date === c.key ? ' sel' : '');
+    var ring = (pct > 0 || c.isToday) ? ringSvg(pct) : '';
+    return '<button class="' + cls + '" data-act="day" data-date="' + c.key + '" aria-label="' + c.key + ' 스케줄 보기">' +
+      '<span class="cal-ring">' + ring + '<b>' + c.day + '</b></span></button>';
+  }).join('');
+
+  var monthName = ['January','February','March','April','May','June','July','August','September','October','November','December'][m];
+
+  return '<div class="shell"><div class="screen">' +
+    '<div class="page-head">' +
+      '<div class="kicker">Calendar</div>' +
+      '<h1>복용 캘린더</h1>' +
+      '<p>날짜를 누르면 그날 스케줄과 체크 기록을 볼 수 있어요.</p>' +
+    '</div>' +
+    '<div class="cal-card">' +
+      '<div class="cal-top">' +
+        '<span class="cal-month">' + y + '.' + pad(m + 1) + '<em>' + monthName + '</em></span>' +
+        '<span class="cal-nav">' +
+          '<button data-act="cal-prev" aria-label="이전 달">' + ICON.back + '</button>' +
+          '<button data-act="cal-next" aria-label="다음 달" style="transform:rotate(180deg)">' + ICON.back + '</button>' +
+        '</span>' +
+      '</div>' +
+      '<div class="cal-grid-head">' + ['일','월','화','수','목','금','토'].map(function(l){ return '<span>' + l + '</span>'; }).join('') + '</div>' +
+      '<div class="cal-grid">' + grid + '</div>' +
+      '<div class="cal-sum"><span>완료<b>' + completeDays + '</b>일</span><span>일부<b>' + partialDays + '</b>일</span><span>오늘 기준<b>' + schedule.total + '</b>개</span></div>' +
+      '<div class="cal-legend">' +
+        '<span><i style="background:var(--navy)"></i>모두 완료</span>' +
+        '<span><i style="background:conic-gradient(var(--navy) 160deg, var(--line) 160deg)"></i>일부 완료</span>' +
+        '<span><i style="background:var(--line)"></i>기록 없음</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="note-box">스케줄 개수는 지금 설정된 목표·상세설정 기준이에요. 설정을 바꾸면 지난 날짜의 완료 표시도 새 기준으로 다시 계산됩니다.</div>' +
+  '</div></div>';
+}
+
+/* ---------------- 16. 인사이트 ---------------- */
+function trendHtml(schedule){
+  var days = condDays(14, schedule.slots).slice().reverse();
+  var sum = 0, cnt = 0;
+  var labels = ['일','월','화','수','목','금','토'];
+  var bars = days.map(function(d){
+    if(d.total) { sum += d.pct; cnt++; }
+    var h = d.total ? Math.round(d.pct * 100) : 0;
+    var obj = parseKey(d.key);
+    var isT = d.key === todayKey();
+    return '<div class="tbar' + (isT ? ' today' : '') + '" title="' + esc(shortLabel(d.key)) + ' ' + h + '%">' +
+      '<i style="height:' + Math.max(3, Math.round(h * 0.52)) + 'px"></i>' +
+      '<em>' + labels[obj.getDay()] + '</em>' +
+    '</div>';
+  }).join('');
+  var avg = cnt ? Math.round(sum / cnt * 100) : 0;
+  return '<div class="ins-card">' +
+    '<div class="ins-head"><b>최근 14일 복용률</b><span class="mono">평균 ' + avg + '%</span></div>' +
+    '<div class="trend">' + bars + '</div>' +
+    '<p class="ins-note">막대는 그날 스케줄 중 체크한 비율이에요. 기록이 없던 날은 낮게 보여요.</p>' +
+  '</div>';
+}
+
+function compareHtml(schedule){
+  var days = condDays(7, schedule.slots).filter(function(d){ return Object.keys(d.cond).length > 0; });
+  if(!days.length){
+    return '<div class="ins-card">' +
+      '<div class="ins-head"><b>복용한 날 vs 덜 먹은 날 · 최근 7일</b><span class="mono">기록 0일</span></div>' +
+      '<p class="ins-empty">홈에서 컨디션을 3일 이상 기록하면 비교가 나와요. 기록이 쌓일수록 정확해져요.</p>' +
+    '</div>';
+  }
+  var good = days.filter(function(d){ return d.total > 0 && d.pct >= 0.999; });
+  var low = days.filter(function(d){ return !(d.total > 0 && d.pct >= 0.999); });
+  function avgOf(list, k){
+    var arr = list.filter(function(d){ return d.cond[k]; }).map(function(d){ return d.cond[k]; });
+    if(!arr.length) return null;
+    return arr.reduce(function(a, b){ return a + b; }, 0) / arr.length;
+  }
+  var rows = COND.map(function(c){
+    var g = avgOf(good, c.k), l = avgOf(low, c.k);
+    var gp = g === null ? 0 : Math.round(g / 5 * 100);
+    var lp = l === null ? 0 : Math.round(l / 5 * 100);
+    return '<div class="cmp-row">' +
+      '<span class="cmp-l">' + esc(c.label) + '</span>' +
+      '<div class="cmp-bars">' +
+        '<div class="cmp-b good"><i style="width:' + (gp || 2) + '%"></i><b>' + (g === null ? '–' : g.toFixed(1)) + '</b></div>' +
+        '<div class="cmp-b low"><i style="width:' + (lp || 2) + '%"></i><b>' + (l === null ? '–' : l.toFixed(1)) + '</b></div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  var enough = good.length >= 2 && low.length >= 2;
+  return '<div class="ins-card">' +
+    '<div class="ins-head"><b>복용한 날 vs 덜 먹은 날 · 최근 7일</b><span class="mono">' + days.length + '일 기록</span></div>' +
+    '<div class="cmp-legend"><span class="g"><i></i>모두 체크 ' + good.length + '일</span><span class="l"><i></i>덜 체크 ' + low.length + '일</span></div>' +
+    rows +
+    (enough
+      ? '<p class="ins-note">숫자는 1~5점 기록의 평균이에요. 함께 움직인다고 해서 원인이라는 뜻은 아니에요.</p>'
+      : '<p class="ins-note">한쪽 기록이 적어 비교가 아직 이르러요. 3일 이상 쌓이면 더 또렷해져요.</p>') +
+  '</div>';
+}
+
+function insightHtml(){
+  var p = profile(), a = advanced();
+  var schedule = scheduleFor(p, a);
+
+  var cards = RANKING.map(function(r){
+    return '<div class="rank-row' + (r.rank <= 3 ? ' top' : '') + '">' +
+      '<span class="rank-no">' + pad(r.rank) + '</span>' +
+      '<div style="min-width:0">' +
+        '<div class="rank-name">' + esc(r.name) + tagFor(r.strength) + '</div>' +
+        '<p class="rank-stat">' + esc(r.stat) + '</p>' +
+        '<p class="rank-note">' + esc(r.note) + '</p>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  return '<div class="shell"><div class="screen">' +
+    '<div class="page-head">' +
+      '<div class="kicker">Insight</div>' +
+      '<h1>내 기록과 한국인 통계</h1>' +
+      '<p>복용 체크와 컨디션 기록은 내 기록이에요. 아래 통계는 국민건강영양조사 등 공개 자료 기반의 일반 정보입니다.</p>' +
+    '</div>' +
+    trendHtml(schedule) +
+    compareHtml(schedule) +
+    '<div class="ins-sec">' + sectionLabel('한국인 부족 영양소') + '</div>' +
+    '<div class="rank-list">' + cards + '</div>' +
+    '<div class="note-box">통계는 모집단 기준이라 개인의 실제 결핍 여부와는 다를 수 있어요. 정확한 판단은 혈액검사 등으로 확인합니다.</div>' +
+  '</div></div>';
+}
+
+/* ---------------- 17. 쇼핑 ---------------- */
+var PROD_SUB = {
+  vitamin_d:         '뼈·면역 기초',
+  omega_3:           '혈중 지질·순환',
+  magnesium:         '수면·근육 이완',
+  vitamin_b_complex: '에너지 대사·피로',
+  lutein:            '황반·눈 건강',
+  milk_thistle:      '간 수치 보조',
+  probiotics:        '장내 환경·소화',
+  curcumin:          '관절·항산화',
+  coq10:             '스타틴 복용자 보조',
+  iron:              '철분 보충·여성 맞춤',
+  calcium:           '골밀도·칼슘 보충',
+  vitamin_c:         '항산화·흡연자 보정',
+  folic_acid:        '임신 준비·세포 분열'
+};
+
+function productCard(id, slotId, scheduled){
+  var pr = PRODUCTS[id];
+  if(!pr) return '';
+  var s = SUPP[id];
+  var slot = slotId ? SLOT_BY_ID[slotId] : (s && s.slot ? SLOT_BY_ID[s.slot] : null);
+  var st = stackOf(id);
+  return '<a class="prow" href="' + pr.url + '" target="_blank" rel="noopener noreferrer">' +
+    emblemHtml(id) +
+    '<div class="prow-main">' +
+      '<div class="prow-top"><b>' + esc(s ? s.name : id) + '</b>' +
+        '<span class="prow-sub">' + esc(PROD_SUB[id] || '성분 보충') + '</span></div>' +
+      '<p class="prow-prod">' + esc(pr.name) + '</p>' +
+      '<div class="prow-meta">' +
+        '<span class="price">' + comma(pr.price) + '원</span>' +
+        (pr.rocket ? '<span class="badge-rocket">로켓</span>' : '') +
+        (st === 'owned' ? '<span class="badge-mine">먹는 중</span>' : (st === 'want' ? '<span class="badge-want">찾는 중</span>' : (scheduled ? '<span class="badge-mine">내 스케줄</span>' : ''))) +
+        (slot ? '<span class="badge-time">' + esc(slot.label) + ' ' + slot.time + '</span>' : '') +
+        '<span class="pill-go">쿠팡에서 보기' + ICON.arrow + '</span>' +
+      '</div>' +
+      '</div>' +
+  '</a>';
+}
+
+function shopHtml(){
+  var p = profile(), a = advanced();
+  var schedule = scheduleFor(p, a);
+  var want = wantIds();
+  var schedIds = schedule.scheduledIds.filter(function(id, i, arr){ return arr.indexOf(id) === i && PRODUCTS[id] && want.indexOf(id) === -1; });
+  var restIds = PRODUCT_ORDER.filter(function(id){ return schedIds.indexOf(id) === -1 && want.indexOf(id) === -1; });
+
+  var groups = '';
+  if(want.length){
+    groups += '<div class="shop-group fill">' +
+      '<div class="grp-head"><span class="grp-title">내 루틴 채우기</span><span class="grp-count">' + want.length + ' items</span></div>' +
+      '<p class="grp-sub">찾는 중으로 표시한 성분이에요. 같은 성분이 겹치지 않게 하나만 고르세요.</p>' +
+      want.map(function(id){ return productCard(id, SUPP[id].slot, false); }).join('') + '</div>';
+  }
+  if(schedIds.length){
+    groups += '<div class="shop-group">' +
+      '<div class="grp-head"><span class="grp-title">내 스케줄 기준</span><span class="grp-count">' + schedIds.length + ' items</span></div>' +
+      schedIds.map(function(id){ return productCard(id, SUPP[id].slot, true); }).join('') + '</div>';
+  }
+  if(restIds.length){
+    groups += '<div class="shop-group">' +
+      '<div class="grp-head"><span class="grp-title">' + (schedIds.length ? '그 외 성분' : '전체 성분') + '</span><span class="grp-count">' + restIds.length + ' items</span></div>' +
+      restIds.map(function(id){ return productCard(id, SUPP[id].slot, false); }).join('') + '</div>';
+  }
+
+  return '<div class="shell"><div class="screen">' +
+    '<div class="banner-img">' +
+      '<img src="shop-banner.jpg" alt="앰버 유리병과 골든 소프트젤 큐레이션 스틸라이프">' +
+      '<div class="banner-txt"><b>큐레이션 13</b><small>Price checked ' + CHECKED_AT.replace(/-/g, '.') + '</small></div>' +
+    '</div>' +
+    '<div class="page-head" style="margin-top:20px">' +
+      '<div class="kicker">Shop</div>' +
+      '<h1>성분별 구매 링크</h1>' +
+      '<p>실제 판매 중인 제품을 성분별로 하나씩 골랐어요. 가격은 ' + CHECKED_AT + ' 조회 기준이고 쿠팡에서 달라질 수 있어요. 성분·함량은 제품 라벨을 확인하세요.</p>' +
+    '</div>' +
+    '<div class="ftc">' + ICON.info + '<span><b>대가성 고지</b><br>' + FTC + '</span></div>' +
+    '<div class="shop-cta"><button class="mini-btn" data-act="open-routine">내 루틴 관리</button><span>먹는 중 · 찾는 중을 표시하면 이 순서가 바뀌어요</span></div>' +
+    groups +
+    '<p class="shop-note legal">' + FTC + '</p>' +
+    '<p class="shop-note">비타민B2·아연은 근거가 약해 일상 스케줄에서 뺀 성분이라 제품 링크를 걸지 않았어요. 근거 탭에서 연구 내용을 볼 수 있습니다. 가격·재고·배송 조건은 판매 페이지에서 확인하세요.</p>' +
+  '</div></div>';
+}
+
+/* ---------------- 18. 근거 ---------------- */
+function evidenceHtml(){
+  var items = SUPPLEMENTS.map(function(s){
+    var papers = EVIDENCE[s.id] || [];
+    var open = state.openEvidence === s.id;
+    var note = EVIDENCE_NOTE[s.id];
+    var slot = s.slot ? SLOT_BY_ID[s.slot] : null;
+    var meta = slot ? ('스케줄 · ' + slot.label + ' ' + slot.time) : '스케줄 제외 · 근거 탭 전용';
+    var bodyPaper = papers.map(function(pp){
+      return '<p class="paper' + (pp.c ? ' caution' : '') + '">' + esc(pp.t) +
+        (pp.src ? ' <a href="' + pp.src + '" target="_blank" rel="noopener noreferrer">원문</a>' : '') + '</p>';
+    }).join('');
+    var tmx = TIMING[s.id] || {};
+    var body = open
+      ? '<div class="acc-body">' + (tmx.why ? '<p class="evtip"><b>왜 이 시간대</b>' + esc(tmx.why) + '</p>' : '') + bodyPaper + (note ? '<p class="acc-note">' + esc(note) + '</p>' : '') + '</div>'
+      : '';
+    return '<div class="acc-item' + (open ? ' open' : '') + '">' +
+      '<button class="acc-head" data-act="acc" data-id="' + s.id + '" aria-expanded="' + open + '">' +
+        emblemHtml(s.id) +
+        '<span class="acc-t"><b>' + esc(s.name) + '</b><span>' + esc(meta) + '</span></span>' +
+        tagFor(s.strength) +
+        '<span class="cv">' + ICON.down + '</span>' +
+      '</button>' + body + '</div>';
+  }).join('');
+
+  return '<div class="shell"><div class="screen">' +
+    '<div class="banner-img">' +
+      '<img src="evidence-banner.jpg" alt="보태니컬 표본과 페트리디시 스틸라이프">' +
+      '<div class="banner-txt"><b>근거 등급</b><small>15 ingredients</small></div>' +
+    '</div>' +
+    '<div class="page-head" style="margin-top:20px">' +
+      '<div class="right">' +
+        '<div>' +
+          '<div class="kicker">Reference</div>' +
+          '<h1>성분별 연구 근거</h1>' +
+          '<p>근거가 약하면 "제한적"으로 표기해요. 논문 요약은 원문을 줄인 수준이고 효능을 보장하지 않습니다.</p>' +
+        '</div>' +
+        '<button class="mini-btn" data-act="open-source">자료 출처</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="acc">' + items + '</div>' +
+    '<div class="note-box">이 화면은 일반 정보 제공 목적이며 질병의 진단·치료·예방을 목적으로 하지 않습니다. 복용 중인 약이 있거나 임신·수유 중이면 복용 전에 의사·약사와 상담하세요.</div>' +
+  '</div></div>';
+}
+
+/* ---------------- 19. 시트 ---------------- */
+function sheetHtml(id){
+  var s = SUPP[id];
+  if(!s) return '';
+  var p = profile(), a = advanced();
+  var schedule = scheduleFor(p, a);
+  var item = null;
+  SLOTS.forEach(function(sl){
+    schedule.slots[sl.id].forEach(function(it){ if(it.id === id) item = it; });
+  });
+  var slot = s.slot ? SLOT_BY_ID[s.slot] : null;
+  var papers = EVIDENCE[id] || [];
+  var pr = PRODUCTS[id];
+  var note = EVIDENCE_NOTE[id];
+  var tm = TIMING[id] || {};
+  var st = stackOf(id);
+  var model = stackModel();
+
+  var pairNotes = PAIRS.filter(function(r){
+    if(r.a !== id && r.b !== id) return false;
+    var other = r.a === id ? r.b : r.a;
+    return model.set[other];
+  });
+
+  var stackToggle = pr
+    ? '<div class="sheet-sec"><h3>내 루틴</h3><div class="stk-chip in-sheet">' +
+        '<button class="sc own' + (st === 'owned' ? ' on' : '') + '" data-act="stack" data-id="' + id + '" data-v="owned" aria-pressed="' + (st === 'owned') + '">먹는 중</button>' +
+        '<button class="sc want' + (st === 'want' ? ' on' : '') + '" data-act="stack" data-id="' + id + '" data-v="want" aria-pressed="' + (st === 'want') + '">찾는 중</button>' +
+      '</div><p class="acc-note" style="margin-top:9px">표시하면 밸런스 점수와 쇼핑 순서가 내 기준으로 바뀌어요.</p></div>'
+    : '';
+
+  return '<div class="backdrop" data-act="close-sheet">' +
+    '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(s.name) + ' 상세">' +
+      '<div class="grip"></div>' +
+      '<div class="sheet-head">' +
+        '<div style="display:flex;align-items:flex-start;gap:13px;min-width:0">' +
+          emblemHtml(id) +
+          '<div style="min-width:0">' +
+            '<h2>' + esc(s.name) + '</h2>' +
+            '<p class="sub">' + (slot ? esc(slot.label) + ' · ' + slot.time : '일상 스케줄에서는 제외된 성분') + '</p>' +
+          '</div>' +
+        '</div>' +
+        tagFor(s.strength) +
+      '</div>' +
+      stackToggle +
+      (item && item.reason ? '<div class="sheet-sec"><h3>왜 이 성분이 들어왔나요</h3><div class="reason-line"><span class="tag strong" style="font-size:10px;padding:3px 8px">' + esc(item.reason) + '</span></div></div>' : '') +
+      (tm.why ? '<div class="sheet-sec"><h3>왜 이 시간대인가요</h3><div class="tipbox">' + esc(tm.why) +
+        (tm.src ? '<span class="tipbox-src">' + esc(tm.src) + '</span>' : '') + '</div></div>' : '') +
+      (tm.ul ? '<div class="sheet-sec"><h3>하루 상한</h3><p class="uline">' + esc(tm.ul) + '</p></div>' : '') +
+      ((item && item.warning) || pairNotes.length
+        ? '<div class="sheet-sec"><h3>주의 · 상호작용</h3>' +
+            (item && item.warning ? '<p class="paper caution">' + esc(item.warning) + '</p>' : '') +
+            pairNotes.map(function(r){
+              var other = r.a === id ? r.b : r.a;
+              var ok = r.kind === 'spacing' && r.ok === true;
+              return '<p class="paper' + (r.kind === 'spacing' && r.ok === false ? ' caution' : '') + '">' +
+                '<b>' + esc(r.title) + '</b> · ' + esc(r.why) +
+                (r.gapH !== null && r.kind === 'spacing' ? ' <span class="mono">(현재 ' + (Math.round(r.gapH * 10) / 10) + '시간 간격' + (ok ? ' · 충족' : ' · 붙어 있음') + ')</span>' : '') +
+              '</p>';
+            }).join('') +
+          '</div>'
+        : '') +
+      '<div class="sheet-sec"><h3>근거 요약</h3><div style="display:flex;flex-direction:column;gap:9px">' +
+        (papers.length ? papers.map(function(pp){
+          return '<p class="paper' + (pp.c ? ' caution' : '') + '">' + esc(pp.t) + (pp.src ? ' <a href="' + pp.src + '" target="_blank" rel="noopener noreferrer">원문</a>' : '') + '</p>';
+        }).join('') : '<p class="paper">등록된 요약이 아직 없어요.</p>') +
+        (note ? '<p class="acc-note">' + esc(note) + '</p>' : '') +
+      '</div></div>' +
+      (pr ? '<div class="sheet-sec"><h3>구매 링크</h3><div class="buy">' +
+        '<div class="buy-top"><div style="min-width:0"><p class="buy-name">' + esc(pr.name) + '</p>' +
+          '<p class="buy-meta">' + (pr.rocket ? '<span class="badge-rocket">로켓</span>' : '') + '<span class="price">' + comma(pr.price) + '원</span><span>· ' + CHECKED_AT + ' 조회</span></p></div>' +
+          '<a class="pill-go solid" href="' + pr.url + '" target="_blank" rel="noopener noreferrer">쿠팡에서 보기' + ICON.arrow + '</a></div>' +
+        (PRODUCT_NOTE[id] ? '<p class="dosenote">' + esc(PRODUCT_NOTE[id]) + '</p>' : '') +
+        '<p class="disc" style="margin-top:10px;padding-top:9px">' + FTC + '</p>' +
+      '</div></div>' : '') +
+      '<p class="disc">일반 정보이며 진단·처방이 아닙니다. 약을 복용 중이라면 성분 중복과 상호작용을 약사·의사에게 확인하세요.</p>' +
+      '<button class="close-btn" data-act="close-sheet">닫기</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function sourceSheetHtml(){
+  var rows = [
+    { c:'Cochrane', d:'국제 근거중심의학 라이브러리 — 체계적 문헌고찰(메타분석) 전문' },
+    { c:'NIH / ODS', d:'미국 국립보건원 산하 영양보충제 정보실 — 영양소 섭취기준(DRI)' },
+    { c:'USPSTF', d:'미국 예방서비스특별위원회 — 예방 서비스 공식 권고 등급' },
+    { c:'CDC / AAP', d:'미국 질병통제예방센터·소아과학회 — 임신·수유기 영양 권고' },
+    { c:'국민건강영양조사', d:'질병관리청 — 한국인 영양 섭취 실태 통계' },
+    { c:'학술지', d:'BMJ, Lancet, JAHA, Gastroenterology 등 동료심사(peer-review) 국제 학술지' }
+  ];
+  return '<div class="backdrop" data-act="close-source">' +
+    '<div class="sheet" role="dialog" aria-modal="true" aria-label="자료 출처">' +
+      '<div class="grip"></div>' +
+      '<h2>자료 출처</h2>' +
+      '<p class="sub">근거 요약에 사용한 자료의 범주예요.</p>' +
+      '<div style="margin-top:18px">' +
+        rows.map(function(r){ return '<div class="source-row"><b>' + esc(r.c) + '</b><span>' + esc(r.d) + '</span></div>'; }).join('') +
+      '</div>' +
+      '<button class="close-btn" data-act="close-source">확인</button>' +
+    '</div>' +
+  '</div>';
+}
+
+/* ---------------- 20. 환영 / 온보딩 / 상세설정 ---------------- */
+function welcomeHtml(){
+  var dark = isDark();
+  return '<div class="welcome">' +
+    '<div class="w-hero">' +
+      '<img src="hero.jpg" alt="앰버 유리병과 골든 소프트젤, 트래버틴 스톤 위의 스틸라이프">' +
+      '<div class="w-top">' +
+        '<div class="w-brand"><span class="brand-mark"></span><span><b class="ko">알루틴</b><small>ALRUTIN · SUPPLEMENT ROUTINE</small></span></div>' +
+        '<button class="icon-btn" data-act="theme" aria-label="테마 전환">' + (dark ? ICON.sun : ICON.moon) + '</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="w-body">' +
+      '<div class="kicker amber">Evidence-first daily routine</div>' +
+      '<h1 class="w-title">오늘 먹을 영양제,<br><em>시간대별로</em> 한 번에.</h1>' +
+      '<p class="w-copy">먹고 있는 영양제를 체크하면 목표·시간대·안전 세 축으로 밸런스를 진단해요. 시간대별 스케줄, 빈틈 보완, 근거와 상한까지 한 화면에. 기록은 이 기기에 남아요.</p>' +
+      '<div class="w-values">' +
+        '<div class="w-value"><i>01</i><b>밸런스 진단</b><span>목표 적합도·시간대 분산·안전 3축</span></div>' +
+        '<div class="w-value"><i>02</i><b>빈틈 보완</b><span>부족한 성분만 골라 안내</span></div>' +
+        '<div class="w-value"><i>03</i><b>근거·상한 표기</b><span>NIH ODS·NCCIH·섭취 상한</span></div>' +
+        '<div class="w-value"><i>04</i><b>캘린더 알림</b><span>.ics로 휴대폰 캘린더에 등록</span></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="w-foot">' +
+      '<button class="btn-primary" data-act="start-onboard">3문항으로 시작하기</button>' +
+      '<button class="btn-ghost" data-act="skip-onboard">먼저 기본 스케줄로 둘러보기</button>' +
+      '<p class="w-legal">일반 영양 정보이며 의학적 진단·처방이 아닙니다.<b>알루틴 × WISECHOICE</b></p>' +
+    '</div>' +
+  '</div>';
+}
+
+var GOALS = ['피로','수면','소화','눈 건강','면역','피부','스트레스','관절'];
+
+function onboardHtml(){
+  var ob = state.ob;
+  var steps = ['gender','age','goal'];
+  var cur = steps[ob.step];
+  var title, hint, options, multi;
+  if(cur === 'gender'){ title = '성별을 알려주세요'; hint = '철분·칼슘처럼 성별에 따라 근거가 달라지는 성분을 조정해요.'; options = ['남성','여성']; multi = false; }
+  else if(cur === 'age'){ title = '나이대를 알려주세요'; hint = '40대부터는 연령 맞춤 성분이 하나 더 붙어요.'; options = ['20대','30대','40대','50대 이상']; multi = false; }
+  else { title = '요즘 신경 쓰이는 걸 골라주세요'; hint = '복수 선택 가능해요. 고른 목표에 맞춰 성분을 붙여드립니다.'; options = GOALS; multi = true; }
+
+  var curVal = cur === 'goal' ? ob.goal : (cur === 'gender' ? ob.gender : ob.age);
+  var has = multi ? (curVal.length > 0) : !!curVal;
+
+  var dots = steps.map(function(_, i){ return '<i class="' + (i <= ob.step ? 'on' : '') + '"></i>'; }).join('');
+
+  var opts = options.map(function(o){
+    var on = multi ? curVal.indexOf(o) > -1 : curVal === o;
+    return '<button class="opt" data-act="ob-opt" data-key="' + cur + '" data-value="' + esc(o) + '" aria-pressed="' + on + '">' +
+      '<span>' + esc(o) + '</span><span class="mk"></span></button>';
+  }).join('');
+
+  var btnLabel = ob.step === steps.length - 1 ? '이 목표로 추천 받기' : '다음';
+  var note = ob.step === 0 ? '프로필의 성별·나이대를 미리 골라뒀어요. 바꿔도 됩니다.' : '';
+
+  return '<div class="ob">' +
+    '<div class="ob-top">' +
+      '<div class="dots">' + dots + '</div>' +
+      '<button class="back-btn" data-act="ob-back" aria-label="뒤로">' + ICON.back + '</button>' +
+    '</div>' +
+    '<div class="kicker">Step ' + (ob.step + 1) + ' / ' + steps.length + '</div>' +
+    '<h2 style="margin-top:10px">' + esc(title) + '</h2>' +
+    '<p class="hint">' + esc(hint) + '</p>' +
+    (note ? '<p class="hint" style="color:var(--navy);font-weight:650">' + esc(note) + '</p>' : '') +
+    '<div class="opt-list">' + opts + '</div>' +
+    '<div class="ob-bottom">' +
+      '<button class="btn-primary" data-act="ob-next" ' + (has ? '' : 'disabled') + '>' + btnLabel + '</button>' +
+      '<p class="ob-count">질문 ' + (ob.step + 1) + ' / ' + steps.length + '</p>' +
+    '</div>' +
+  '</div>';
+}
+
+var MEDS = ['혈압약','당뇨약','콜레스테롤약(스타틴)','항응고제·혈전용해제','갑상선약','없음'];
+var ALLERGIES = ['갑각류 유래 성분(글루코사민 등)','대두','생선(오메가3 원료)','없음'];
+var PREGS = ['해당 없음','임신 중','수유 중'];
+var LIFES = ['흡연','음주(주 3회 이상)','당뇨','없음'];
+
+function advHtml(){
+  var p = profile();
+  var isFemale = p && p.gender === '여성';
+  var steps = (isFemale ? ['pregnancy'] : []).concat(['medications','allergies','lifestyle']);
+  var adv = state.adv;
+  var cur = steps[adv.step];
+
+  var map = {
+    pregnancy: { title:'임신 또는 수유 중이신가요?', hint:'엽산·철분 같은 성분의 필요량이 달라져요.', options:PREGS, multi:false },
+    medications:{ title:'복용 중인 약이 있나요?', hint:'상호작용이 보고된 조합은 경고 배지로 표시해요.', options:MEDS, multi:true },
+    allergies:{ title:'알레르기·민감한 성분이 있나요?', hint:'원료를 확인해야 하는 성분에 표시를 달아드려요.', options:ALLERGIES, multi:true },
+    lifestyle:{ title:'해당하는 생활습관이 있나요?', hint:'흡연·음주는 일부 성분의 필요량을 높여요.', options:LIFES, multi:true }
+  };
+  var cfg = map[cur];
+  var selected = cur === 'pregnancy' ? adv.pregnancy : adv[cur];
+  var val = cfg.multi ? (selected || []) : selected;
+
+  var dots = steps.map(function(_, i){ return '<i class="' + (i <= adv.step ? 'on' : '') + '"></i>'; }).join('');
+
+  var opts = cfg.options.map(function(o){
+    var on = cfg.multi ? val.indexOf(o) > -1 : val === o;
+    return '<button class="opt" data-act="adv-opt" data-key="' + cur + '" data-value="' + esc(o) + '" data-multi="' + (cfg.multi ? '1' : '0') + '" aria-pressed="' + on + '">' +
+      '<span>' + esc(o) + '</span><span class="mk"></span></button>';
+  }).join('');
+
+  var isLast = adv.step === steps.length - 1;
+
+  return '<div class="ob">' +
+    '<div class="ob-top">' +
+      '<div class="dots">' + dots + '</div>' +
+      '<button class="back-btn" data-act="adv-back" aria-label="뒤로">' + ICON.back + '</button>' +
+    '</div>' +
+    '<div class="kicker">상세설정 ' + (adv.step + 1) + ' / ' + steps.length + '</div>' +
+    '<p class="hint" style="margin-top:10px">선택 사항이에요 · 건너뛰어도 괜찮아요</p>' +
+    '<h2 style="margin-top:8px">' + esc(cfg.title) + '</h2>' +
+    '<p class="hint">' + esc(cfg.hint) + '</p>' +
+    '<div class="opt-list">' + opts + '</div>' +
+    '<div class="ob-bottom">' +
+      '<button class="btn-primary" data-act="adv-next">' + (isLast ? '저장하고 스케줄 보기' : '다음') + '</button>' +
+      '<button class="ob-skip" data-act="adv-skip">이 항목 건너뛰기</button>' +
+    '</div>' +
+  '</div>';
+}
+
+/* ---------------- 21. 렌더 ---------------- */
+var elScreen = document.getElementById('screen');
+var elTop = document.getElementById('topbar');
+var elNav = document.getElementById('nav');
+var elSheet = document.getElementById('sheetRoot');
+var elToast = document.getElementById('toast');
+
+function navHtml(){
+  var items = [
+    { id:'home', label:'오늘', icon:ICON.home },
+    { id:'calendar', label:'캘린더', icon:ICON.cal },
+    { id:'insight', label:'인사이트', icon:ICON.chart },
+    { id:'shop', label:'쇼핑', icon:ICON.bag },
+    { id:'evidence', label:'근거', icon:ICON.book }
+  ];
+  return '<div class="nav-in">' + items.map(function(it){
+    return '<button data-act="tab" data-tab="' + it.id + '" aria-current="' + (state.route === it.id) + '">' + it.icon + '<span>' + it.label + '</span><span class="bar"></span></button>';
+  }).join('') + '</div>';
+}
+
+function topbarHtml(){
+  var btn = '<button class="icon-btn" data-act="theme" aria-label="테마 전환">' + (isDark() ? ICON.sun : ICON.moon) + '</button>';
+  return '<div class="shell topbar-in">' +
+    '<span class="brand"><span class="brand-mark"></span><span class="brand-txt"><b class="ko">알루틴</b><small>ALRUTIN · SUPPLEMENT ROUTINE</small></span></span>' +
+    btn + '</div>';
+}
+
+function render(){
+  var full = (state.route === 'welcome' || state.route === 'onboard' || state.route === 'advanced');
+  var changed = state._lastRoute !== state.route;
+  state._lastRoute = state.route;
+  elTop.hidden = full;
+  elNav.hidden = full;
+  if(!full){ elTop.innerHTML = topbarHtml(); elNav.innerHTML = navHtml(); }
+  else { elTop.innerHTML = ''; elNav.innerHTML = ''; }
+
+  var html = '';
+  switch(state.route){
+    case 'welcome': html = welcomeHtml(); break;
+    case 'onboard': html = onboardHtml(); break;
+    case 'advanced': html = advHtml(); break;
+    case 'calendar': html = calendarHtml(); break;
+    case 'insight': html = insightHtml(); break;
+    case 'shop': html = shopHtml(); break;
+    case 'evidence': html = evidenceHtml(); break;
+    default: html = homeHtml();
+  }
+  elScreen.innerHTML = html;
+  if(changed){
+    var sc = elScreen.querySelector('.screen');
+    if(sc) sc.classList.add('enter');
+  }
+  document.body.classList.toggle('sheet-open', !!(state.openSheet || state.showSource || state.openRoutine || state.copyText));
+}
+
+function renderKeepScroll(){
+  var y = window.scrollY || window.pageYOffset || 0;
+  render();
+  window.scrollTo(0, y);
+}
+
+function renderSheet(){
+  var prevSheet = elSheet.querySelector('.sheet');
+  var sheetTop = prevSheet ? prevSheet.scrollTop : 0;
+  if(state.copyText) elSheet.innerHTML = copySheetHtml();
+  else if(state.openRoutine) elSheet.innerHTML = routineSheetHtml();
+  else if(state.showSource) elSheet.innerHTML = sourceSheetHtml();
+  else if(state.openSheet) elSheet.innerHTML = sheetHtml(state.openSheet);
+  else elSheet.innerHTML = '';
+  var nextSheet = elSheet.querySelector('.sheet');
+  if(nextSheet){ nextSheet.scrollTop = sheetTop; }
+  document.body.classList.toggle('sheet-open', !!(state.openSheet || state.showSource || state.openRoutine || state.copyText));
+}
+
+var toastTimer = null;
+function toast(msg){
+  elToast.innerHTML = ICON.check + '<span>' + esc(msg) + '</span>';
+  elToast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ elToast.classList.remove('show'); }, 2100);
+}
+
+/* ---------------- 22. 이벤트 ---------------- */
+document.addEventListener('click', function(ev){
+  var t = ev.target.closest('[data-act]');
+  if(!t) return;
+  var act = t.getAttribute('data-act');
+
+  if(act === 'tab'){
+    state.route = t.getAttribute('data-tab');
+    state.confirmReset = false;
+    try { sessionStorage.setItem('pilo_tab', state.route); } catch(e){}
+    window.scrollTo(0,0);
+    render();
+    return;
+  }
+
+  if(act === 'theme'){
+    var next = isDark() ? 'light' : 'dark';
+    lsSet('pilo_theme', next);
+    applyTheme(next);
+    render();
+    return;
+  }
+
+  if(act === 'view'){
+    state.view = t.getAttribute('data-v');
+    try { sessionStorage.setItem('pilo_view', state.view); } catch(e){}
+    render();
+    return;
+  }
+
+  if(act === 'stack'){
+    var sid = t.getAttribute('data-id');
+    var v = t.getAttribute('data-v');
+    setStack(sid, stackOf(sid) === v ? null : v);
+    var now = stackOf(sid);
+    var chips = t.parentNode.children;
+    for(var ci = 0; ci < chips.length; ci++){
+      var cbtn = chips[ci];
+      var cvv = cbtn.getAttribute('data-v');
+      var on = now === cvv;
+      cbtn.classList.toggle('on', on);
+      cbtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    renderKeepScroll();
+    toast(now === 'owned' ? '먹는 중으로 표시했어요' : (now === 'want' ? '찾는 중으로 표시했어요' : '표시를 지웠어요'));
+    return;
+  }
+
+  if(act === 'cond'){
+    var ck = t.getAttribute('data-k');
+    var cv = Number(t.getAttribute('data-v'));
+    setCond(state.date, ck, cv);
+    renderKeepScroll();
+    return;
+  }
+
+  if(act === 'onepot'){
+    var oslot = t.getAttribute('data-slot');
+    setCheck(state.date, oslot, true);
+    state.justChecked = oslot;
+    renderKeepScroll();
+    toast(SLOT_BY_ID[oslot].label + ' 성분을 체크했어요');
+    setTimeout(function(){ state.justChecked = null; }, 480);
+    return;
+  }
+
+  if(act === 'allcheck'){
+    var sched0 = scheduleFor(profile(), advanced());
+    SLOTS.forEach(function(s){ if(sched0.slots[s.id].length) setCheck(state.date, s.id, true); });
+    renderKeepScroll();
+    toast('오늘 스케줄을 모두 체크했어요');
+    return;
+  }
+
+  if(act === 'open-routine'){
+    state.openRoutine = true;
+    state.showSource = false;
+    state.openSheet = null;
+    renderSheet();
+    return;
+  }
+  if(act === 'close-routine'){
+    if(t.classList.contains('backdrop') && ev.target !== t) return;
+    state.openRoutine = false;
+    renderSheet();
+    return;
+  }
+  if(act === 'close-copy'){
+    if(t.classList.contains('backdrop') && ev.target !== t) return;
+    state.copyText = null;
+    renderSheet();
+    return;
+  }
+
+  if(act === 'ics'){
+    var ics = buildIcs();
+    try {
+      var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'alrutin-routine.ics';
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ try { URL.revokeObjectURL(url); a.parentNode && a.parentNode.removeChild(a); } catch(e){} }, 4000);
+      toast('캘린더 파일을 만들었어요 · 열어서 추가하세요');
+    } catch(e){
+      toast('이 환경에서는 파일 저장이 막혀 있어요');
+    }
+    return;
+  }
+
+  if(act === 'copy-routine'){
+    var ct = routineText();
+    state.copied = copyText(ct);
+    state.copyText = ct;
+    renderSheet();
+    return;
+  }
+  if(act === 'copy-again'){
+    state.copied = copyText(state.copyText || routineText());
+    renderSheet();
+    return;
+  }
+
+  if(act === 'toggle'){
+    var slotId = t.getAttribute('data-slot');
+    var date = state.date;
+    var on = t.getAttribute('aria-pressed') !== 'true';
+    setCheck(date, slotId, on);
+    state.justChecked = on ? slotId : null;
+    renderKeepScroll();
+    setTimeout(function(){ state.justChecked = null; }, 480);
+    return;
+  }
+
+  if(act === 'arc-select'){
+    var sid = t.getAttribute('data-slot');
+    var idx = SLOTS.map(function(s){ return s.id; }).indexOf(sid);
+    var rows = document.querySelectorAll('.row');
+    if(rows[idx]) rows[idx].scrollIntoView({ block:'center', behavior:'smooth' });
+    return;
+  }
+
+  if(act === 'open-supp'){
+    state.openSheet = t.getAttribute('data-id');
+    renderSheet();
+    return;
+  }
+  if(act === 'close-sheet' || act === 'close-source'){
+    /* 시트 내부 클릭은 닫지 않음 (배경 자체를 누를 때만) */
+    if(t.classList.contains('backdrop') && ev.target !== t) return;
+    if(act === 'close-sheet') state.openSheet = null; else state.showSource = false;
+    renderSheet();
+    return;
+  }
+  if(act === 'open-source'){ state.showSource = true; renderSheet(); return; }
+
+  if(act === 'day'){
+    state.date = t.getAttribute('data-date');
+    state.route = 'home';
+    state.confirmReset = false;
+    try { sessionStorage.setItem('pilo_tab','home'); } catch(e){}
+    window.scrollTo(0,0);
+    render();
+    return;
+  }
+  if(act === 'today'){ state.date = todayKey(); state.confirmReset = false; render(); return; }
+
+  if(act === 'cal-prev' || act === 'cal-next'){
+    var d = state.calMonth + (act === 'cal-next' ? 1 : -1);
+    if(d < 0){ d = 11; state.calYear--; }
+    if(d > 11){ d = 0; state.calYear++; }
+    state.calMonth = d;
+    render();
+    return;
+  }
+
+  if(act === 'acc'){
+    var id = t.getAttribute('data-id');
+    state.openEvidence = (state.openEvidence === id) ? null : id;
+    renderKeepScroll();
+    return;
+  }
+
+  if(act === 'goto-evidence'){ state.route = 'evidence'; try { sessionStorage.setItem('pilo_tab','evidence'); } catch(e){} window.scrollTo(0,0); render(); return; }
+  if(act === 'go-shop'){ state.route = 'shop'; try { sessionStorage.setItem('pilo_tab','shop'); } catch(e){} window.scrollTo(0,0); render(); return; }
+
+  if(act === 'reset-ask'){ state.confirmReset = true; render(); return; }
+  if(act === 'reset-cancel'){ state.confirmReset = false; render(); return; }
+  if(act === 'reset-confirm'){
+    SLOTS.forEach(function(s){ lsDel('pilo_check_'+state.date+'_'+s.id); });
+    checkCache[state.date] = {};
+    state.confirmReset = false;
+    render();
+    toast('기록을 초기화했어요');
+    return;
+  }
+
+  /* --- 온보딩 --- */
+  if(act === 'start-onboard'){
+    var p0 = profile() || {};
+    state.ob = { step:0, gender:p0.gender || '남성', age:p0.age || '30대', goal:normalizeGoal(p0.goal) };
+    state.route = 'onboard';
+    window.scrollTo(0,0);
+    render();
+    return;
+  }
+
+  if(act === 'skip-onboard'){
+    if(!lsGet('pilo_profile')) lsSet('pilo_profile', JSON.stringify({ gender:null, age:null, goal:[] }));
+    state.route = 'home';
+    try { sessionStorage.setItem('pilo_tab','home'); } catch(e){}
+    render();
+    return;
+  }
+
+  if(act === 'ob-opt'){
+    var key = t.getAttribute('data-key');
+    var value = t.getAttribute('data-value');
+    if(key === 'goal'){
+      var i = state.ob.goal.indexOf(value);
+      if(i > -1) state.ob.goal.splice(i,1); else state.ob.goal.push(value);
+    } else if(key === 'gender'){
+      state.ob.gender = value;
+    } else {
+      state.ob.age = value;
+    }
+    render();
+    return;
+  }
+
+  if(act === 'ob-back'){
+    if(state.ob.step === 0){ state.route = profile() ? 'home' : 'welcome'; }
+    else state.ob.step--;
+    render();
+    return;
+  }
+
+  if(act === 'ob-next'){
+    if(state.ob.step < 2){ state.ob.step++; render(); return; }
+    var prof = { gender: state.ob.gender, age: state.ob.age, goal: state.ob.goal.slice() };
+    lsSet('pilo_profile', JSON.stringify(prof));
+    state.route = 'home';
+    state.date = todayKey();
+    try { sessionStorage.setItem('pilo_tab','home'); } catch(e){}
+    render();
+    toast('목표에 맞춰 스케줄을 만들었어요');
+    return;
+  }
+
+  /* --- 상세설정 --- */
+  if(act === 'open-advanced'){
+    var a0 = advanced() || {};
+    state.adv = {
+      step:0,
+      pregnancy:a0.pregnancy || null,
+      medications:(a0.medications||[]).slice(),
+      allergies:(a0.allergies||[]).slice(),
+      lifestyle:(a0.lifestyle||[]).slice()
+    };
+    state.route = 'advanced';
+    window.scrollTo(0,0);
+    render();
+    return;
+  }
+
+  if(act === 'adv-opt'){
+    var ak = t.getAttribute('data-key');
+    var av = t.getAttribute('data-value');
+    var multi = t.getAttribute('data-multi') === '1';
+    if(!multi){
+      state.adv[ak] = state.adv[ak] === av ? null : av;
+    } else {
+      var arr = state.adv[ak];
+      if(av === '없음'){
+        state.adv[ak] = arr.indexOf('없음') > -1 ? [] : ['없음'];
+      } else {
+        var j = arr.indexOf(av);
+        if(j > -1) arr.splice(j,1); else arr.push(av);
+        var noneIdx = arr.indexOf('없음');
+        if(noneIdx > -1) arr.splice(noneIdx,1);
+      }
+    }
+    render();
+    return;
+  }
+
+  if(act === 'adv-next' || act === 'adv-skip'){
+    var prof2 = profile();
+    var isFemale = prof2 && prof2.gender === '여성';
+    var steps = (isFemale ? ['pregnancy'] : []).concat(['medications','allergies','lifestyle']);
+    if(state.adv.step < steps.length - 1){ state.adv.step++; render(); return; }
+    var saved = {
+      pregnancy: state.adv.pregnancy || '해당 없음',
+      medications: state.adv.medications.slice(),
+      allergies: state.adv.allergies.slice(),
+      lifestyle: state.adv.lifestyle.slice()
+    };
+    lsSet('pilo_advanced', JSON.stringify(saved));
+    state.route = 'home';
+    state.adv.step = 0;
+    render();
+    toast('상세설정을 저장했어요');
+    return;
+  }
+
+  if(act === 'adv-back'){
+    if(state.adv.step === 0){ state.route = 'home'; }
+    else state.adv.step--;
+    render();
+    return;
+  }
+});
+
+document.addEventListener('keydown', function(ev){
+  if(ev.key === 'Escape'){
+    if(state.copyText){ state.copyText = null; renderSheet(); }
+    else if(state.openRoutine){ state.openRoutine = false; renderSheet(); }
+    else if(state.showSource){ state.showSource = false; renderSheet(); }
+    else if(state.openSheet){ state.openSheet = null; renderSheet(); }
+  }
+});
+
+document.addEventListener('change', function(ev){
+  var t = ev.target;
+  if(!t || !t.getAttribute) return;
+  var rid = t.getAttribute('data-remind');
+  if(!rid) return;
+  var raw = String(t.value).replace(/[^0-9:]/g, '');
+  var m = raw.match(/^(\d{1,2}):?(\d{2})$/);
+  if(!m){ t.value = remindTime(rid); toast('시간을 HH:MM 형식으로 입력해 주세요'); return; }
+  var hh = Math.min(23, Number(m[1]));
+  var mm = Math.min(59, Number(m[2]));
+  t.value = pad(hh) + ':' + pad(mm);
+  setRemind(rid, t.value);
+  toast('알림 시간을 저장했어요');
+});
+
+/* ---------------- 23. 시작 ---------------- */
+(function boot(){
+  applyTheme(currentTheme());
+  var p = profile();
+  if(state.route === 'home' && !p) state.route = 'welcome';
+  if(!p) state.route = 'welcome';
+  else if(state.route === 'welcome') state.route = 'home';
+
+  var a = advanced();
+  if(a){
+    state.adv.pregnancy = a.pregnancy || null;
+    state.adv.medications = (a.medications||[]).slice();
+    state.adv.allergies = (a.allergies||[]).slice();
+    state.adv.lifestyle = (a.lifestyle||[]).slice();
+  }
+  render();
+  renderSheet();
+})();
+</script>
+</body>
+</html>
