@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>가습기·식기세척기 월 전기요금 계산기 — 소비전력 kWh·한전 단가 | WISECHOICE</title>
+<meta name="description" content="가열식 가습기 5종 소비전력(W) 프리셋과 하루 사용 시간·일수·한전 주택용 구간 단가로 월 예상 전력량(kWh)과 전기요금(원), 모델별 월 차액을 바로 계산합니다. 참고 추정치입니다.">
+<link rel="canonical" href="https://wisechoice-archive.github.io/parenting/tools/electricity/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#FBF9F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WISECHOICE 육아 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="가습기·식기세척기 월 전기요금 계산기 — 소비전력 kWh·한전 단가">
+<meta property="og:description" content="소비전력 프리셋과 하루 사용 시간·일수·한전 주택용 구간 단가로 월 예상 전력량(kWh)과 예상 요금, 모델별 월 차액을 즉시 계산.">
+<meta property="og:url" content="https://wisechoice-archive.github.io/parenting/tools/electricity/">
+<meta property="og:image" content="https://wisechoice-archive.github.io/parenting/hero.jpg">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="933">
+<meta property="og:image:alt" content="나무 무지개 스태커와 니트 아기 신발, 무명천이 놓인 아이보리 배경">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="가습기·식기세척기 월 전기요금 계산기 — 소비전력 kWh·한전 단가">
+<meta name="twitter:description" content="소비전력 프리셋과 한전 주택용 구간 단가로 월 예상 kWh·요금·모델별 차액을 즉시 계산.">
+<meta name="twitter:image" content="https://wisechoice-archive.github.io/parenting/hero.jpg">
+<link rel="stylesheet" href="../tools.css">
+<style>
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.preset{
+  display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;
+  border:1px solid var(--line-2);border-radius:12px;padding:9px 10px 8px;background:var(--card);
+}
+.preset .pn{font-size:11.5px;font-weight:650;line-height:1.3}
+.preset .pw{font-size:13px;font-weight:700;color:var(--terra);font-variant-numeric:tabular-nums;line-height:1.35}
+.preset .pm{font-size:10px;color:var(--muted);line-height:1.35}
+.preset[aria-pressed="true"]{border-color:var(--terra);background:var(--terra-soft)}
+.preset.custom{align-items:center;justify-content:center;text-align:center;color:var(--muted)}
+.preset.custom .pn{font-size:12px}
+.fields3{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6px;margin-top:10px}
+.fields3 .inp,.fields2 .inp{padding:10px 7px;font-size:15px;border-radius:10px}
+.fields3 .flabel,.fields2 .flabel{font-size:10px;margin-bottom:3px}
+.fields2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.ratebox{margin-top:6px}
+.ratebox .inp{padding:10px 10px;font-size:14px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"가습기·식기세척기 월 전기요금 계산기","url":"https://wisechoice-archive.github.io/parenting/tools/electricity/","applicationCategory":"UtilitiesApplication","operatingSystem":"웹 브라우저","inLanguage":"ko","description":"소비전력(W)과 하루 사용 시간·일수, 한전 주택용 구간 단가로 월 예상 전력량(kWh)과 전기요금(원), 모델별 월 차액을 계산하는 무료 계산기.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"WISECHOICE","url":"https://wisechoice-archive.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WISECHOICE","item":"https://wisechoice-archive.github.io/"},{"@type":"ListItem","position":2,"name":"국민 육아템 로드맵","item":"https://wisechoice-archive.github.io/parenting/"},{"@type":"ListItem","position":3,"name":"실용 계산기 3종","item":"https://wisechoice-archive.github.io/parenting/tools/"},{"@type":"ListItem","position":4,"name":"월 전기요금 계산기","item":"https://wisechoice-archive.github.io/parenting/tools/electricity/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"가열식 가습기를 하루 8시간 한 달 쓰면 전기요금이 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"소비전력 600W(쿠쿠 스팀 100) 기준 월 144kWh입니다. 주택용 저압 2단계 단가 214.6원/kWh에 기후환경요금 9원, 연료비조정요금 5원, 부가세 10%, 전력산업기반기금 2.7%를 포함하면 약 37,090원입니다. 실제 요금은 사용 구간과 검침일, 기본요금에 따라 달라지는 참고 추정치입니다."}},{"@type":"Question","name":"정격 소비전력과 유지 소비전력은 뭐가 다른가요?","acceptedAnswer":{"@type":"Answer","text":"조지루시 EE-DVH35K는 물을 끓일 때 680W, 가습이 유지될 때 328W로 표기됩니다. 실제 사용에서는 두 값 사이를 오가기 때문에 어느 값을 넣느냐에 따라 계산 결과가 달라집니다."}},{"@type":"Question","name":"누진 구간 중 어떤 단가를 골라야 하나요?","acceptedAnswer":{"@type":"Answer","text":"내 집의 월 사용량이 속한 구간을 고르세요. 주택용 저압은 200kWh 이하 1단계 120원, 201~400kWh 2단계 214.6원, 400kWh 초과 3단계 307.3원이고, 7~8월은 구간이 300kWh와 450kWh로 넓어집니다. 아파트 단지 등 고압 계약은 고압 단가를 쓰세요."}},{"@type":"Question","name":"식기세척기 소비전력은 어떻게 넣나요?","acceptedAnswer":{"@type":"Answer","text":"식기세척기는 정격 소비전력(W)보다 1회 사용 전력량(kWh)으로 계산하는 것이 정확합니다. 에너지효율 라벨이나 상품정보의 표준 코스 소비전력량(kWh)을 넣으면 월 사용 횟수와 함께 계산됩니다."}}]}]}
+</script>
+</head>
+<body>
+<div class="shell">
+
+  <div class="ftc" role="note">
+    <span class="lb">공정위 고지</span>
+    <span><b>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b> 링크를 통해 구매하셔도 추가 비용은 없으며, 가격과 재고는 쿠팡 실시간 기준입니다.</span>
+  </div>
+
+  <div class="topbar">
+    <a class="back" href="../">← 실용 계산기 3종</a>
+    <a href="../../">육아템 로드맵</a>
+  </div>
+
+  <header class="hero">
+    <span class="eyebrow">TOOLS · 02 / 03</span>
+    <h1>가습기·식기세척기<br>월 전기요금 계산기</h1>
+    <p>소비전력(W)과 하루 사용 시간·일수, 한전 주택용 단가만 고르면 월 예상 전력량(kWh)과 예상 요금(원), 다른 모델과의 월 차액이 바로 나옵니다.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="calcTitle">
+      <div class="seg" role="group" aria-label="가전 종류">
+        <button type="button" data-mode="humid" aria-pressed="true">가열식 가습기</button>
+        <button type="button" data-mode="dish" aria-pressed="false">식기세척기</button>
+      </div>
+
+      <div id="humidPane">
+        <h2 id="calcTitle" style="margin-top:14px">모델 프리셋</h2>
+        <p class="lead">우리 허브 비교표에 실린 가열식 가습기 5종의 공식 소비전력입니다. 버튼을 누르면 소비전력이 채워집니다.</p>
+        <div class="presets" id="presets">
+          <button class="preset" type="button" data-preset="stena" aria-pressed="false">
+            <span class="pn">스테나 아키텍</span><span class="pw">360W</span><span class="pm">STN100A · 5.0L · 정격</span>
+          </button>
+          <button class="preset" type="button" data-preset="winix" aria-pressed="false">
+            <span class="pn">위닉스 올바른 6.0</span><span class="pw">420W</span><span class="pm">WLSE600-PEK · 6.0L</span>
+          </button>
+          <button class="preset" type="button" data-preset="hanil" aria-pressed="false">
+            <span class="pn">한경희 HMH-B500</span><span class="pw">460W</span><span class="pm">4.0L</span>
+          </button>
+          <button class="preset" type="button" data-preset="cuckoo" aria-pressed="true">
+            <span class="pn">쿠쿠 스팀 100</span><span class="pw">600W</span><span class="pm">CH-MS301FW · 3.8L</span>
+          </button>
+          <button class="preset" type="button" data-preset="zojih" aria-pressed="false">
+            <span class="pn">조지루시 · 가열</span><span class="pw">680W</span><span class="pm">EE-DVH35K · 4.0L</span>
+          </button>
+          <button class="preset" type="button" data-preset="zojik" aria-pressed="false">
+            <span class="pn">조지루시 · 유지</span><span class="pw">328W</span><span class="pm">EE-DVH35K · 가습 유지</span>
+          </button>
+          <button class="preset" type="button" data-preset="rezen" aria-pressed="false">
+            <span class="pn">르젠 퓨어미스트</span><span class="pw">800W</span><span class="pm">LZHD-H85 · 4.0L</span>
+          </button>
+          <button class="preset custom" type="button" data-preset="custom" aria-pressed="false">
+            <span class="pn">직접 입력</span><span class="pm">다른 모델 · W 직접</span>
+          </button>
+        </div>
+
+        <div class="fields3">
+          <label><span class="flabel">소비전력 (W)</span>
+            <input class="inp" type="number" inputmode="numeric" min="1" step="1" id="watt" value="600" aria-label="소비전력(W)"></label>
+          <label><span class="flabel">하루 사용 시간</span>
+            <input class="inp" type="number" inputmode="decimal" min="0" max="24" step="0.5" id="hours" value="8" aria-label="하루 사용 시간(시간)"></label>
+          <label><span class="flabel">한 달 사용 일수</span>
+            <input class="inp" type="number" inputmode="numeric" min="1" max="31" step="1" id="days" value="30" aria-label="한 달 사용 일수(일)"></label>
+        </div>
+        <p class="hint">하루 사용 시간과 일수는 예시로 8시간 · 30일이 들어 있습니다. 실제 쓰는 만큼 바꿔 보세요.</p>
+      </div>
+
+      <div id="dishPane" hidden>
+        <h2 style="margin-top:14px">식기세척기 사용량 입력</h2>
+        <p class="lead">식기세척기는 정격 소비전력보다 <b>1회 사용 전력량(kWh)</b>으로 계산하는 것이 정확합니다.</p>
+        <div class="fields2">
+          <label><span class="flabel">1회 사용 전력량 (kWh)</span>
+            <input class="inp" type="number" inputmode="decimal" min="0" step="0.01" id="cycleKwh" value="1.0" aria-label="1회 사용 전력량(kWh)"></label>
+          <label><span class="flabel">한 달 사용 횟수 (회)</span>
+            <input class="inp" type="number" inputmode="numeric" min="1" max="62" step="1" id="uses" value="30" aria-label="한 달 사용 횟수(회)"></label>
+        </div>
+        <p class="hint">에너지효율 라벨·사용설명서의 ‘1회 소비전력량(kWh)’ 또는 상품정보의 ‘표준 코스 소비전력량’ 표기값을 넣으세요. 예시 1.0kWh는 입력 방법을 보여 주기 위한 가정값입니다.</p>
+      </div>
+
+      <h3>전기요금 단가 (한전 주택용)</h3>
+      <div class="ratebox">
+        <label><span class="flabel">내 집의 월 사용량 구간 단가</span>
+          <select class="inp" id="rate" aria-label="한전 주택용 전력 단가 구간">
+            <optgroup label="주택용 저압 (단독·빌라·계약전력 3kW 이하)">
+              <option value="120">저압 1단계 · 120.0원/kWh (월 200kWh 이하)</option>
+              <option value="214.6" selected>저압 2단계 · 214.6원/kWh (201~400kWh)</option>
+              <option value="307.3">저압 3단계 · 307.3원/kWh (400kWh 초과)</option>
+            </optgroup>
+            <optgroup label="주택용 고압 (아파트 단지 등)">
+              <option value="105">고압 1단계 · 105.0원/kWh (200kWh 이하)</option>
+              <option value="174">고압 2단계 · 174.0원/kWh (201~400kWh)</option>
+              <option value="242.3">고압 3단계 · 242.3원/kWh (400kWh 초과)</option>
+            </optgroup>
+            <option value="custom">직접 입력 (원/kWh)</option>
+          </select>
+        </label>
+        <div id="customRateWrap" hidden style="margin-top:7px">
+          <label><span class="flabel">직접 입력 단가 (원/kWh)</span>
+            <input class="inp" type="number" inputmode="decimal" min="0" step="0.1" id="customRate" placeholder="예: 180" aria-label="직접 입력 단가(원/kWh)"></label>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="withAddons" checked> 기후환경요금 9원 + 연료비조정요금 5원(2026년 4분기) 포함</label>
+      <label class="check"><input type="checkbox" id="withTax" checked> 부가세 10% · 전력산업기반기금 2.7% 포함</label>
+      <p class="hint">한전 주택용 전력 2026년 4분기 요금표 기준입니다. 누진 구간은 200kWh·400kWh(7~8월은 300·450kWh)에서 바뀝니다. 기본요금(910~7,300원)·검침일·계량기·할인은 반영하지 않은 <b>참고 추정치</b>예요.</p>
+    </section>
+
+    <section class="res" id="res" aria-live="polite">
+      <div class="top">
+        <span class="eyebrow">RESULT · 월 예상</span>
+        <span class="chip sage" id="modeChip">쿠쿠 스팀 100 · 600W</span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span class="k-lb">월 예상 전력량</span><b class="k-v" id="kwhOut">144.0<small>kWh</small></b></div>
+        <div class="kpi"><span class="k-lb">월 예상 요금</span><b class="k-v" id="costOut">37,090<small>원</small></b></div>
+      </div>
+      <p class="bestsub" id="subOut">600W × 하루 8시간 × 30일 · 하루 4.8kWh</p>
+      <p class="hint" id="breakOut">단가 214.6원 + 기후환경 9원 + 연료비조정 5원 = 228.6원/kWh → 부가세·기금 포함</p>
+      <h3 id="cmpTitle">다른 모델과 월 차액 비교</h3>
+      <ol class="rank" id="rank"></ol>
+      <p class="hint" id="noteOut"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="tariffTitle">
+      <span class="eyebrow">한전 주택용 전력 요금표</span>
+      <h2 id="tariffTitle">2026년 4분기 구간별 단가</h2>
+      <p class="lead">전력량요금(원/kWh)과 그 달 사용량이 속한 구간의 기본요금입니다. 구간별로 나눠 계산하는 누진제예요.</p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">월 사용량</th><th scope="col">전력량요금</th><th scope="col">기본요금</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>저압 1단계</b></td><td class="num">200kWh 이하</td><td class="num">120.0원/kWh</td><td class="num">910원</td></tr>
+            <tr><td><b>저압 2단계</b></td><td class="num">201~400kWh</td><td class="num">214.6원/kWh</td><td class="num">1,600원</td></tr>
+            <tr><td><b>저압 3단계</b></td><td class="num">400kWh 초과</td><td class="num">307.3원/kWh</td><td class="num">7,300원</td></tr>
+            <tr><td><b>고압 1단계</b></td><td class="num">200kWh 이하</td><td class="num">105.0원/kWh</td><td class="num">730원</td></tr>
+            <tr><td><b>고압 2단계</b></td><td class="num">201~400kWh</td><td class="num">174.0원/kWh</td><td class="num">1,260원</td></tr>
+            <tr><td><b>고압 3단계</b></td><td class="num">400kWh 초과</td><td class="num">242.3원/kWh</td><td class="num">6,060원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">· 7~8월에는 1단계 300kWh·2단계 450kWh까지 구간이 넓어집니다.<br>
+        · 1,000kWh 초과분에는 슈퍼유저 요금(저압 736.2원, 고압 601.3원 · 7~8월·12~2월)이 붙습니다.<br>
+        · 전기요금계에 기후환경요금 9.0원/kWh, 연료비조정요금 5.0원/kWh(2026년 4분기)를 더한 뒤 부가세 10%와 전력산업기반기금 2.7%가 붙습니다.<br>
+        · 출처: 한국전력 주택용 전력 요금표(2026년 4분기) 보도·요금 안내 대조(2026-12 확인).</p>
+      <p class="hint"><b>계산 방식 안내</b> — 이 계산기는 ‘이 가전이 추가로 쓰는 전력량’에 선택한 구간 단가를 곱하는 추가분 기준입니다. 실제 고지서는 그 달 전체 사용량을 구간별로 나눠 계산하므로 결과와 차이가 날 수 있습니다.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="faqTitle">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faqTitle">자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>가열식 가습기를 하루 8시간 한 달 쓰면 전기요금이 얼마인가요?</summary>
+          <p>소비전력 600W(쿠쿠 스팀 100) 기준 월 144kWh입니다. 주택용 저압 2단계 단가 214.6원/kWh에 기후환경요금 9원, 연료비조정요금 5원, 부가세 10%, 전력산업기반기금 2.7%를 포함하면 약 37,090원입니다. 실제 요금은 사용 구간과 검침일, 기본요금에 따라 달라지는 참고 추정치입니다.</p>
+        </details>
+        <details>
+          <summary>정격 소비전력과 유지 소비전력은 뭐가 다른가요?</summary>
+          <p>조지루시 EE-DVH35K는 물을 끓일 때 680W, 가습이 유지될 때 328W로 표기됩니다. 실제 사용에서는 두 값 사이를 오가기 때문에 어느 값을 넣느냐에 따라 계산 결과가 달라집니다.</p>
+        </details>
+        <details>
+          <summary>누진 구간 중 어떤 단가를 골라야 하나요?</summary>
+          <p>내 집의 월 사용량이 속한 구간을 고르세요. 주택용 저압은 200kWh 이하 1단계 120원, 201~400kWh 2단계 214.6원, 400kWh 초과 3단계 307.3원이고, 7~8월은 구간이 300kWh와 450kWh로 넓어집니다. 아파트 단지 등 고압 계약은 고압 단가를 쓰세요.</p>
+        </details>
+        <details>
+          <summary>식기세척기 소비전력은 어떻게 넣나요?</summary>
+          <p>식기세척기는 정격 소비전력(W)보다 1회 사용 전력량(kWh)으로 계산하는 것이 정확합니다. 에너지효율 라벨이나 상품정보의 표준 코스 소비전력량(kWh)을 넣으면 월 사용 횟수와 함께 계산됩니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="buyTitle">
+      <span class="eyebrow">함께 보는 아기방 가전</span>
+      <h2 id="buyTitle">허브에 실린 가습기</h2>
+      <p class="lead">가격·재고는 쿠팡 실시간 기준입니다.</p>
+      <div class="buys">
+        <a class="buy" href="https://link.coupang.com/a/jcEbcfdfSm" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="mk">아기방 습도</span>
+          <strong>한경희 4L 통세척 상부급수 가습기</strong>
+          <em>통째로 씻는 상부급수 가습기</em>
+          <span class="go">쿠팡에서 보기
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </div>
+      <a class="linkline" href="../../#cmp-humidifier">가열식 가습기 5종 공식 스펙 비교표(허브) 보기 →</a>
+      <p class="hint">허브 비교표에는 스테나 아키텍 STN100A·위닉스 올바른 6.0·쿠쿠 스팀 100·보아르·대웅모닝컴의 물통·가습량·소비전력·소음이 정리되어 있어요.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>이 계산기는 정보 제공 목적의 무료 도구이며, 한국전력 요금표와 제품 공식 소비전력 표기를 바탕으로 한 참고 추정치입니다. 실제 청구액은 계약 종류(저압·고압), 계절별 누진 구간, 검침일, 기본요금, 할인 제도에 따라 달라집니다. 최종 확인은 한국전력 사이버지점과 고지서를 이용하세요.</p>
+    <p class="brand">WISECHOICE · 육아·살림 실용 계산기 02</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var PRESETS = [
+    {id:'stena',  name:'스테나 아키텍 STN100A',       short:'스테나 아키텍 STN100A', w:360},
+    {id:'zojik',  name:'조지루시 EE-DVH35K · 유지',   short:'조지루시 유지',          w:328},
+    {id:'winix',  name:'위닉스 올바른 6.0',            short:'위닉스 올바른 6.0',      w:420},
+    {id:'hanil',  name:'한경희 HMH-B500',              short:'한경희 HMH-B500',        w:460},
+    {id:'cuckoo', name:'쿠쿠 스팀 100',                short:'쿠쿠 스팀 100',          w:600},
+    {id:'zojih',  name:'조지루시 EE-DVH35K · 가열',   short:'조지루시 가열',          w:680},
+    {id:'rezen',  name:'르젠 퓨어미스트 LZHD-H85',     short:'르젠 퓨어미스트',        w:800}
+  ];
+
+  var mode = 'humid';
+  var selPreset = 'cuckoo';
+
+  var modeBtns = [].slice.call(document.querySelectorAll('.seg [data-mode]'));
+  var presetBtns = [].slice.call(document.querySelectorAll('.preset[data-preset]'));
+  var humidPane = document.getElementById('humidPane');
+  var dishPane = document.getElementById('dishPane');
+
+  var wattEl = document.getElementById('watt');
+  var hoursEl = document.getElementById('hours');
+  var daysEl = document.getElementById('days');
+  var cycleEl = document.getElementById('cycleKwh');
+  var usesEl = document.getElementById('uses');
+
+  var rateEl = document.getElementById('rate');
+  var customWrap = document.getElementById('customRateWrap');
+  var customRateEl = document.getElementById('customRate');
+  var addonsEl = document.getElementById('withAddons');
+  var taxEl = document.getElementById('withTax');
+
+  var modeChip = document.getElementById('modeChip');
+  var kwhOut = document.getElementById('kwhOut');
+  var costOut = document.getElementById('costOut');
+  var subOut = document.getElementById('subOut');
+  var breakOut = document.getElementById('breakOut');
+  var cmpTitle = document.getElementById('cmpTitle');
+  var rankEl = document.getElementById('rank');
+  var noteOut = document.getElementById('noteOut');
+
+  function fmt(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function fmt1(n){ return (Math.round(n*10)/10).toFixed(1); }
+  function fmt1n(n){ return (Math.round(n*10)/10).toLocaleString('ko-KR', {minimumFractionDigits:0, maximumFractionDigits:1}); }
+
+  function num(el){ var v = parseFloat(el.value); return isFinite(v) ? v : NaN; }
+
+  function currentRate(){
+    var v = rateEl.value;
+    if (v === 'custom') return num(customRateEl);
+    return parseFloat(v);
+  }
+
+  function costFor(kwh, rate){
+    if (!isFinite(kwh) || kwh <= 0 || !isFinite(rate) || rate <= 0) return NaN;
+    var unit = rate + (addonsEl.checked ? 14 : 0);
+    var base = kwh * unit;
+    if (!taxEl.checked) return base;
+    var vat = Math.round(base * 0.10);
+    var fund = Math.floor(base * 0.027 / 10) * 10;
+    return Math.floor((base + vat + fund) / 10) * 10;
+  }
+
+  function rateWords(rate){
+    if (!isFinite(rate)) return '';
+    var parts = ['단가 ' + fmt1n(rate) + '원'];
+    if (addonsEl.checked) parts.push('기후환경 9원', '연료비조정 5원');
+    var text = parts.join(' + ') + ' = ' + fmt1n(rate + (addonsEl.checked ? 14 : 0)) + '원/kWh';
+    text += taxEl.checked ? ' → 부가세 10% · 전력산업기반기금 2.7% 포함' : ' → 부가세·기금 제외(전력량요금)';
+    return text;
+  }
+
+  function syncPresetButtons(){
+    presetBtns.forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-preset') === selPreset ? 'true' : 'false');
+    });
+  }
+
+  function setPreset(id){
+    selPreset = id;
+    syncPresetButtons();
+    if (id !== 'custom'){
+      var p = PRESETS.filter(function(x){ return x.id === id; })[0];
+      if (p) wattEl.value = p.w;
+    } else {
+      wattEl.focus();
+      if (document.activeElement === wattEl) { try { wattEl.select(); } catch(e){} }
+    }
+    compute();
+  }
+
+  function renderHumid(){
+    var w = num(wattEl), h = num(hoursEl), d = num(daysEl);
+    var rate = currentRate();
+    var valid = w > 0 && h > 0 && d > 0;
+
+    var kwh = valid ? w / 1000 * h * d : NaN;
+    var cost = valid ? costFor(kwh, rate) : NaN;
+
+    if (valid && isFinite(cost)){
+      kwhOut.innerHTML = fmt1(kwh) + '<small>kWh</small>';
+      costOut.innerHTML = fmt(cost) + '<small>원</small>';
+      subOut.textContent = w + 'W × 하루 ' + fmt1n(h) + '시간 × ' + fmt1n(d) + '일 · 하루 ' + fmt1(kwh / d) + 'kWh';
+      breakOut.textContent = rateWords(rate);
+    } else {
+      kwhOut.innerHTML = '—';
+      costOut.innerHTML = '—';
+      subOut.textContent = '소비전력·사용 시간·일수를 입력하면 바로 계산됩니다.';
+      breakOut.textContent = '';
+    }
+
+    var curP = PRESETS.filter(function(x){ return x.id === selPreset; })[0];
+    var curName = curP ? curP.name : ('내 입력값 · ' + (isFinite(w) ? w + 'W' : '—'));
+    modeChip.textContent = (curP ? curP.short : '직접 입력') + (isFinite(w) ? ' · ' + w + 'W' : '');
+
+    cmpTitle.textContent = '다른 모델과 월 차액 비교';
+
+    if (!valid || !isFinite(cost)){
+      rankEl.innerHTML = '';
+      noteOut.textContent = '';
+      return;
+    }
+
+    var rows = PRESETS.map(function(p){
+      var k = p.w / 1000 * h * d;
+      return {name:p.name, w:p.w, kwh:k, cost:costFor(k, rate), cur: (selPreset === p.id)};
+    });
+    if (selPreset === 'custom' || !curP){
+      rows.push({name:'내 입력값', w:w, kwh:kwh, cost:cost, cur:true});
+    }
+
+    rows.sort(function(a,b){ return a.cost - b.cost; });
+
+    var curCost = 0, curIdx = -1;
+    rows.forEach(function(r, i){ if (r.cur){ curCost = r.cost; curIdx = i; } });
+
+    rankEl.innerHTML = rows.map(function(r, idx){
+      var dlt;
+      if (r.cur){
+        dlt = '지금 선택한 조건' + (idx === 0 ? ' · 예상 요금이 가장 낮음' : '');
+      } else if (curIdx >= 0){
+        var diff = r.cost - curCost;
+        dlt = diff > 0 ? '현재보다 월 +' + fmt(diff) + '원' : '현재보다 월 −' + fmt(-diff) + '원';
+      } else {
+        dlt = '';
+      }
+      return '<li class="' + (r.cur ? 'cur' : '') + '">' +
+        '<span class="no">' + (idx + 1) + '</span>' +
+        '<span class="nm">' + r.name + '<small>' + r.w + 'W · 월 ' + fmt1(r.kwh) + 'kWh</small></span>' +
+        '<span class="val"><b>' + fmt(r.cost) + '원</b></span>' +
+        '<span class="dlt">' + dlt + '</span>' +
+      '</li>';
+    }).join('');
+
+    if (rows[0].cur){
+      noteOut.textContent = '지금 고른 조건이 프리셋 중 예상 요금이 가장 낮습니다 — 같은 사용 조건(하루 ' + fmt1n(h) + '시간 · 월 ' + fmt1n(d) + '일) 기준.';
+    } else {
+      noteOut.textContent = '같은 사용 조건(하루 ' + fmt1n(h) + '시간 · 월 ' + fmt1n(d) + '일)에서 예상 요금이 가장 낮은 모델은 ' + rows[0].name + '(' + rows[0].w + 'W) — 현재 조건보다 월 ' + fmt(curCost - rows[0].cost) + '원 적습니다. 차액은 선택한 구간 단가에 비례합니다.';
+    }
+  }
+
+  function renderDish(){
+    var c = num(cycleEl), n = num(usesEl);
+    var rate = currentRate();
+    var valid = c > 0 && n > 0;
+    var kwh = valid ? c * n : NaN;
+    var cost = valid ? costFor(kwh, rate) : NaN;
+
+    if (valid && isFinite(cost)){
+      kwhOut.innerHTML = fmt1(kwh) + '<small>kWh</small>';
+      costOut.innerHTML = fmt(cost) + '<small>원</small>';
+      subOut.textContent = '1회 ' + fmt1n(c) + 'kWh × 월 ' + fmt1n(n) + '회 · 하루 1회 기준 ' + fmt((c*n/30*10)/10) + 'kWh';
+      breakOut.textContent = rateWords(rate);
+    } else {
+      kwhOut.innerHTML = '—';
+      costOut.innerHTML = '—';
+      subOut.textContent = '1회 사용 전력량과 월 사용 횟수를 입력하면 바로 계산됩니다.';
+      breakOut.textContent = '';
+    }
+    modeChip.textContent = '식기세척기 · 1회 ' + (isFinite(c) ? fmt1n(c) : '—') + 'kWh';
+
+    cmpTitle.textContent = '월 사용 횟수별 예상 요금';
+
+    if (!valid || !isFinite(cost)){
+      rankEl.innerHTML = '';
+      noteOut.textContent = '';
+      return;
+    }
+
+    var cand = [10, 20, 30];
+    if (cand.indexOf(n) < 0) cand.push(n);
+    cand.sort(function(a,b){ return a - b; });
+
+    var rows = cand.map(function(u){
+      var k = c * u;
+      return {u:u, kwh:k, cost:costFor(k, rate), cur: u === n};
+    });
+
+    rankEl.innerHTML = rows.map(function(r, idx){
+      var dlt;
+      if (r.cur){
+        dlt = '지금 설정한 횟수' + (idx === 0 ? ' · 가장 적게 쓸 때' : '');
+      } else {
+        var diff = r.cost - cost;
+        dlt = diff > 0 ? '현재보다 월 +' + fmt(diff) + '원' : '현재보다 월 −' + fmt(-diff) + '원';
+      }
+      return '<li class="' + (r.cur ? 'cur' : '') + '">' +
+        '<span class="no">' + (idx + 1) + '</span>' +
+        '<span class="nm">월 ' + r.u + '회<small>1회 ' + fmt1n(c) + 'kWh · 월 ' + fmt1(r.kwh) + 'kWh</small></span>' +
+        '<span class="val"><b>' + fmt(r.cost) + '원</b></span>' +
+        '<span class="dlt">' + dlt + '</span>' +
+      '</li>';
+    }).join('');
+
+    noteOut.textContent = '1회 ' + fmt1n(c) + 'kWh 기준 — 월 사용 횟수를 줄이면 그만큼 요금이 줄어듭니다.';
+  }
+
+  function compute(){
+    if (mode === 'humid') renderHumid(); else renderDish();
+  }
+
+  modeBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      mode = b.getAttribute('data-mode');
+      modeBtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      humidPane.hidden = mode !== 'humid';
+      dishPane.hidden = mode !== 'dish';
+      compute();
+    });
+  });
+
+  presetBtns.forEach(function(b){
+    b.addEventListener('click', function(){ setPreset(b.getAttribute('data-preset')); });
+  });
+
+  wattEl.addEventListener('input', function(){
+    var v = parseFloat(wattEl.value);
+    var match = null;
+    PRESETS.forEach(function(p){ if (p.w === v && match === null) match = p.id; });
+    selPreset = match || 'custom';
+    syncPresetButtons();
+    if (mode === 'humid') compute();
+  });
+  [hoursEl, daysEl, cycleEl, usesEl].forEach(function(el){ el.addEventListener('input', compute); });
+  [customRateEl].forEach(function(el){ el.addEventListener('input', compute); });
+  rateEl.addEventListener('change', function(){
+    customWrap.hidden = rateEl.value !== 'custom';
+    if (rateEl.value === 'custom' && !customRateEl.value) customRateEl.focus();
+    compute();
+  });
+  addonsEl.addEventListener('change', compute);
+  taxEl.addEventListener('change', compute);
+
+  syncPresetButtons();
+  compute();
+})();
+</script>
+</body>
+</html>

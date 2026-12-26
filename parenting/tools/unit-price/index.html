@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>물티슈·기저귀 1장당 단가 계산기 (100매당 가격 비교) | WISECHOICE</title>
+<meta name="description" content="물티슈·기저귀 옵션별 가격·팩수·팩당 매수를 입력하면 1매당·100매당 가격을 비교해 참고 단가가 가장 낮은 옵션과 차액을 바로 계산합니다. 아기 물티슈 평량(gsm) 참고 팁 포함.">
+<link rel="canonical" href="https://wisechoice-archive.github.io/parenting/tools/unit-price/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#FBF9F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WISECHOICE 육아 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="물티슈·기저귀 1장당 단가 계산기 — 100매당 가격 비교">
+<meta property="og:description" content="가격·팩수·팩당 매수만 넣으면 1매당·100매당 가격을 비교해 참고 단가가 가장 낮은 옵션과 차액을 즉시 계산. 평량(gsm) 참고 팁 포함.">
+<meta property="og:url" content="https://wisechoice-archive.github.io/parenting/tools/unit-price/">
+<meta property="og:image" content="https://wisechoice-archive.github.io/parenting/hero.jpg">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="933">
+<meta property="og:image:alt" content="나무 무지개 스태커와 니트 아기 신발, 무명천이 놓인 아이보리 배경">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="물티슈·기저귀 1장당 단가 계산기 — 100매당 가격 비교">
+<meta name="twitter:description" content="가격·팩수·팩당 매수만 넣으면 1매당·100매당 가격과 참고 단가가 가장 낮은 옵션, 차액을 즉시 계산.">
+<meta name="twitter:image" content="https://wisechoice-archive.github.io/parenting/hero.jpg">
+<link rel="stylesheet" href="../tools.css">
+<style>
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{border:1px solid var(--line);border-radius:15px;padding:12px 12px 11px;background:var(--paper);transition:border-color .15s,background .15s}
+.opt.best{border-color:var(--sage);background:var(--sage-soft)}
+.opt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.opt-name{font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.opt .badge{display:none;font-size:10px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:999px;background:var(--sage);color:var(--paper)}
+.opt.best .badge{display:inline-block}
+.opt-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px}
+.opt-grid label{display:block;min-width:0}
+.opt-grid .flabel{font-size:10px;margin-bottom:3px}
+.opt-grid .inp{padding:9px 7px;font-size:15px;border-radius:10px}
+.sizerow{margin-top:7px}
+.sizerow .flabel{font-size:10px;margin-bottom:3px}
+.sizerow .inp{padding:8px 8px;font-size:13.5px;border-radius:10px}
+.opt-out{margin-top:8px;font-size:11.5px;color:var(--ink-2);line-height:1.5;min-height:16px;font-variant-numeric:tabular-nums}
+.opt-out b{font-weight:650}
+.opt-out.bad{color:var(--bad)}
+.gsm td:first-child{font-weight:650}
+.gsm .bar{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:4px;overflow:hidden}
+.gsm .bar i{display:block;height:100%;background:var(--terra);border-radius:2px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"물티슈·기저귀 1장당 단가 계산기","url":"https://wisechoice-archive.github.io/parenting/tools/unit-price/","applicationCategory":"UtilitiesApplication","operatingSystem":"웹 브라우저","inLanguage":"ko","description":"물티슈·기저귀 옵션별 가격·팩수·팩당 매수를 입력하면 1매당·100매당 가격을 비교해 참고 단가가 가장 낮은 옵션과 차액을 계산하는 무료 계산기.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"WISECHOICE","url":"https://wisechoice-archive.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WISECHOICE","item":"https://wisechoice-archive.github.io/"},{"@type":"ListItem","position":2,"name":"국민 육아템 로드맵","item":"https://wisechoice-archive.github.io/parenting/"},{"@type":"ListItem","position":3,"name":"실용 계산기 3종","item":"https://wisechoice-archive.github.io/parenting/tools/"},{"@type":"ListItem","position":4,"name":"1장당 단가 계산기","item":"https://wisechoice-archive.github.io/parenting/tools/unit-price/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"100매당 가격은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"가격 ÷ (팩수 × 팩당 매수) × 100입니다. 예를 들어 15,900원 · 10팩 · 70매라면 총 700매, 1매당 22.7원, 100매당 2,271원입니다."}},{"@type":"Question","name":"팩 수가 다르면 어떻게 비교하나요?","acceptedAnswer":{"@type":"Answer","text":"총 매수(팩수 × 팩당 매수)로 나눈 1매당 단가로 비교하면 됩니다. 이 계산기가 1매당·100매당 단가를 자동으로 맞춰 줍니다."}},{"@type":"Question","name":"평량(gsm)이 높으면 무조건 좋은가요?","acceptedAnswer":{"@type":"Answer","text":"도톰함은 좋지만 가격·매수와 함께 봐야 합니다. 기저귀 갈기용은 75~80gsm, 손·얼굴 닦기용은 50~65gsm이 쓰임에 맞습니다."}},{"@type":"Question","name":"배송비도 계산에 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 상품 가격만 계산합니다. 배송비·쿠폰·로켓배송 여부는 쿠팡 결제 화면에서 확인하세요."}}]}]}
+</script>
+</head>
+<body>
+<div class="shell">
+
+  <div class="ftc" role="note">
+    <span class="lb">공정위 고지</span>
+    <span><b>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b> 링크를 통해 구매하셔도 추가 비용은 없으며, 가격과 재고는 쿠팡 실시간 기준입니다.</span>
+  </div>
+
+  <div class="topbar">
+    <a class="back" href="../">← 실용 계산기 3종</a>
+    <a href="../../">육아템 로드맵</a>
+  </div>
+
+  <header class="hero">
+    <span class="eyebrow">TOOLS · 01 / 03</span>
+    <h1>물티슈·기저귀<br>1장당 단가 계산기</h1>
+    <p>가격·팩수·팩당 매수만 넣으면 1매당·100매당 가격이 바로 나옵니다. 가장 싼 옵션과 옵션별 차액까지 한눈에 비교하세요.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="calcTitle">
+      <div class="seg" role="group" aria-label="계산 모드">
+        <button type="button" data-mode="wipes" aria-pressed="true">물티슈 모드</button>
+        <button type="button" data-mode="diapers" aria-pressed="false">기저귀 모드</button>
+      </div>
+
+      <h2 id="calcTitle" style="margin-top:14px">옵션 3개까지 참고 단가 비교</h2>
+      <p class="lead" id="modeLead">물티슈 한 팩의 장 수와 가격을 넣어 100매당 참고 단가를 비교합니다. 예시 값이 들어가 있으니 숫자만 바꿔 보세요.</p>
+
+      <div class="opts">
+        <div class="opt" data-opt="0">
+          <div class="opt-head">
+            <span class="opt-name">옵션 A</span>
+            <span class="badge">참고 단가 1위</span>
+          </div>
+          <div class="opt-grid">
+            <label><span class="flabel">가격 (원)</span><input class="inp" type="number" inputmode="numeric" min="0" step="10" id="price0" value="15900" aria-label="옵션 A 가격(원)"></label>
+            <label><span class="flabel">팩수</span><input class="inp" type="number" inputmode="numeric" min="1" step="1" id="packs0" value="10" aria-label="옵션 A 팩수"></label>
+            <label><span class="flabel" data-perlabel>팩당 매수 (장)</span><input class="inp" type="number" inputmode="numeric" min="1" step="1" id="per0" value="70" aria-label="옵션 A 팩당 매수"></label>
+          </div>
+          <div class="sizerow" hidden>
+            <label><span class="flabel">사이즈 (선택)</span>
+              <select class="inp" id="size0" aria-label="옵션 A 기저귀 사이즈">
+                <option value="">선택 안 함</option>
+                <option value="신생아">신생아</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+                <option value="XXL">XXL</option>
+              </select>
+            </label>
+          </div>
+          <div class="opt-out" id="out0"></div>
+        </div>
+
+        <div class="opt" data-opt="1">
+          <div class="opt-head">
+            <span class="opt-name">옵션 B</span>
+            <span class="badge">참고 단가 1위</span>
+          </div>
+          <div class="opt-grid">
+            <label><span class="flabel">가격 (원)</span><input class="inp" type="number" inputmode="numeric" min="0" step="10" id="price1" value="23900" aria-label="옵션 B 가격(원)"></label>
+            <label><span class="flabel">팩수</span><input class="inp" type="number" inputmode="numeric" min="1" step="1" id="packs1" value="10" aria-label="옵션 B 팩수"></label>
+            <label><span class="flabel" data-perlabel>팩당 매수 (장)</span><input class="inp" type="number" inputmode="numeric" min="1" step="1" id="per1" value="80" aria-label="옵션 B 팩당 매수"></label>
+          </div>
+          <div class="sizerow" hidden>
+            <label><span class="flabel">사이즈 (선택)</span>
+              <select class="inp" id="size1" aria-label="옵션 B 기저귀 사이즈">
+                <option value="">선택 안 함</option>
+                <option value="신생아">신생아</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+                <option value="XXL">XXL</option>
+              </select>
+            </label>
+          </div>
+          <div class="opt-out" id="out1"></div>
+        </div>
+
+        <div class="opt" data-opt="2">
+          <div class="opt-head">
+            <span class="opt-name">옵션 C</span>
+            <span class="badge">참고 단가 1위</span>
+          </div>
+          <div class="opt-grid">
+            <label><span class="flabel">가격 (원)</span><input class="inp" type="number" inputmode="numeric" min="0" step="10" id="price2" value="27900" aria-label="옵션 C 가격(원)"></label>
+            <label><span class="flabel">팩수</span><input class="inp" type="number" inputmode="numeric" min="1" step="1" id="packs2" value="12" aria-label="옵션 C 팩수"></label>
+            <label><span class="flabel" data-perlabel>팩당 매수 (장)</span><input class="inp" type="number" inputmode="numeric" min="1" step="1" id="per2" value="70" aria-label="옵션 C 팩당 매수"></label>
+          </div>
+          <div class="sizerow" hidden>
+            <label><span class="flabel">사이즈 (선택)</span>
+              <select class="inp" id="size2" aria-label="옵션 C 기저귀 사이즈">
+                <option value="">선택 안 함</option>
+                <option value="신생아">신생아</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+                <option value="XXL">XXL</option>
+              </select>
+            </label>
+          </div>
+          <div class="opt-out" id="out2"></div>
+        </div>
+      </div>
+      <p class="hint">비교하려는 옵션이 2개라면 옵션 C는 비워 두세요. 값은 입력하는 즉시 다시 계산됩니다.</p>
+    </section>
+
+    <section class="res" id="res" aria-live="polite">
+      <div class="top">
+        <span class="eyebrow">RESULT · 참고 단가 비교</span>
+        <span class="chip sage" id="modeChip">물티슈 모드</span>
+      </div>
+      <div id="resEmpty" hidden>
+        <p class="bestsub" style="margin-top:12px">가격·팩수·팩당 매수를 모두 입력하면 참고 단가가 가장 낮은 옵션과 차액이 표시됩니다.</p>
+      </div>
+      <div id="resBody">
+        <div class="bestname" id="bestName">옵션 A</div>
+        <div class="big" id="bestBig">22.7<small>원 / 1매당</small></div>
+        <div class="bestsub" id="bestSub">100매당 2,271원 · 1팩당 1,590원 · 총 700장</div>
+        <p class="hint" style="margin-top:6px">입력한 가격 기준 참고 단가 1위입니다. 쿠폰·배송비·로켓배송 여부에 따라 실제 결제 단가는 달라질 수 있어요.</p>
+        <ol class="rank" id="rank"></ol>
+        <p class="hint" id="deltaNote"></p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="gsmTitle">
+      <span class="eyebrow">TIP · 평량(GSM)</span>
+      <h2 id="gsmTitle">평량(gsm) 참고 팁</h2>
+      <p class="lead">평량(gsm)은 원단 1㎡의 무게입니다. 같은 원단이면 숫자가 클수록 도톰해요. 두께를 직접 잰 값은 아닌 제품 표기 기준입니다.</p>
+      <div class="tablewrap">
+        <table class="gsm">
+          <thead>
+            <tr><th scope="col">제품</th><th scope="col">평량</th><th scope="col">한 팩 매수</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>베베숲 시그니처 위드레드<span class="bar"><i style="width:100%"></i></span></td><td class="num"><b>80gsm</b></td><td class="num">70매</td></tr>
+            <tr><td>베베숲 시그니처 위드블루<span class="bar"><i style="width:93.75%"></i></span></td><td class="num"><b>75gsm</b></td><td class="num">70매</td></tr>
+            <tr><td>브라운 프리미엄 옐로우<span class="bar"><i style="width:91.25%"></i></span></td><td class="num"><b>73gsm</b></td><td class="num">72매</td></tr>
+            <tr><td>베베숲 시그니처 위드그린<span class="bar"><i style="width:87.5%"></i></span></td><td class="num"><b>70gsm</b></td><td class="num">70매</td></tr>
+            <tr><td>순둥이 프리미엄 엠보싱<span class="bar"><i style="width:81.25%"></i></span></td><td class="num"><b>65gsm</b></td><td class="num">70매</td></tr>
+            <tr><td>앙블랑 세이프 민트<span class="bar"><i style="width:72.5%"></i></span></td><td class="num"><b>58gsm</b></td><td class="num">72매</td></tr>
+            <tr><td>순둥이 베이직 무향 엠보싱<span class="bar"><i style="width:68.75%"></i></span></td><td class="num"><b>55gsm</b></td><td class="num">100매</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">출처: 제조사·공식 판매 표기 대조(2026-12 확인). 55gsm 순둥이 베이직은 100매로 매수가 많은 편, 80gsm 위드레드는 도톰한 대신 70매입니다.</p>
+      <h3>이렇게 쓰세요</h3>
+      <p class="hint" style="margin-top:0">
+        ① <b>기저귀 갈기</b>에는 75~80gsm, <b>손·얼굴 닦기</b>에는 50~65gsm처럼 나눠 쓰면 한 장을 아끼면서도 부드럽게 쓸 수 있어요.<br>
+        ② 평량이 높으면 한 장으로 넓게 닦을 수 있지만, 매수가 줄면 100매당 단가는 올라갑니다. 위 계산기로 100매당 가격과 평량을 함께 보세요.<br>
+        ③ 개봉 후에는 브랜드 안내 기준 사용기한이 정해져 있으니(예: 베베숲·페넬로페 1개월, 브라운 3주) 한 달 안에 다 쓸 수 있는 매수인지도 확인하세요.
+      </p>
+      <a class="linkline" href="../../#cmp-wipes">물티슈 엠보싱 7종 평량 비교표(허브) 보기 →</a>
+    </section>
+
+    <section class="panel" aria-labelledby="faqTitle">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faqTitle">자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>100매당 가격은 어떻게 계산하나요?</summary>
+          <p>가격 ÷ (팩수 × 팩당 매수) × 100입니다. 예를 들어 15,900원 · 10팩 · 70매라면 총 700매, 1매당 22.7원, 100매당 2,271원입니다.</p>
+        </details>
+        <details>
+          <summary>팩 수가 다르면 어떻게 비교하나요?</summary>
+          <p>총 매수(팩수 × 팩당 매수)로 나눈 1매당 단가로 비교하면 됩니다. 이 계산기가 1매당·100매당 단가를 자동으로 맞춰 줍니다.</p>
+        </details>
+        <details>
+          <summary>평량(gsm)이 높으면 무조건 좋은가요?</summary>
+          <p>도톰함은 좋지만 가격·매수와 함께 봐야 합니다. 기저귀 갈기용은 75~80gsm, 손·얼굴 닦기용은 50~65gsm이 쓰임에 맞습니다.</p>
+        </details>
+        <details>
+          <summary>배송비도 계산에 들어가나요?</summary>
+          <p>이 계산기는 상품 가격만 계산합니다. 배송비·쿠폰·로켓배송 여부는 쿠팡 결제 화면에서 확인하세요.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="buyTitle">
+      <span class="eyebrow">함께 보는 육아템</span>
+      <h2 id="buyTitle">기저귀 갈이·아기 닦기 관련템</h2>
+      <p class="lead">허브에 이미 실린 검증 링크 중 이 계산기와 가까운 것만 모았습니다. 가격·재고는 쿠팡 실시간 기준입니다.</p>
+      <div class="buys">
+        <a class="buy" href="https://link.coupang.com/a/jqA6K83DRA" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="mk">아기 닦기 · 위생</span>
+          <strong>마더케이 멸균 구강티슈 30p</strong>
+          <em>이앓이·첫니 시기 소모품</em>
+          <span class="go">쿠팡에서 보기
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <a class="buy" href="https://link.coupang.com/a/jm1zFJh72O" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="mk">기저귀 갈이</span>
+          <strong>아이레빗 논슬립 순면 방수패드</strong>
+          <em>뒤척여도 안 밀리는 논슬립</em>
+          <span class="go">쿠팡에서 보기
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <a class="buy" href="https://link.coupang.com/a/jm1AkbYtNc" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="mk">아기 빨래</span>
+          <strong>도크민 무형광 이중필터 세탁망 6종</strong>
+          <em>어른 빨래와 나눠 돌리기</em>
+          <span class="go">쿠팡에서 보기
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>이 계산기는 정보 제공 목적의 무료 도구입니다. 입력한 가격·수량으로 계산한 참고값이며, 실제 결제 금액은 배송비·쿠폰·판매처에 따라 달라질 수 있습니다. 평량(gsm) 수치는 제조사·공식 판매 표기를 옮긴 것으로 직접 측정한 값이 아닙니다.</p>
+    <p class="brand">WISECHOICE · 육아·살림 실용 계산기 01</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var EX = {
+    wipes:   {price:[15900,23900,27900], packs:[10,10,12], per:[70,80,70]},
+    diapers: {price:[29900,42900,36800], packs:[4,6,5],   per:[40,50,40]}
+  };
+  var NAMES = ['옵션 A','옵션 B','옵션 C'];
+  var mode = 'wipes';
+  var edited = false;
+
+  var priceEls = [0,1,2].map(function(i){ return document.getElementById('price'+i); });
+  var packsEls = [0,1,2].map(function(i){ return document.getElementById('packs'+i); });
+  var perEls   = [0,1,2].map(function(i){ return document.getElementById('per'+i); });
+  var sizeEls  = [0,1,2].map(function(i){ return document.getElementById('size'+i); });
+  var outEls   = [0,1,2].map(function(i){ return document.getElementById('out'+i); });
+  var optCards = [0,1,2].map(function(i){ return document.querySelector('.opt[data-opt="'+i+'"]'); });
+  var perLabels = [].slice.call(document.querySelectorAll('[data-perlabel]'));
+  var sizeRows  = [].slice.call(document.querySelectorAll('.sizerow'));
+  var modeBtns  = [].slice.call(document.querySelectorAll('.seg [data-mode]'));
+
+  var resEmpty = document.getElementById('resEmpty');
+  var resBody  = document.getElementById('resBody');
+  var bestName = document.getElementById('bestName');
+  var bestBig  = document.getElementById('bestBig');
+  var bestSub  = document.getElementById('bestSub');
+  var rankEl   = document.getElementById('rank');
+  var deltaNote= document.getElementById('deltaNote');
+  var modeChip = document.getElementById('modeChip');
+  var modeLead = document.getElementById('modeLead');
+
+  function fmt(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function fmt1(n){ return n.toFixed(1); }
+  function unit(){ return mode === 'wipes' ? '장' : '매'; }
+
+  function loadExample(m){
+    var ex = EX[m];
+    for (var i=0; i<3; i++){
+      priceEls[i].value = ex.price[i];
+      packsEls[i].value = ex.packs[i];
+      perEls[i].value   = ex.per[i];
+      sizeEls[i].value  = '';
+    }
+  }
+
+  function applyMode(m, resetIfPristine){
+    mode = m;
+    modeBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-mode')===m ? 'true' : 'false'); });
+    modeChip.textContent = m === 'wipes' ? '물티슈 모드' : '기저귀 모드';
+    perLabels.forEach(function(l){ l.textContent = m === 'wipes' ? '팩당 매수 (장)' : '팩당 매수 (매)'; });
+    sizeRows.forEach(function(r){ r.hidden = m !== 'diapers'; });
+    modeLead.textContent = m === 'wipes'
+      ? '물티슈 한 팩의 장 수와 가격을 넣어 100매당 참고 단가를 비교합니다. 예시 값이 들어가 있으니 숫자만 바꿔 보세요.'
+      : '기저귀 한 팩의 매수와 가격으로 1매당 참고 단가를 비교합니다. 같은 사이즈끼리 입력하면 더 정확해요.';
+    if (resetIfPristine && !edited) loadExample(m);
+    compute();
+  }
+
+  function readRows(){
+    return [0,1,2].map(function(i){
+      var p  = parseFloat(priceEls[i].value);
+      var pk = parseFloat(packsEls[i].value);
+      var pe = parseFloat(perEls[i].value);
+      var valid = isFinite(p) && p > 0 && isFinite(pk) && pk > 0 && isFinite(pe) && pe > 0;
+      var total = valid ? pk * pe : 0;
+      var perSheet = valid ? p / total : NaN;
+      return {
+        i: i, name: NAMES[i], valid: valid,
+        price: p, packs: pk, per: pe,
+        size: mode === 'diapers' ? sizeEls[i].value : '',
+        total: total, perSheet: perSheet,
+        per100: perSheet * 100,
+        perPack: valid ? p / pk : NaN
+      };
+    });
+  }
+
+  function compute(){
+    var rows = readRows();
+    var validRows = rows.filter(function(r){ return r.valid; });
+    var u = unit();
+
+    rows.forEach(function(r){
+      if (r.valid){
+        outEls[r.i].className = 'opt-out';
+        outEls[r.i].innerHTML = '총 ' + fmt(r.total) + u + ' · 1팩당 ' + fmt(r.perPack) + '원 · 100매당 <b>' + fmt(r.per100) + '원</b>';
+      } else {
+        outEls[r.i].className = 'opt-out bad';
+        outEls[r.i].textContent = '가격·팩수·매수를 모두 입력하세요.';
+      }
+    });
+
+    if (validRows.length === 0){
+      resBody.hidden = true;
+      resEmpty.hidden = false;
+      optCards.forEach(function(c){ c.classList.remove('best'); });
+      return;
+    }
+    resBody.hidden = false;
+    resEmpty.hidden = true;
+
+    var sorted = validRows.slice().sort(function(a,b){ return a.perSheet - b.perSheet; });
+    var best = sorted[0];
+
+    rows.forEach(function(r){
+      var isBest = r.valid && Math.abs(r.perSheet - best.perSheet) < 0.00001;
+      optCards[r.i].classList.toggle('best', isBest);
+    });
+
+    bestName.textContent = best.name + (best.size ? ' · ' + best.size : '');
+    bestBig.innerHTML = fmt1(best.perSheet) + '<small>원 / 1매당</small>';
+    bestSub.textContent = '100매당 ' + fmt(best.per100) + '원 · 1팩당 ' + fmt(best.perPack) + '원 · 총 ' + fmt(best.total) + u;
+
+    rankEl.innerHTML = sorted.map(function(r, idx){
+      var isFirst = idx === 0;
+      var delta = r.per100 - best.per100;
+      var dtext;
+      if (isFirst){
+        dtext = '참고 단가 1위 · 1매당 ' + fmt1(r.perSheet) + '원';
+      } else if (delta < 0.005){
+        dtext = '1위와 같은 단가 · 1매당 ' + fmt1(r.perSheet) + '원';
+      } else {
+        var pct = delta / best.per100 * 100;
+        dtext = '1위 대비 100매당 +' + fmt(delta) + '원 (+' + pct.toFixed(1) + '%)';
+      }
+      return '<li class="' + (isFirst ? 'first' : '') + '">' +
+        '<span class="no">' + (idx + 1) + '</span>' +
+        '<span class="nm">' + r.name + (r.size ? ' · ' + r.size : '') +
+          '<small>총 ' + fmt(r.total) + u + ' · 1팩당 ' + fmt(r.perPack) + '원</small></span>' +
+        '<span class="val">100매당 <b>' + fmt(r.per100) + '원</b></span>' +
+        '<span class="dlt">' + dtext + '</span>' +
+      '</li>';
+    }).join('');
+
+    if (sorted.length === 1){
+      deltaNote.textContent = '옵션을 2개 이상 입력하면 옵션별 차액까지 비교해 드려요.';
+    } else {
+      var parts = sorted.slice(1).map(function(r){
+        var d = r.per100 - best.per100;
+        if (d < 0.005) return r.name + '는 ' + best.name + '와 같은 단가';
+        return r.name + '는 100매당 ' + fmt(d) + '원(+' + (d / best.per100 * 100).toFixed(1) + '%) 더 비쌉니다';
+      });
+      deltaNote.textContent = '참고 단가가 가장 낮은 ' + best.name + ' 기준 — ' + parts.join(', ') + '.';
+    }
+  }
+
+  modeBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var m = b.getAttribute('data-mode');
+      if (m === mode) return;
+      applyMode(m, true);
+    });
+  });
+
+  [].concat(priceEls, packsEls, perEls).forEach(function(el){
+    el.addEventListener('input', function(){ edited = true; compute(); });
+  });
+  sizeEls.forEach(function(el){
+    el.addEventListener('change', function(){ edited = true; compute(); });
+  });
+
+  loadExample('wipes');
+  applyMode('wipes', false);
+})();
+</script>
+</body>
+</html>

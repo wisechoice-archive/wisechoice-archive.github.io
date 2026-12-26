@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>아기 월령별 분유량·이유식 체크 계산기 (체중×150ml, 상한 960ml) | WISECHOICE</title>
+<meta name="description" content="아기 체중(kg)과 월령(0~12개월)을 입력하면 1일 참고 수유량(체중×150ml, 상한 960ml), 1회 수유량, 수유 간격, 이유식 단계를 계산하고 오늘 먹은 양을 기록해 합계를 확인할 수 있습니다.">
+<link rel="canonical" href="https://wisechoice-archive.github.io/parenting/tools/baby-feeding/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#FBF9F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WISECHOICE 육아 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="아기 월령별 분유량·이유식 체크 계산기 — 체중×150ml, 상한 960ml">
+<meta property="og:description" content="체중과 월령으로 1일 참고 수유량(체중×150ml, 상한 960ml)·1회 수유량·수유 간격·이유식 단계를 계산하고, 오늘 먹은 양을 기록해 합계를 확인.">
+<meta property="og:url" content="https://wisechoice-archive.github.io/parenting/tools/baby-feeding/">
+<meta property="og:image" content="https://wisechoice-archive.github.io/parenting/hero.jpg">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="933">
+<meta property="og:image:alt" content="나무 무지개 스태커와 니트 아기 신발, 무명천이 놓인 아이보리 배경">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="아기 월령별 분유량·이유식 체크 계산기 — 체중×150ml, 상한 960ml">
+<meta name="twitter:description" content="체중과 월령으로 1일 참고 수유량·1회 수유량·수유 간격·이유식 단계 계산 + 오늘 먹은 양 기록.">
+<meta name="twitter:image" content="https://wisechoice-archive.github.io/parenting/hero.jpg">
+<link rel="stylesheet" href="../tools.css">
+<style>
+.field{margin-top:12px}
+input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--terra);height:26px}
+.ticks{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.monthval{font-weight:700;color:var(--ink)}
+.log-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.log-form{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-top:12px}
+.btn{background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:650;letter-spacing:.02em;padding:11px 16px;border-radius:11px;white-space:nowrap}
+.btn:active{opacity:.8}
+.btn.ghost{background:none;border:1px solid var(--line-2);color:var(--ink-2);margin-top:10px;width:100%;padding:10px;font-weight:600}
+.log-sum{margin-top:14px}
+.log-row{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--muted)}
+.log-row b{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ink);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--sage);border-radius:999px;transition:width .25s ease}
+.bar.over i{background:var(--bad)}
+.log-list{list-style:none;margin-top:10px}
+.log-list li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
+.log-list .t{color:var(--muted);font-size:11.5px;margin-right:8px}
+.log-list .del{width:28px;height:28px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;flex:0 0 auto}
+.log-empty{font-size:12px;color:var(--muted);padding:10px 0 2px}
+.stage-table td:first-child{white-space:nowrap;font-weight:650}
+.over-note{color:var(--bad)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"아기 월령별 분유량·이유식 체크 계산기","url":"https://wisechoice-archive.github.io/parenting/tools/baby-feeding/","applicationCategory":"HealthApplication","operatingSystem":"웹 브라우저","inLanguage":"ko","description":"아기 체중과 월령으로 1일 참고 수유량(체중×150ml, 상한 960ml), 1회 수유량, 수유 간격, 이유식 단계를 계산하고 오늘 먹은 양을 기록하는 무료 계산기.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"WISECHOICE","url":"https://wisechoice-archive.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WISECHOICE","item":"https://wisechoice-archive.github.io/"},{"@type":"ListItem","position":2,"name":"국민 육아템 로드맵","item":"https://wisechoice-archive.github.io/parenting/"},{"@type":"ListItem","position":3,"name":"실용 계산기 3종","item":"https://wisechoice-archive.github.io/parenting/tools/"},{"@type":"ListItem","position":4,"name":"분유량·이유식 체크 계산기","item":"https://wisechoice-archive.github.io/parenting/tools/baby-feeding/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"하루 분유량은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"체중(kg) × 150ml로 계산한 뒤, 하루 총량 상한 960ml를 넘으면 960ml로 맞춥니다. 예를 들어 7.8kg × 150ml = 1,170ml라면 960ml입니다. 상한 960ml는 AAP·아이사랑 육아 가이드에서 안내하는 하루 총량 기준을 참고했습니다."}},{"@type":"Question","name":"1회 수유량은 얼마나 줘야 하나요?","acceptedAnswer":{"@type":"Answer","text":"하루 참고량을 그 월령의 수유 횟수로 나눈 값입니다. 예를 들어 하루 960ml, 4~5회라면 192~240ml입니다. 이 계산기의 1회 수유량은 하루 참고량을 나눈 참고값이므로, 아이가 배고파하거나 배부른 신호에 맞춰 조절하세요."}},{"@type":"Question","name":"이유식은 언제부터 몇 끼 먹이나요?","acceptedAnswer":{"@type":"Answer","text":"어린이급식관리지원센터 안내 기준으로 초기(4~5개월) 1끼, 중기(6~8개월) 2끼, 후기(9~11개월) 3끼, 완료기(12개월~) 3끼와 간식입니다. 분유는 4~6개월, 모유는 6개월 이후 시작이 일반적이며(질병관리청), 시작 시기는 아기 발달에 맞춰 소아과와 상의하세요."}},{"@type":"Question","name":"이 계산기 결과만 믿고 수유해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 이 계산기는 의학적 진단이 아닌 일반 육아 참고 기준입니다. 아기 컨디션, 체중 증가, 성장 곡선에 따라 다르므로 소아과·전문의와 상의하세요."}}]}]}
+</script>
+</head>
+<body>
+<div class="shell">
+
+  <div class="ftc" role="note">
+    <span class="lb">공정위 고지</span>
+    <span><b>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b> 링크를 통해 구매하셔도 추가 비용은 없으며, 가격과 재고는 쿠팡 실시간 기준입니다.</span>
+  </div>
+
+  <div class="topbar">
+    <a class="back" href="../">← 실용 계산기 3종</a>
+    <a href="../../">육아템 로드맵</a>
+  </div>
+
+  <header class="hero">
+    <span class="eyebrow">TOOLS · 03 / 03</span>
+    <h1>아기 월령별<br>분유량·이유식 체크</h1>
+    <p>체중과 월령을 넣으면 1일 참고 수유량(체중×150ml, 상한 960ml)과 1회 수유량·수유 간격·이유식 단계가 바로 나옵니다. 오늘 먹은 양도 기록해 합계로 확인하세요.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="calcTitle">
+      <h2 id="calcTitle" style="margin-top:0">아기 정보 입력</h2>
+      <div class="fields2" style="margin-top:10px">
+        <label><span class="flabel">아기 체중 (kg)</span>
+          <input class="inp" type="number" inputmode="decimal" min="1" max="30" step="0.1" id="weight" value="7.8" aria-label="아기 체중(kg)"></label>
+        <label><span class="flabel">하루 상한 참고</span>
+          <input class="inp" type="text" value="960ml" readonly tabindex="-1" aria-label="하루 상한 참고 960ml" style="color:var(--muted);text-align:left"></label>
+      </div>
+      <div class="field">
+        <span class="flabel">월령 — <span class="monthval" id="monthOut">생후 6개월</span></span>
+        <input type="range" id="month" min="0" max="12" step="1" value="6" aria-label="월령 (0~12개월)">
+        <div class="ticks"><span>0</span><span>3</span><span>6</span><span>9</span><span>12개월</span></div>
+      </div>
+      <p class="hint">1일 참고 수유량 = 체중(kg) × 150ml, 하루 상한 <b>960ml</b>(AAP·아이사랑 육아 가이드의 하루 총량 기준 참고). 3개월까지는 체중 kg당 150~180ml로 안내되기도 해요.</p>
+    </section>
+
+    <section class="res" id="res" aria-live="polite">
+      <div class="top">
+        <span class="eyebrow">RESULT · 일반 육아 참고 기준</span>
+        <span class="chip sage" id="stageChip">중기 · 하루 2끼</span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span class="k-lb">1일 참고 수유량</span><b class="k-v" id="dailyOut">960<small>ml</small></b></div>
+        <div class="kpi"><span class="k-lb">1회 참고 수유량</span><b class="k-v" id="perFeedOut">192–240<small>ml</small></b></div>
+      </div>
+      <p class="bestsub" id="subOut">체중 7.8kg × 150ml = 1,170ml → 하루 상한 960ml 적용</p>
+      <div class="mini-grid">
+        <div class="mini"><span class="k-lb">하루 수유 횟수</span><b id="freqOut">4~5회</b></div>
+        <div class="mini"><span class="k-lb">평균 수유 간격</span><b id="gapOut">4.8~6시간</b></div>
+        <div class="mini"><span class="k-lb">이유식 단계</span><b id="stageOut">중기 · 2끼</b></div>
+      </div>
+      <p class="hint" id="stageNote">7배죽(부드러운 죽)으로 하루 2끼 + 간식 1회. 1회 70~100g 정도를 참고해요.</p>
+      <p class="hint" id="mixedNote">이유식 양이 늘면 분유량은 자연스럽게 줄어듭니다. 위 1일 참고 수유량은 모유·분유만 먹는다고 가정한 값이에요.</p>
+      <p class="disclaimer"><b>안내</b> — 이 계산은 의학적 진단이 아닌 일반 육아 참고 기준이며, 아기 컨디션에 따라 소아과·전문의와 상의하세요.</p>
+    </section>
+
+    <section class="panel" id="logPanel" aria-labelledby="logTitle">
+      <div class="log-head">
+        <div>
+          <span class="eyebrow">TODAY LOG</span>
+          <h2 id="logTitle" style="margin-top:2px">오늘 먹은 양 기록</h2>
+        </div>
+        <span class="chip" id="logDate">—</span>
+      </div>
+      <p class="lead">오늘 먹인 양을 적으면 합계를 계산해 하루 참고량과 비교해 줍니다. 기록은 이 기기의 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다.</p>
+      <form id="logForm" class="log-form" autocomplete="off">
+        <label><span class="flabel">먹인 양 (ml)</span>
+          <input class="inp" id="logMl" type="number" inputmode="numeric" min="1" max="500" step="1" placeholder="예: 180" required aria-label="먹인 양(ml)"></label>
+        <button class="btn" type="submit">추가</button>
+      </form>
+      <div class="log-sum">
+        <div class="log-row"><span>오늘 합계</span><b id="logTotal">0 ml</b></div>
+        <div class="bar" id="logBarWrap"><i id="logBar"></i></div>
+        <p class="hint" id="logRemain">하루 참고량 960ml 중 960ml 남았어요.</p>
+      </div>
+      <ul class="log-list" id="logList"></ul>
+      <button class="btn ghost" id="logClear" type="button">오늘 기록 비우기</button>
+    </section>
+
+    <section class="panel" aria-labelledby="freqTitle">
+      <span class="eyebrow">참고 표 · 수유 횟수와 1회 수유량</span>
+      <h2 id="freqTitle">월령별 수유 횟수 참고</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th scope="col">월령</th><th scope="col">하루 수유 횟수</th><th scope="col">평균 간격</th><th scope="col">1회 수유량(일반 안내)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1개월 이전</td><td class="num">6~10회</td><td class="num">2.4~4시간</td><td class="num">60~120ml</td></tr>
+            <tr><td>1~3개월</td><td class="num">5~6회</td><td class="num">4~4.8시간</td><td class="num">120~180ml</td></tr>
+            <tr><td>3~7개월</td><td class="num">4~5회</td><td class="num">4.8~6시간</td><td class="num">150~210ml</td></tr>
+            <tr><td>7~9개월</td><td class="num">3~4회</td><td class="num">6~8시간</td><td class="num">180~240ml</td></tr>
+            <tr><td>9~12개월</td><td class="num">3회</td><td class="num">약 8시간</td><td class="num">210~240ml</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">출처: 울산대학교병원 신생아중환자실 ‘월령별 분유량’ 안내표(수유 횟수·1회 수유량), 아이사랑 육아 가이드(1~3개월 체중 kg당 150~180cc, 하루 총량 960ml 이하 참고). 아기마다 먹는 양의 차이가 크니, 이 표는 참고로만 봐 주세요.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="stageTableTitle">
+      <span class="eyebrow">참고 가이드 · 이유식</span>
+      <h2 id="stageTableTitle">이유식 단계별 하루 횟수</h2>
+      <div class="tablewrap">
+        <table class="stage-table">
+          <thead>
+            <tr><th scope="col">단계</th><th scope="col">월령 참고</th><th scope="col">하루 이유식</th><th scope="col">형태 · 1회 참고량</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>이유식 전</td><td class="num">0~3개월</td><td>—</td><td>모유·분유만</td></tr>
+            <tr><td>초기</td><td class="num">4~5개월</td><td>1끼</td><td>미음 · 10배죽 (30~80g)</td></tr>
+            <tr><td>중기</td><td class="num">6~8개월</td><td>2끼</td><td>7배죽 (70~100g)</td></tr>
+            <tr><td>후기</td><td class="num">9~11개월</td><td>3끼</td><td>5배죽 (100~150g)</td></tr>
+            <tr><td>완료기</td><td class="num">12개월~</td><td>3끼 + 간식</td><td>무른 밥 · 핑거푸드</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">출처: 어린이급식관리지원센터 이유식 식단 안내(초기 4~5개월 1회 · 중기 6~8개월 2회 · 후기 9~11개월 3회), 질병관리청 「이유기보충식」(모유 6개월 이후 · 분유 4~6개월 시작), 서울아산병원 안내(5~6개월 1회 · 7~9개월 2~3회 · 10개월 이후 3회). 기관마다 구간이 조금씩 다르니 시작 시기와 진행은 아이 발달과 소아과 상의에 따라 조정하세요.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="faqTitle">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faqTitle">자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>하루 분유량은 어떻게 계산하나요?</summary>
+          <p>체중(kg) × 150ml로 계산한 뒤, 하루 총량 상한 960ml(약 32oz)를 넘으면 960ml로 맞춥니다. 예를 들어 7.8kg × 150ml = 1,170ml라면 960ml입니다. 상한 960ml는 AAP·아이사랑 육아 가이드에서 안내하는 하루 총량 기준을 참고했습니다.</p>
+        </details>
+        <details>
+          <summary>1회 수유량은 얼마나 줘야 하나요?</summary>
+          <p>하루 참고량을 그 월령의 수유 횟수로 나눈 값입니다. 예를 들어 하루 960ml, 4~5회라면 192~240ml입니다. 이 계산기의 1회 수유량은 하루 참고량을 나눈 참고값이므로, 아이가 배고파하거나 배부른 신호에 맞춰 조절하세요.</p>
+        </details>
+        <details>
+          <summary>이유식은 언제부터 몇 끼 먹이나요?</summary>
+          <p>어린이급식관리지원센터 안내 기준으로 초기(4~5개월) 1끼, 중기(6~8개월) 2끼, 후기(9~11개월) 3끼, 완료기(12개월~) 3끼와 간식입니다. 분유는 4~6개월, 모유는 6개월 이후 시작이 일반적이며(질병관리청), 시작 시기는 아기 발달에 맞춰 소아과와 상의하세요.</p>
+        </details>
+        <details>
+          <summary>이 계산기 결과만 믿고 수유해도 되나요?</summary>
+          <p>아니요. 이 계산기는 의학적 진단이 아닌 일반 육아 참고 기준입니다. 아기 컨디션, 체중 증가, 성장 곡선에 따라 다르므로 소아과·전문의와 상의하세요.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="buyTitle">
+      <span class="eyebrow">함께 보는 육아템</span>
+      <h2 id="buyTitle">분유·이유식 준비물</h2>
+      <p class="lead">허브에 이미 실린 검증 링크 중 분유·이유식과 가까운 것만 모았습니다. 가격·재고는 쿠팡 실시간 기준입니다.</p>
+      <div class="buys">
+        <a class="buy" href="https://link.coupang.com/a/jr2PgyzYaa" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="mk">분유 수유</span>
+          <strong>브라비 스마트 국민 분유포트</strong>
+          <em>40도 보온, 30초 만에 분유</em>
+          <span class="go">쿠팡에서 보기
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <a class="buy" href="https://link.coupang.com/a/jrCSaCsEQS" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="mk">수유 시작</span>
+          <strong>마더케이 PPSU 신생아 젖병 트윈팩</strong>
+          <em>첫 달은 150ml 트윈팩</em>
+          <span class="go">쿠팡에서 보기
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <a class="buy" href="https://link.coupang.com/a/jrtZhXarIq" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="mk">젖병 위생</span>
+          <strong>마더케이 디아 젖병 세정제 500ml</strong>
+          <em>퇴소 날 급히 사는 1순위</em>
+          <span class="go">쿠팡에서 보기
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <a class="buy" href="https://link.coupang.com/a/jrpAPQiCrY" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="mk">이유식 위생</span>
+          <strong>글라스락 베이비 TPU 도마 3P 세트</strong>
+          <em>이유식 도마는 따로 쓰기</em>
+          <span class="go">쿠팡에서 보기
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <a class="buy" href="https://link.coupang.com/a/jncOymcaIu" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="mk">이유식 소분</span>
+          <strong>밀폐 이유식 보관용기 4개입</strong>
+          <em>냄새 안 배는 밀폐용기</em>
+          <span class="go">쿠팡에서 보기
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <a class="buy" href="https://link.coupang.com/a/jm77SXsCv6" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="mk">유아식 식판</span>
+          <strong>아띠래빗 국내제조 5구 에코젠 식판</strong>
+          <em>가볍고 안 깨지는 에코젠</em>
+          <span class="go">쿠팡에서 보기
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </div>
+      <a class="linkline" href="../../">국민 육아템 로드맵(허브)에서 시기별 준비물 보기 →</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>이 계산기는 정보 제공 목적의 무료 도구로, 의학적 진단이 아닌 일반 육아 참고 기준입니다. 아기의 성장·체중 증가·컨디션은 개인차가 크므로 수유량과 이유식 진행은 소아과·전문의와 상의하세요. ‘오늘 먹은 양’ 기록은 이 기기의 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</p>
+    <p class="brand">WISECHOICE · 육아·살림 실용 계산기 03</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var CAP = 960;            /* 하루 참고 상한 (AAP·아이사랑 하루 총량 기준 참고) */
+  var PER_KG = 150;         /* 체중 kg당 150ml */
+  var STORE_KEY = 'wc_baby_feeding_log_v1';
+
+  var FEED_TABLE = [
+    {min:0,  max:0,  lo:6,  hi:10, ref:'60~120ml',  label:'1개월 이전'},
+    {min:1,  max:3,  lo:5,  hi:6,  ref:'120~180ml', label:'1~3개월'},
+    {min:4,  max:6,  lo:4,  hi:5,  ref:'150~210ml', label:'3~7개월'},
+    {min:7,  max:9,  lo:3,  hi:4,  ref:'180~240ml', label:'7~9개월'},
+    {min:10, max:12, lo:3,  hi:3,  ref:'210~240ml', label:'9~12개월'}
+  ];
+
+  function stageFor(m){
+    if (m <= 3) return {chip:'이유식 전', short:'수유만', note:'이 시기는 모유·분유만으로 수유합니다. 이유식은 아직 시작하지 않아요.'};
+    if (m <= 5) return {chip:'초기 · 하루 1끼', short:'초기 · 1끼', note:'초기 이유식(미음·10배죽)을 하루 1끼 시작하는 시기예요. 분유는 4~6개월, 모유는 6개월 이후 시작이 일반적이며, 시작 시기는 아기 발달에 맞춰 소아과와 상의하세요.'};
+    if (m <= 8) return {chip:'중기 · 하루 2끼', short:'중기 · 2끼', note:'7배죽(부드러운 죽)으로 하루 2끼 + 간식 1회. 1회 70~100g 정도를 참고해요.'};
+    if (m <= 11) return {chip:'후기 · 하루 3끼', short:'후기 · 3끼', note:'5배죽(무른 밥)으로 하루 3끼 + 간식 1회. 1회 100~150g 정도를 참고해요. 이 시기부터 분유량은 자연스럽게 줄어요.'};
+    return {chip:'완료기 · 하루 3끼 + 간식', short:'완료기 · 3끼+간식', note:'무른 밥과 손으로 집어 먹는 핑거푸드로 넘어가는 시기예요.'};
+  }
+
+  var weightEl = document.getElementById('weight');
+  var monthEl = document.getElementById('month');
+  var monthOut = document.getElementById('monthOut');
+  var stageChip = document.getElementById('stageChip');
+  var dailyOut = document.getElementById('dailyOut');
+  var perFeedOut = document.getElementById('perFeedOut');
+  var subOut = document.getElementById('subOut');
+  var freqOut = document.getElementById('freqOut');
+  var gapOut = document.getElementById('gapOut');
+  var stageOut = document.getElementById('stageOut');
+  var stageNote = document.getElementById('stageNote');
+  var mixedNote = document.getElementById('mixedNote');
+
+  var logDateEl = document.getElementById('logDate');
+  var logForm = document.getElementById('logForm');
+  var logMl = document.getElementById('logMl');
+  var logList = document.getElementById('logList');
+  var logTotal = document.getElementById('logTotal');
+  var logBarWrap = document.getElementById('logBarWrap');
+  var logBar = document.getElementById('logBar');
+  var logRemain = document.getElementById('logRemain');
+  var logClear = document.getElementById('logClear');
+
+  var state = {daily: CAP};
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function todayKey(d){
+    d = d || new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function dateLabel(d){
+    var days = ['일','월','화','수','목','금','토'];
+    return (d.getMonth() + 1) + '/' + d.getDate() + ' (' + days[d.getDay()] + ')';
+  }
+  function fmt(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function h1(n){ /* 시간 1자리 소수, .0 이면 정수로 */
+    var v = Math.round(n * 10) / 10;
+    return (Math.abs(v - Math.round(v)) < 0.05) ? String(Math.round(v)) : v.toFixed(1);
+  }
+
+  function readLog(){
+    var today = todayKey();
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw){
+        var o = JSON.parse(raw);
+        if (o && o.date === today && Array.isArray(o.items)) return o;
+      }
+    } catch(e){}
+    return {date: today, items: []};
+  }
+  function writeLog(log){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(log)); } catch(e){}
+  }
+
+  function compute(){
+    var w = parseFloat(weightEl.value);
+    var m = parseInt(monthEl.value, 10);
+    if (!isFinite(m)) m = 0;
+    if (m < 0) m = 0; if (m > 12) m = 12;
+    monthOut.textContent = '생후 ' + m + '개월';
+
+    var entry = FEED_TABLE.filter(function(e){ return m >= e.min && m <= e.max; })[0] || FEED_TABLE[FEED_TABLE.length - 1];
+    var st = stageFor(m);
+    stageChip.textContent = st.chip;
+    stageOut.textContent = st.short;
+    stageNote.textContent = st.note;
+
+    if (!(w > 0) || !isFinite(w)){
+      dailyOut.innerHTML = '—';
+      perFeedOut.innerHTML = '—';
+      subOut.textContent = '체중(kg)을 입력하면 바로 계산됩니다.';
+      freqOut.textContent = entry.lo + '~' + entry.hi + '회';
+      gapOut.textContent = h1(24 / entry.hi) + (entry.lo !== entry.hi ? '~' + h1(24 / entry.lo) : '') + '시간';
+      state.daily = CAP;
+      renderLog();
+      return;
+    }
+
+    var raw = w * PER_KG;
+    var daily = Math.min(raw, CAP);
+    var capped = raw > CAP;
+
+    dailyOut.innerHTML = fmt(daily) + '<small>ml</small>';
+    var perLo = daily / entry.hi;
+    var perHi = daily / entry.lo;
+    perFeedOut.innerHTML = fmt(perLo) + (entry.lo !== entry.hi ? '–' + fmt(perHi) : '') + '<small>ml</small>';
+
+    subOut.textContent = '체중 ' + w + 'kg × 150ml = ' + fmt(raw) + 'ml' + (capped ? ' → 하루 상한 ' + CAP + 'ml 적용' : ' (하루 상한 ' + CAP + 'ml 이내)');
+    freqOut.textContent = entry.lo === entry.hi ? entry.lo + '회' : entry.lo + '~' + entry.hi + '회';
+    gapOut.textContent = h1(24 / entry.hi) + (entry.lo !== entry.hi ? '~' + h1(24 / entry.lo) : '') + '시간';
+
+    mixedNote.style.display = (m >= 4) ? '' : 'none';
+
+    state.daily = daily;
+    renderLog();
+  }
+
+  function renderLog(){
+    var log = readLog();
+    if (log.date !== todayKey()){
+      log = {date: todayKey(), items: []};
+      writeLog(log);
+    }
+    logDateEl.textContent = dateLabel(new Date());
+
+    var total = log.items.reduce(function(s, it){ return s + (parseFloat(it.ml) || 0); }, 0);
+    var daily = state.daily || CAP;
+    logTotal.textContent = fmt(total) + ' ml';
+
+    var pct = Math.min(100, daily > 0 ? (total / daily * 100) : 0);
+    logBar.style.width = pct.toFixed(1) + '%';
+    logBarWrap.classList.toggle('over', total > daily);
+
+    if (total === 0){
+      logRemain.textContent = '하루 참고량 ' + fmt(daily) + 'ml 중 ' + fmt(daily) + 'ml 남았어요.';
+      logRemain.className = 'hint';
+    } else if (total <= daily){
+      logRemain.textContent = '하루 참고량 ' + fmt(daily) + 'ml까지 ' + fmt(daily - total) + 'ml 남았어요. (' + Math.round(total / daily * 100) + '%)';
+      logRemain.className = 'hint';
+    } else {
+      logRemain.textContent = '하루 참고량 ' + fmt(daily) + 'ml를 ' + fmt(total - daily) + 'ml 넘었어요. 아이가 배고파하지 않으면 억지로 먹이지 않아도 돼요.';
+      logRemain.className = 'hint over-note';
+    }
+
+    if (log.items.length === 0){
+      logList.innerHTML = '<li class="log-empty" style="border:0;padding:8px 0 2px">아직 기록이 없어요. 오늘 첫 수유량을 적어 보세요.</li>';
+    } else {
+      var html = '';
+      for (var i = log.items.length - 1; i >= 0; i--){
+        var it = log.items[i];
+        html += '<li><span><span class="t">' + it.t + '</span>' + fmt(it.ml) + ' ml</span>' +
+          '<button class="del" type="button" data-idx="' + i + '" aria-label="' + it.t + ' ' + it.ml + 'ml 기록 삭제">✕</button></li>';
+      }
+      logList.innerHTML = html;
+    }
+  }
+
+  logForm.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (!logForm.checkValidity()){ logForm.reportValidity(); return; }
+    var v = parseFloat(logMl.value);
+    if (!(v >= 1 && v <= 500)){ logMl.setCustomValidity('1~500ml 사이로 입력하세요.'); logForm.reportValidity(); logMl.setCustomValidity(''); return; }
+    var log = readLog();
+    if (log.date !== todayKey()) log = {date: todayKey(), items: []};
+    var now = new Date();
+    log.items.push({t: pad2(now.getHours()) + ':' + pad2(now.getMinutes()), ml: Math.round(v)});
+    writeLog(log);
+    logMl.value = '';
+    renderLog();
+  });
+
+  logList.addEventListener('click', function(ev){
+    var btn = ev.target.closest ? ev.target.closest('.del') : null;
+    if (!btn) return;
+    var idx = parseInt(btn.getAttribute('data-idx'), 10);
+    var log = readLog();
+    if (idx >= 0 && idx < log.items.length){
+      log.items.splice(idx, 1);
+      writeLog(log);
+      renderLog();
+    }
+  });
+
+  logClear.addEventListener('click', function(){
+    writeLog({date: todayKey(), items: []});
+    renderLog();
+  });
+
+  weightEl.addEventListener('input', compute);
+  monthEl.addEventListener('input', compute);
+
+  compute();
+  renderLog();
+})();
+</script>
+</body>
+</html>
