@@ -7,8 +7,7 @@
 <meta name="description" content="물티슈·기저귀 옵션별 가격·팩수·팩당 매수를 입력하면 1매당·100매당 가격을 비교해 참고 단가가 가장 낮은 옵션과 차액을 바로 계산합니다. 아기 물티슈 평량(gsm) 참고 팁 포함.">
 <link rel="canonical" href="https://wisechoice-archive.github.io/parenting/tools/unit-price/">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#FBF9F6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F8FA">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WISECHOICE 육아 계산기">
 <meta property="og:locale" content="ko_KR">
@@ -23,61 +22,92 @@
 <meta name="twitter:title" content="물티슈·기저귀 1장당 단가 계산기 — 100매당 가격 비교">
 <meta name="twitter:description" content="가격·팩수·팩당 매수만 넣으면 1매당·100매당 가격과 참고 단가가 가장 낮은 옵션, 차액을 즉시 계산.">
 <meta name="twitter:image" content="https://wisechoice-archive.github.io/parenting/hero.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../tools.css">
 <style>
-.opts{display:grid;gap:10px;margin-top:12px}
-.opt{border:1px solid var(--line);border-radius:15px;padding:12px 12px 11px;background:var(--paper);transition:border-color .15s,background .15s}
-.opt.best{border-color:var(--sage);background:var(--sage-soft)}
-.opt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.opt-name{font-size:12.5px;font-weight:700;letter-spacing:.02em}
-.opt .badge{display:none;font-size:10px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:999px;background:var(--sage);color:var(--paper)}
-.opt.best .badge{display:inline-block}
-.opt-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px}
+.opts{display:grid;gap:12px;margin-top:16px}
+.opt{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;transition:border-color .15s,background .15s}
+.opt.best{border-color:#BFD0E2;background:var(--brand-tint)}
+.opt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.opt-name{font-size:14px;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+.opt .badge{display:none;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:var(--brand);color:#fff;font-size:11px;font-weight:600;letter-spacing:0}
+.opt.best .badge{display:inline-flex}
+.opt-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px}
 .opt-grid label{display:block;min-width:0}
-.opt-grid .flabel{font-size:10px;margin-bottom:3px}
-.opt-grid .inp{padding:9px 7px;font-size:15px;border-radius:10px}
-.sizerow{margin-top:7px}
-.sizerow .flabel{font-size:10px;margin-bottom:3px}
-.sizerow .inp{padding:8px 8px;font-size:13.5px;border-radius:10px}
-.opt-out{margin-top:8px;font-size:11.5px;color:var(--ink-2);line-height:1.5;min-height:16px;font-variant-numeric:tabular-nums}
-.opt-out b{font-weight:650}
-.opt-out.bad{color:var(--bad)}
-.gsm td:first-child{font-weight:650}
-.gsm .bar{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:4px;overflow:hidden}
-.gsm .bar i{display:block;height:100%;background:var(--terra);border-radius:2px}
+.opt-grid .flabel{font-size:11px;margin-bottom:5px;white-space:nowrap}
+.opt-grid .inp{height:46px;padding:0 9px;font-size:15px;border-radius:10px}
+.sizerow{margin-top:12px}
+.sizerow .flabel{font-size:11px;margin-bottom:5px}
+.sizerow .inp{height:44px;padding:0 10px;font-size:14px;border-radius:10px}
+.opt-out{margin-top:12px;padding-top:12px;border-top:1px solid rgba(16,24,40,.07);font-size:12.5px;line-height:1.5;color:var(--ink-2);min-height:20px;font-variant-numeric:tabular-nums}
+.opt-out b{font-weight:700;color:var(--ink)}
+.opt-out.bad{color:var(--danger)}
+.gsm td:first-child{font-weight:600}
+.gsm .bar{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:6px;overflow:hidden}
+.gsm .bar i{display:block;height:100%;background:var(--brand);border-radius:2px}
+.gsm td,.gsm th{padding-right:12px}
+.gsm th:nth-child(2),.gsm td:nth-child(2),.gsm th:nth-child(3),.gsm td:nth-child(3){text-align:right}
+.gsm th:last-child,.gsm td:last-child{padding-right:0}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"물티슈·기저귀 1장당 단가 계산기","url":"https://wisechoice-archive.github.io/parenting/tools/unit-price/","applicationCategory":"UtilitiesApplication","operatingSystem":"웹 브라우저","inLanguage":"ko","description":"물티슈·기저귀 옵션별 가격·팩수·팩당 매수를 입력하면 1매당·100매당 가격을 비교해 참고 단가가 가장 낮은 옵션과 차액을 계산하는 무료 계산기.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"WISECHOICE","url":"https://wisechoice-archive.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WISECHOICE","item":"https://wisechoice-archive.github.io/"},{"@type":"ListItem","position":2,"name":"국민 육아템 로드맵","item":"https://wisechoice-archive.github.io/parenting/"},{"@type":"ListItem","position":3,"name":"실용 계산기 6종","item":"https://wisechoice-archive.github.io/parenting/tools/"},{"@type":"ListItem","position":4,"name":"1장당 단가 계산기","item":"https://wisechoice-archive.github.io/parenting/tools/unit-price/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"100매당 가격은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"가격 ÷ (팩수 × 팩당 매수) × 100입니다. 예를 들어 15,900원 · 10팩 · 70매라면 총 700매, 1매당 22.7원, 100매당 2,271원입니다."}},{"@type":"Question","name":"팩 수가 다르면 어떻게 비교하나요?","acceptedAnswer":{"@type":"Answer","text":"총 매수(팩수 × 팩당 매수)로 나눈 1매당 단가로 비교하면 됩니다. 이 계산기가 1매당·100매당 단가를 자동으로 맞춰 줍니다."}},{"@type":"Question","name":"평량(gsm)이 높으면 무조건 좋은가요?","acceptedAnswer":{"@type":"Answer","text":"도톰함은 좋지만 가격·매수와 함께 봐야 합니다. 기저귀 갈기용은 75~80gsm, 손·얼굴 닦기용은 50~65gsm이 쓰임에 맞습니다."}},{"@type":"Question","name":"배송비도 계산에 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 상품 가격만 계산합니다. 배송비·쿠폰·로켓배송 여부는 쿠팡 결제 화면에서 확인하세요."}}]}]}
 </script>
 </head>
 <body>
+
+<div class="ftc" role="note">
+  <div class="ftc-in">
+    <span class="ftc-tag">공정위 고지</span>
+    <span class="ftc-txt">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 링크를 통해 구매하셔도 추가 비용은 없으며, 가격과 재고는 쿠팡 실시간 기준입니다.</span>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="in">
+    <a class="nav-back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>계산기</a>
+    <a class="nav-right" href="../../">허브</a>
+  </div>
+</header>
+
 <div class="shell">
-
-  <div class="ftc" role="note">
-    <span class="lb">공정위 고지</span>
-    <span><b>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b> 링크를 통해 구매하셔도 추가 비용은 없으며, 가격과 재고는 쿠팡 실시간 기준입니다.</span>
-  </div>
-
-  <div class="topbar">
-    <a class="back" href="../">← 실용 계산기 6종</a>
-    <a href="../../">육아템 로드맵</a>
-  </div>
 
   <header class="hero">
     <span class="eyebrow">TOOLS · 01 / 06</span>
-    <h1>물티슈·기저귀<br>1장당 단가 계산기</h1>
+    <h1>물티슈·기저귀 1장당 단가 계산기</h1>
     <p>가격·팩수·팩당 매수만 넣으면 1매당·100매당 가격이 바로 나옵니다. 가장 싼 옵션과 옵션별 차액까지 한눈에 비교하세요.</p>
   </header>
 
   <main>
-    <section class="panel" aria-labelledby="calcTitle">
+    <section class="res" id="res" aria-live="polite">
+      <div class="res-head">
+        <span class="res-cap">참고 단가 비교</span>
+        <span class="chip sage" id="modeChip">물티슈 모드</span>
+      </div>
+      <div id="resEmpty" hidden>
+        <p class="res-sub">가격·팩수·팩당 매수를 모두 입력하면 참고 단가가 가장 낮은 옵션과 차액이 표시됩니다.</p>
+      </div>
+      <div id="resBody">
+        <div class="bestname" id="bestName">옵션 A</div>
+        <div class="big" id="bestBig">22.7<small>원 / 1매당</small></div>
+        <div class="res-sub" id="bestSub">100매당 2,271원 · 1팩당 1,590원 · 총 700장</div>
+        <p class="res-note">입력한 가격 기준 참고 단가 1위입니다. 쿠폰·배송비·로켓배송 여부에 따라 실제 결제 단가는 달라질 수 있어요.</p>
+        <ol class="rank" id="rank"></ol>
+        <p class="res-note" id="deltaNote"></p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="calcTitle">
+      <div class="card-head">
+        <span class="sec-label">입력 · 옵션별 가격과 수량</span>
+        <h2 id="calcTitle">옵션 3개까지 참고 단가 비교</h2>
+        <p class="lead" id="modeLead">물티슈 한 팩의 장 수와 가격을 넣어 100매당 참고 단가를 비교합니다. 예시 값이 들어가 있으니 숫자만 바꿔 보세요.</p>
+      </div>
+
       <div class="seg" role="group" aria-label="계산 모드">
         <button type="button" data-mode="wipes" aria-pressed="true">물티슈 모드</button>
         <button type="button" data-mode="diapers" aria-pressed="false">기저귀 모드</button>
       </div>
-
-      <h2 id="calcTitle" style="margin-top:14px">옵션 3개까지 참고 단가 비교</h2>
-      <p class="lead" id="modeLead">물티슈 한 팩의 장 수와 가격을 넣어 100매당 참고 단가를 비교합니다. 예시 값이 들어가 있으니 숫자만 바꿔 보세요.</p>
 
       <div class="opts">
         <div class="opt" data-opt="0">
@@ -161,26 +191,8 @@
       <p class="hint">비교하려는 옵션이 2개라면 옵션 C는 비워 두세요. 값은 입력하는 즉시 다시 계산됩니다.</p>
     </section>
 
-    <section class="res" id="res" aria-live="polite">
-      <div class="top">
-        <span class="eyebrow">RESULT · 참고 단가 비교</span>
-        <span class="chip sage" id="modeChip">물티슈 모드</span>
-      </div>
-      <div id="resEmpty" hidden>
-        <p class="bestsub" style="margin-top:12px">가격·팩수·팩당 매수를 모두 입력하면 참고 단가가 가장 낮은 옵션과 차액이 표시됩니다.</p>
-      </div>
-      <div id="resBody">
-        <div class="bestname" id="bestName">옵션 A</div>
-        <div class="big" id="bestBig">22.7<small>원 / 1매당</small></div>
-        <div class="bestsub" id="bestSub">100매당 2,271원 · 1팩당 1,590원 · 총 700장</div>
-        <p class="hint" style="margin-top:6px">입력한 가격 기준 참고 단가 1위입니다. 쿠폰·배송비·로켓배송 여부에 따라 실제 결제 단가는 달라질 수 있어요.</p>
-        <ol class="rank" id="rank"></ol>
-        <p class="hint" id="deltaNote"></p>
-      </div>
-    </section>
-
-    <section class="panel" aria-labelledby="gsmTitle">
-      <span class="eyebrow">TIP · 평량(GSM)</span>
+    <section class="card" aria-labelledby="gsmTitle">
+      <span class="sec-label">참고 · 평량(GSM)</span>
       <h2 id="gsmTitle">평량(gsm) 참고 팁</h2>
       <p class="lead">평량(gsm)은 원단 1㎡의 무게입니다. 같은 원단이면 숫자가 클수록 도톰해요. 두께를 직접 잰 값은 아닌 제품 표기 기준입니다.</p>
       <div class="tablewrap">
@@ -206,11 +218,11 @@
         ② 평량이 높으면 한 장으로 넓게 닦을 수 있지만, 매수가 줄면 100매당 단가는 올라갑니다. 위 계산기로 100매당 가격과 평량을 함께 보세요.<br>
         ③ 개봉 후에는 브랜드 안내 기준 사용기한이 정해져 있으니(예: 베베숲·페넬로페 1개월, 브라운 3주) 한 달 안에 다 쓸 수 있는 매수인지도 확인하세요.
       </p>
-      <a class="linkline" href="../../#cmp-wipes">물티슈 엠보싱 7종 평량 비교표(허브) 보기 →</a>
+      <a class="linkline" href="../../#cmp-wipes">물티슈 엠보싱 7종 평량 비교표(허브) 보기<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </section>
 
-    <section class="panel" aria-labelledby="faqTitle">
-      <span class="eyebrow">FAQ</span>
+    <section class="card" aria-labelledby="faqTitle">
+      <span class="sec-label">FAQ</span>
       <h2 id="faqTitle">자주 묻는 질문</h2>
       <div class="faq">
         <details>
@@ -232,34 +244,34 @@
       </div>
     </section>
 
-    <section class="panel" aria-labelledby="buyTitle">
-      <span class="eyebrow">함께 보는 육아템</span>
+    <section class="card" aria-labelledby="buyTitle">
+      <span class="sec-label">함께 보는 육아템</span>
       <h2 id="buyTitle">기저귀 갈이·아기 닦기 관련템</h2>
       <p class="lead">허브에 이미 실린 검증 링크 중 이 계산기와 가까운 것만 모았습니다. 가격·재고는 쿠팡 실시간 기준입니다.</p>
       <div class="buys">
-        <a class="buy" href="https://link.coupang.com/a/jqA6K83DRA" target="_blank" rel="sponsored noopener noreferrer">
-          <span class="mk">아기 닦기 · 위생</span>
-          <strong>마더케이 멸균 구강티슈 30p</strong>
-          <em>이앓이·첫니 시기 소모품</em>
-          <span class="go">쿠팡에서 보기
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        <a class="buy" href="https://link.coupang.com/a/jqA6K83DRA" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 보기">
+          <span class="buy-body">
+            <span class="mk">아기 닦기 · 위생</span>
+            <strong>마더케이 멸균 구강티슈 30p</strong>
+            <em>이앓이·첫니 시기 소모품</em>
           </span>
+          <span class="buy-arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="buy" href="https://link.coupang.com/a/jm1zFJh72O" target="_blank" rel="sponsored noopener noreferrer">
-          <span class="mk">기저귀 갈이</span>
-          <strong>아이레빗 논슬립 순면 방수패드</strong>
-          <em>뒤척여도 안 밀리는 논슬립</em>
-          <span class="go">쿠팡에서 보기
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        <a class="buy" href="https://link.coupang.com/a/jm1zFJh72O" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 보기">
+          <span class="buy-body">
+            <span class="mk">기저귀 갈이</span>
+            <strong>아이레빗 논슬립 순면 방수패드</strong>
+            <em>뒤척여도 안 밀리는 논슬립</em>
           </span>
+          <span class="buy-arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="buy" href="https://link.coupang.com/a/jm1AkbYtNc" target="_blank" rel="sponsored noopener noreferrer">
-          <span class="mk">아기 빨래</span>
-          <strong>도크민 무형광 이중필터 세탁망 6종</strong>
-          <em>어른 빨래와 나눠 돌리기</em>
-          <span class="go">쿠팡에서 보기
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        <a class="buy" href="https://link.coupang.com/a/jm1AkbYtNc" target="_blank" rel="sponsored noopener noreferrer" aria-label="쿠팡에서 보기">
+          <span class="buy-body">
+            <span class="mk">아기 빨래</span>
+            <strong>도크민 무형광 이중필터 세탁망 6종</strong>
+            <em>어른 빨래와 나눠 돌리기</em>
           </span>
+          <span class="buy-arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </div>
     </section>

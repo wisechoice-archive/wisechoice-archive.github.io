@@ -7,8 +7,7 @@
 <meta name="description" content="설 선물세트 가격과 구성 중량(g)·수량(개), 낱개 마트·온라인 가격을 입력하면 100g당·1개당 단가와 세트 vs 낱개 차액·% 차이를 바로 계산합니다. CJ더마켓 2027 설 공식 스펙 6종 프리셋 포함.">
 <link rel="canonical" href="https://wisechoice-archive.github.io/parenting/tools/gift-set/">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#FBF9F6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F8FA">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WISECHOICE 육아 계산기">
 <meta property="og:locale" content="ko_KR">
@@ -23,66 +22,76 @@
 <meta name="twitter:title" content="2027 설 선물세트 100g당 단가 계산기 — 세트 vs 낱개 가격 비교">
 <meta name="twitter:description" content="선물세트 가격·중량과 낱개 가격으로 100g당·1개당 단가와 세트 vs 낱개 차액을 즉시 계산.">
 <meta name="twitter:image" content="https://wisechoice-archive.github.io/parenting/hero.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../tools.css">
 <style>
-.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
-.preset{
-  display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;
-  border:1px solid var(--line-2);border-radius:12px;padding:9px 10px 8px;background:var(--card);
-}
-.preset .pn{font-size:11.5px;font-weight:650;line-height:1.3}
-.preset .pw{font-size:13px;font-weight:700;color:var(--terra);font-variant-numeric:tabular-nums;line-height:1.35}
-.preset .pm{font-size:10px;color:var(--muted);line-height:1.35}
-.preset[aria-pressed="true"]{border-color:var(--terra);background:var(--terra-soft)}
-.specbox{margin-top:9px;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:10px 12px;font-size:11.5px;line-height:1.6;color:var(--ink-2)}
-.specbox b{font-weight:650;color:var(--ink)}
-.fields2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
-.fields2 .inp{padding:10px 8px;font-size:15px;border-radius:10px}
-.fields2 .flabel{font-size:10px;margin-bottom:3px}
-.fields1{margin-top:10px}
-.fields1 .flabel{font-size:10px;margin-bottom:3px}
-.fields1 .inp{padding:11px 10px;font-size:16px;border-radius:10px}
-.sizerow{margin-top:8px}
-.btnrow{display:flex;gap:6px;margin-top:10px}
-.btnrow button{flex:1;border:1px solid var(--line-2);border-radius:11px;padding:10px 8px;font-size:12px;font-weight:650;color:var(--ink-2);background:var(--card)}
-.btnrow button.primary{border-color:var(--terra);color:var(--terra)}
-.verdict{font-size:12.5px;line-height:1.6;color:var(--ink-2);margin-top:8px;font-weight:650}
-.verdict.good{color:var(--sage)}
-.verdict.bad{color:var(--bad)}
-.gsm td:first-child{font-weight:650}
+.specbox{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#F7F8FA;font-size:12.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.specbox b{font-weight:600;color:var(--ink)}
+.verdict{font-size:13.5px;font-weight:600;line-height:1.55;color:var(--ink-2);margin-top:16px;word-break:keep-all}
+.verdict.good{color:var(--teal)}
+.verdict.bad{color:var(--danger)}
 .spec td{word-break:keep-all;line-height:1.55}
-.spec td:first-child{white-space:normal;min-width:120px}
-.spec .wt{display:block;font-weight:700;color:var(--terra);font-variant-numeric:tabular-nums;font-size:12.5px;margin-top:2px}
+.spec td:first-child{white-space:normal;min-width:118px}
+.spec .wt{display:block;font-weight:600;color:var(--brand);font-variant-numeric:tabular-nums;font-size:12.5px;margin-top:2px}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"2027 설 선물세트 100g당 단가 계산기","url":"https://wisechoice-archive.github.io/parenting/tools/gift-set/","applicationCategory":"UtilitiesApplication","operatingSystem":"웹 브라우저","inLanguage":"ko","description":"설 선물세트 가격과 구성 중량(g)·수량(개), 낱개 가격을 입력하면 100g당·1개당 단가와 세트 vs 낱개 차액·% 차이를 계산하는 무료 계산기.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"WISECHOICE","url":"https://wisechoice-archive.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WISECHOICE","item":"https://wisechoice-archive.github.io/"},{"@type":"ListItem","position":2,"name":"국민 육아템 로드맵","item":"https://wisechoice-archive.github.io/parenting/"},{"@type":"ListItem","position":3,"name":"실용 계산기 6종","item":"https://wisechoice-archive.github.io/parenting/tools/"},{"@type":"ListItem","position":4,"name":"설 선물세트 100g당 단가 계산기","item":"https://wisechoice-archive.github.io/parenting/tools/gift-set/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"100g당 단가는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"세트 가격 ÷ 세트 총중량(g) × 100입니다. 예를 들어 1,800g 세트가 32,000원이면 100g당 1,778원입니다. 낱개 200g이 4,500원이면 낱개 100g당 2,250원이라 세트가 100g당 472원(약 21%) 더 저렴합니다."}},{"@type":"Question","name":"수량(개) 기준은 언제 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"홍삼병(100mL×40병), 스틱(10g×30포)처럼 낱개 수로 파는 구성은 수량(개) 기준으로 1개당 단가를 비교하면 됩니다. 중량(g)이 표기된 제품은 중량 기준이 더 정확합니다."}},{"@type":"Question","name":"세트가 낱개보다 항상 저렴한가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 세트 가격에는 포장·쇼핑백·배송이 포함되는 경우가 많아 낱개 단가보다 높을 수 있습니다. 이 계산기는 입력한 값만으로 두 단가를 비교하며, 실제 판매가·구성은 구매 시점에 확인해야 합니다."}},{"@type":"Question","name":"올리브유처럼 구성품마다 단위가 다르면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"g으로 표기된 고형(스팸·참치·정육)만 합산해 100g당 단가를 계산하세요. mL로 표기된 액체는 100g과 같지 않으므로 계산에서 빼고 참고 문구로 남겨 두는 편이 정확합니다."}},{"@type":"Question","name":"청탁금지법 한도는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"2027년 설 기간(1월 14일~2월 12일)에는 농수산물·농수산가공품(원료의 절반을 넘게 농수산물을 사용한 홍삼 등)이 30만 원까지, 그 밖의 선물은 5만 원까지입니다. 상대와 품목에 따라 적용 기준이 다를 수 있어 확인이 필요합니다."}}]}]}
 </script>
 </head>
 <body>
+
+<div class="ftc" role="note">
+  <div class="ftc-in">
+    <span class="ftc-tag">공정위 고지</span>
+    <span class="ftc-txt">이 사이트의 계산기 페이지들은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 이 페이지의 계산 결과는 입력값으로 산출한 참고값이며, 가격과 재고는 쿠팡·판매처 실시간 기준입니다.</span>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="in">
+    <a class="nav-back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>계산기</a>
+    <a class="nav-right" href="../../">허브</a>
+  </div>
+</header>
+
 <div class="shell">
-
-  <div class="ftc" role="note">
-    <span class="lb">공정위 고지</span>
-    <span><b>이 사이트의 계산기 페이지들은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b> 이 페이지의 계산 결과는 입력값으로 산출한 참고값이며, 가격과 재고는 쿠팡·판매처 실시간 기준입니다.</span>
-  </div>
-
-  <div class="topbar">
-    <a class="back" href="../">← 실용 계산기 6종</a>
-    <a href="../../">육아템 로드맵</a>
-  </div>
 
   <header class="hero">
     <span class="eyebrow">TOOLS · 04 / 06</span>
-    <h1>2027 설 선물세트<br>100g당 단가 계산기</h1>
+    <h1>2027 설 선물세트 100g당 단가 계산기</h1>
     <p>세트 가격과 구성 중량(g)·수량(개), 낱개 가격을 넣으면 100g당·1개당 단가와 세트 vs 낱개 차액·% 차이를 바로 계산합니다. CJ더마켓 2027 설 공식 스펙 6종 프리셋이 들어 있어요.</p>
   </header>
 
   <main>
-    <section class="panel" aria-labelledby="presetTitle">
-      <span class="eyebrow">PRESET · CJ더마켓 2027 설 공식 스펙</span>
-      <h2 id="presetTitle">선물세트 6종 프리셋</h2>
-      <p class="lead">구성·중량은 CJ더마켓 상품정보 기준(2026-12 확인)입니다. <b>가격은 넣지 않았습니다</b> — 실제 판매가를 직접 입력하세요.</p>
-      <div class="presets" id="presets" role="group" aria-label="선물세트 프리셋">
+    <section class="res" id="res" aria-live="polite">
+      <div class="res-head">
+        <span class="res-cap">세트 참고 단가</span>
+        <span class="chip sage" id="modeChip">100g당</span>
+      </div>
+      <div id="resBody">
+        <div class="bestname" id="resName">스팸 8호 · 중량 기준</div>
+        <div class="big" id="bigUnit">—<small>원 / 100g</small></div>
+        <div class="res-sub" id="bigSub">세트 가격을 입력하면 100g당 단가가 나옵니다.</div>
+        <div class="kv">
+          <div class="kvrow"><span class="k-lb">세트 단가</span><span class="k-v" id="kSet">—</span></div>
+          <div class="kvrow"><span class="k-lb">낱개 단가</span><span class="k-v" id="kSingle">—</span></div>
+          <div class="kvrow"><span class="k-lb">단가 차이</span><span class="k-v" id="kDiff">—</span></div>
+          <div class="kvrow"><span class="k-lb">같은 양 낱개로 사면</span><span class="k-v" id="kSame">—</span></div>
+        </div>
+        <p class="verdict" id="verdict"></p>
+        <ol class="rank" id="rank"></ol>
+        <p class="res-note" id="deltaNote"></p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="presetTitle">
+      <div class="card-head">
+        <span class="sec-label">입력 · 공식 스펙 프리셋과 가격</span>
+        <h2 id="presetTitle">선물세트 6종 프리셋</h2>
+        <p class="lead">구성·중량은 CJ더마켓 상품정보 기준(2026-12 확인)입니다. <b>가격은 넣지 않았습니다</b> — 실제 판매가를 직접 입력하세요.</p>
+      </div>
+      <div class="chips" id="presets" role="group" aria-label="선물세트 프리셋">
         <button type="button" class="preset" data-preset="spam8" aria-pressed="true">
           <span class="pn">스팸 8호</span><span class="pw">1,800g</span><span class="pm">200g×9캔 · 3~5만 구간</span>
         </button>
@@ -96,7 +105,7 @@
           <span class="pn">스팸XCalvo 올리브 프리미엄호</span><span class="pw">2,430g</span><span class="pm">스팸·참치 고형 · 5~10만 구간</span>
         </button>
         <button type="button" class="preset" data-preset="hongsam" aria-pressed="false">
-          <span class="pn">한뿌리 홍삼대보 40병</span><span class="pw">40병</span><span class="pm">100mL×10병×4박스 · 5~10만</span>
+          <span class="pn">한뿌리 홍삼대보</span><span class="pw">40병</span><span class="pm">100mL×10병×4박스 · 5~10만</span>
         </button>
         <button type="button" class="preset" data-preset="pork" aria-pressed="false">
           <span class="pn">한돈 선물세트 4호</span><span class="pw">1.5kg</span><span class="pm">삼겹살·목살 등 3구 냉장 · 5~10만</span>
@@ -104,55 +113,34 @@
       </div>
       <div class="specbox" id="specBox"></div>
 
-      <div class="seg" role="group" aria-label="단가 기준" style="margin-top:14px">
-        <button type="button" data-mode="w" aria-pressed="true">중량(g) 기준 · 100g당</button>
-        <button type="button" data-mode="c" aria-pressed="false">수량(개) 기준 · 1개당</button>
+      <div class="seg" role="group" aria-label="단가 기준" style="margin-top:18px">
+        <button type="button" data-mode="w" aria-pressed="true">중량(g) · 100g당</button>
+        <button type="button" data-mode="c" aria-pressed="false">수량(개) · 1개당</button>
       </div>
 
-      <div class="fields1">
-        <label><span class="flabel">세트 가격 (원)</span>
+      <div class="frow" style="grid-template-columns:1fr">
+        <label class="field"><span class="flabel">세트 가격 (원)</span>
           <input class="inp" type="number" inputmode="numeric" min="0" step="10" id="setPrice" placeholder="예: 32000" aria-label="세트 가격(원)"></label>
       </div>
-      <div class="fields2">
-        <label><span class="flabel" id="setAmtLabel">세트 총 중량 (g)</span>
+      <div class="frow fields2">
+        <label class="field"><span class="flabel" id="setAmtLabel">세트 총 중량 (g)</span>
           <input class="inp" type="number" inputmode="numeric" min="0" step="1" id="setAmt" value="1800" aria-label="세트 총 중량"></label>
-        <label><span class="flabel" id="singleWeightLabel">낱개 중량 (g)</span>
+        <label class="field"><span class="flabel" id="singleWeightLabel">낱개 중량 (g)</span>
           <input class="inp" type="number" inputmode="numeric" min="0" step="1" id="singleWeight" placeholder="예: 200" aria-label="낱개 중량(g)"></label>
       </div>
-      <div class="fields1">
-        <label><span class="flabel" id="singlePriceLabel">낱개 가격 (원) — 마트·온라인 1개 기준</span>
+      <div class="frow" style="grid-template-columns:1fr">
+        <label class="field"><span class="flabel" id="singlePriceLabel">낱개 가격 (원) — 마트·온라인 1개 기준</span>
           <input class="inp" type="number" inputmode="numeric" min="0" step="10" id="singlePrice" placeholder="예: 4500" aria-label="낱개 가격(원)"></label>
       </div>
       <div class="btnrow">
-        <button type="button" class="primary" id="fillExample">예시 금액으로 체험</button>
-        <button type="button" id="clearPrices">가격 비우기</button>
+        <button type="button" class="btn primary" id="fillExample">예시 금액으로 체험</button>
+        <button type="button" class="btn ghost" id="clearPrices">가격 비우기</button>
       </div>
       <p class="hint" id="inputHint">가격은 판매처·시점마다 달라 <b>직접 입력하는 방식</b>입니다. 프리셋은 구성·중량만 채워요. 값은 입력하는 즉시 다시 계산됩니다.</p>
     </section>
 
-    <section class="res" id="res" aria-live="polite">
-      <div class="top">
-        <span class="eyebrow">RESULT · 참고 단가</span>
-        <span class="chip sage" id="modeChip">100g당</span>
-      </div>
-      <div id="resBody">
-        <div class="bestname" id="resName">스팸 8호</div>
-        <div class="big" id="bigUnit">—<small>원 / 100g</small></div>
-        <div class="bestsub" id="bigSub">세트 가격을 입력하면 100g당 단가가 나옵니다.</div>
-        <div class="kpis">
-          <div class="kpi"><span class="k-lb">세트 단가</span><span class="k-v" id="kSet">—</span></div>
-          <div class="kpi"><span class="k-lb">낱개 단가</span><span class="k-v" id="kSingle">—</span></div>
-          <div class="kpi"><span class="k-lb">단가 차이</span><span class="k-v" id="kDiff">—</span></div>
-          <div class="kpi"><span class="k-lb">같은 양 낱개로 사면</span><span class="k-v" id="kSame">—</span></div>
-        </div>
-        <p class="verdict" id="verdict"></p>
-        <ol class="rank" id="rank"></ol>
-        <p class="hint" id="deltaNote"></p>
-      </div>
-    </section>
-
-    <section class="panel" aria-labelledby="specTitle">
-      <span class="eyebrow">SPEC · 공식 구성</span>
+    <section class="card" aria-labelledby="specTitle">
+      <span class="sec-label">공식 구성 · 스펙</span>
       <h2 id="specTitle">CJ더마켓 2027 설 선물세트 공식 스펙 6종</h2>
       <p class="lead">상품정보 제공고시의 구성·용량만 옮겼습니다(2026-12 확인). 가격은 시점마다 달라 적지 않았습니다.</p>
       <div class="tablewrap">
@@ -171,11 +159,11 @@
         </table>
       </div>
       <p class="hint">출처: CJ더마켓 상품 상세페이지 상품정보 제공고시(2026-12-16~23 확인) · CJ더마켓 쇼핑가이드 「스팸 340g 선물세트 비교」「스팸XCalvo 선물세트 비교」「설 선물세트 종류 비교」「10만 원 이하 설 선물세트」. 구성·가격·재고는 판매처와 시점에 따라 바뀔 수 있습니다. 올리브 프리미엄호는 g으로 표기된 스팸·참치 고형만 합산했고(2,430g), 올리브유 500mL×2병은 100g 환산에서 제외했습니다.</p>
-      <a class="linkline" href="../../#cmp-giftset">2027 설 선물세트 3~5만 vs 5~10만 구성 비교표(허브) 보기 →</a>
+      <a class="linkline" href="../../#cmp-giftset">2027 설 선물세트 3~5만 vs 5~10만 구성 비교표(허브) 보기<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </section>
 
-    <section class="panel" aria-labelledby="tipTitle">
-      <span class="eyebrow">TIP · 단가 비교</span>
+    <section class="card" aria-labelledby="tipTitle">
+      <span class="sec-label">단가 비교 팁</span>
       <h2 id="tipTitle">100g당 단가로 비교할 때 꼭 볼 것</h2>
       <p class="hint" style="margin-top:0">
         ① <b>단위를 맞추세요.</b> 같은 품목이라도 200g 캔과 340g 캔은 100g당 단가가 다릅니다. 세트 총중량과 낱개 중량을 g으로 같은 단위에 놓고 비교하세요.<br>
@@ -186,8 +174,8 @@
       </p>
     </section>
 
-    <section class="panel" aria-labelledby="faqTitle">
-      <span class="eyebrow">FAQ</span>
+    <section class="card" aria-labelledby="faqTitle">
+      <span class="sec-label">FAQ</span>
       <h2 id="faqTitle">자주 묻는 질문</h2>
       <div class="faq">
         <details>
@@ -294,12 +282,12 @@
       singleWeightLabel.textContent = '낱개 중량 (g)';
       singlePriceLabel.textContent = '낱개 가격 (원) — 마트·온라인 1개 기준';
       document.querySelector('.fields2').style.gridTemplateColumns = '1fr 1fr';
-      singleWeight.parentNode.hidden = false;
+      singleWeight.closest('.field').hidden = false;
     } else {
       setAmtLabel.textContent = '세트 총 수량 (개)';
       singleWeightLabel.textContent = '';
       singlePriceLabel.textContent = '낱개 가격 (원) — 1개(1병·1포) 기준';
-      singleWeight.parentNode.hidden = true;
+      singleWeight.closest('.field').hidden = true;
       document.querySelector('.fields2').style.gridTemplateColumns = '1fr';
     }
   }
