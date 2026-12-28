@@ -337,3 +337,32 @@ td b{font-weight:600;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
 }
+
+/* ── 피클 초대 CTA — 결과 카드 하단 (2026-12-28) ── */
+.pickle-cta{
+  margin-top:20px;padding:20px 22px;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius-card);box-shadow:var(--shadow-card);
+}
+.pickle-cta .pc-k{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.pickle-cta .pc-copy{font-size:15px;font-weight:700;line-height:1.45;letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
+.pickle-cta .pc-act{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin-top:14px}
+.pickle-cta .pc-btn{
+  display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 18px;border-radius:var(--radius-ctl);
+  background:var(--brand);color:#fff;font-size:13.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;
+  transition:background .15s;
+}
+.pickle-cta .pc-btn:hover{background:var(--brand-hover)}
+.pickle-cta .pc-btn:active{opacity:.85}
+.pickle-cta .pc-btn svg{width:15px;height:15px;flex:0 0 auto}
+.pickle-cta .pc-code{font-size:12px;font-weight:500;letter-spacing:-.005em;color:var(--ink-2);white-space:nowrap}
+.pickle-cta .pc-code code{
+  display:inline-block;margin-left:4px;padding:2px 8px;border:1px solid var(--line-strong);border-radius:8px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:600;
+  letter-spacing:.08em;color:var(--brand);background:var(--brand-tint);
+}
+.pickle-cta .pc-url{
+  display:inline-block;margin-top:10px;font-size:12px;letter-spacing:.01em;color:var(--muted);
+  word-break:break-all;border-bottom:1px solid transparent;
+}
+.pickle-cta .pc-url:hover{color:var(--brand);border-bottom-color:var(--line-strong)}
+.pickle-cta .pc-note{margin-top:10px;font-size:11.5px;line-height:1.55;color:var(--muted);word-break:keep-all}
