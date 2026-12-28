@@ -55,8 +55,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://wisechoice-archive.github.io/parenting/tools/year-end-card/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://wisechoice-archive.github.io/alrutin/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
