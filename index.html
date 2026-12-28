@@ -1,48 +1,162 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>wisechoice · 실사용 육아·건강 웹앱 허브</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>WISECHOICE — 국민 육아템 로드맵 · 실용 계산기 6종 · 알루틴 허브</title>
+  <meta name="description" content="출산~만 3세 국민 육아템 로드맵·시즌 핫템 비교표, 육아·살림 실용 계산기 6종(물티슈 단가·전기요금·분유량·설 선물세트·정부지원금·자동차세), 영양제 루틴 타임라인 알루틴을 한곳에서 무료로 이용하세요.">
+  <link rel="canonical" href="https://wisechoice-archive.github.io/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#F7F8FA">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WISECHOICE">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="WISECHOICE — 국민 육아템 로드맵 · 실용 계산기 6종 · 알루틴">
+  <meta property="og:description" content="출산~3세 국민 육아템 로드맵과 육아·살림 실용 계산기 6종, 영양제 루틴 타임라인 알루틴을 한곳에 정리한 무료 도구 허브.">
+  <meta property="og:url" content="https://wisechoice-archive.github.io/">
+  <meta property="og:image" content="https://wisechoice-archive.github.io/parenting/hero.jpg">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="933">
+  <meta property="og:image:alt" content="나무 무지개 스태커와 니트 아기 신발, 무명천이 놓인 아이보리 배경">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WISECHOICE — 국민 육아템 로드맵 · 실용 계산기 6종 · 알루틴">
+  <meta name="twitter:description" content="국민 육아템 로드맵과 실용 계산기 6종, 영양제 루틴 타임라인 알루틴을 한곳에 정리한 무료 도구 허브.">
+  <meta name="twitter:image" content="https://wisechoice-archive.github.io/parenting/hero.jpg">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"WISECHOICE","url":"https://wisechoice-archive.github.io/","inLanguage":"ko","description":"출산~3세 국민 육아템 로드맵, 육아·살림 실용 계산기 6종, 영양제 루틴 타임라인 알루틴을 한곳에 모은 무료 도구 허브."}
+  </script>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif; background: #faf8f5; color: #1f2937; margin: 0; padding: 32px 20px; }
-    .wrap { max-width: 480px; margin: 0 auto; }
-    h1 { font-size: 22px; margin: 0 0 8px; }
-    p.sub { color: #6b7280; font-size: 14px; margin: 0 0 24px; }
-    .card { display: block; background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; text-decoration: none; color: inherit; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-    .card strong { display: block; font-size: 17px; margin-bottom: 4px; }
-    .card span { font-size: 13px; color: #6b7280; }
-    .card .steps { margin: 12px 0 10px; padding-left: 18px; font-size: 13px; color: #374151; line-height: 1.65; }
-    .card .steps b { color: #1f2937; }
-    .card .tip { margin: 0 0 12px; font-size: 12px; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 9px 11px; line-height: 1.55; }
-    .card .cta { display: inline-block; font-size: 13px; font-weight: 600; color: #fff; background: #111827; border-radius: 999px; padding: 8px 16px; }
-    .note { font-size: 11px; color: #9ca3af; line-height: 1.6; margin: 20px 0 0; }
+    :root{
+      --bg:#F7F8FA; --card:#FFFFFF; --line:#EAEDF0; --line-soft:#F0F2F5; --line-strong:#DFE3E8;
+      --ink:#191F28; --ink-2:#4E5968; --muted:#8B95A1; --cap:#6B7684;
+      --brand:#1E3A5F; --brand-hover:#162C49; --brand-tint:#F0F4F8;
+      --radius:20px;
+      --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{-webkit-text-size-adjust:100%}
+    body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:720px;margin:0 auto;padding:36px 20px 64px}
+    .eyebrow{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .mast h1{margin:12px 0 10px;font-size:clamp(26px,7.4vw,36px);font-weight:700;line-height:1.24;letter-spacing:-.03em;word-break:keep-all}
+    .mast .sub{font-size:14.5px;line-height:1.6;color:var(--ink-2);max-width:38em;word-break:keep-all}
+    section{margin-top:36px}
+    .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .sec-head h2{font-size:18px;font-weight:700;line-height:1.35;letter-spacing:-.025em}
+    .sec-head .more{font-size:13px;font-weight:600;color:var(--brand);white-space:nowrap}
+    .grid{display:grid;grid-template-columns:1fr;gap:10px}
+    .card{
+      display:block;padding:18px 20px;background:var(--card);
+      border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.03);
+      transition:border-color .15s,box-shadow .15s;
+    }
+    .card:hover{border-color:#D5DCE4;box-shadow:0 8px 24px -16px rgba(16,24,40,.22)}
+    .card:active{opacity:.85}
+    .card .k{display:block;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--muted);margin-bottom:4px}
+    .card strong{display:block;font-size:15.5px;font-weight:700;line-height:1.4;letter-spacing:-.02em;word-break:keep-all}
+    .card > span:not(.k):not(.cta){display:block;font-size:13px;line-height:1.55;color:var(--ink-2);margin-top:5px;word-break:keep-all}
+    .card.feat{margin-bottom:10px}
+    .card.invite .steps{margin:12px 0 0;padding-left:18px;font-size:13px;line-height:1.65;color:#374151}
+    .card.invite .steps b{color:var(--ink)}
+    .card.invite .tip{margin:12px 0 0;font-size:12px;line-height:1.55;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:9px 11px}
+    .card.invite .cta{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:#fff;background:var(--brand);border-radius:999px;padding:8px 16px}
+    .note{margin-top:10px;font-size:11.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+    .foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;line-height:1.65;color:var(--muted);word-break:keep-all}
+    .foot .brand{margin-bottom:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#B0B8C1}
+    @media (min-width:640px){
+      .grid{grid-template-columns:1fr 1fr;gap:12px}
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>wisechoice 웹앱 허브</h1>
-    <p class="sub">실사용 기준으로 정리한 무료 인터랙티브 가이드</p>
-    <a class="card" href="./parenting/">
-      <strong>🧸 국민 육아템 로드맵 · 시즌 핫템 (출산~3세)</strong>
-      <span>시기별 필수 육아템 체크리스트 · 가성비 대안 · 바로 확인</span>
-    </a>
-    <a class="card" href="./alrutin/">
-      <strong>💊 알루틴 — 영양제 루틴 &amp; 충돌 10초 체크</strong>
-      <span>복용 시간대 최적화 · 상한(UL)/성분 충돌 진단 · 캘린더 알림</span>
-    </a>
-    <a class="card" href="https://lite.tiktok.com/t/ZS9aUHhYCBpRy-3HVf9/" target="_blank" rel="noopener">
-      <strong>🎁 틱톡 라이트 1만원 초대 혜택 (코드 291618537)</strong>
-      <span>신규 가입자 전용 ₩10,000 · 바로 출금 · 초대한 사람도 리워드</span>
-      <ol class="steps">
-        <li>링크를 연 뒤 <b>24시간 안에</b> TikTok Lite 설치 &amp; 계정 생성</li>
-        <li>앱에서 이벤트(선물) 페이지 열기</li>
-        <li>추천 코드 <b>291618537</b> 입력 → <b>₩10,000 · 바로 출금</b></li>
-      </ol>
-      <p class="tip">💡 링크를 열 때는 <b>와이파이를 끄고</b> 통신사 데이터로 접속하세요. 앱 설치 페이지로 바로 넘어가고 초대 코드가 잘 붙습니다. 이미 TikTok Lite가 깔려 있으면 1단계는 건너뛰고 코드만 입력하면 됩니다.</p>
-      <span class="cta">초대 링크 열기 →</span>
-    </a>
-    <p class="note">※ 초대 혜택은 TikTok Lite 신규 가입자 전용이며 만 19세 이상만 참여할 수 있습니다. 금액·조건은 틱톡 사정에 따라 바뀔 수 있습니다. 위 초대 링크로 가입하면 초대한 사람에게도 리워드가 지급됩니다.</p>
+    <header class="mast">
+      <span class="eyebrow">WISECHOICE · FREE TOOLS</span>
+      <h1>생활·육아에 바로 쓰는<br>무료 도구 허브</h1>
+      <p class="sub">출산~3세 육아템 로드맵, 실용 계산기 6종, 영양제 루틴 타임라인을 한곳에 모았습니다. 입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산·저장됩니다.</p>
+    </header>
+
+    <section aria-labelledby="toolsTitle">
+      <div class="sec-head">
+        <h2 id="toolsTitle">육아·살림 실용 계산기 6종</h2>
+        <a class="more" href="./parenting/tools/">전체 보기 →</a>
+      </div>
+      <div class="grid">
+        <a class="card tool" href="./parenting/tools/unit-price/">
+          <span class="k">물티슈 · 기저귀</span>
+          <strong>1장당 단가 계산기</strong>
+          <span>가격·팩수·매수로 1매당·100매당 단가와 차액 비교</span>
+        </a>
+        <a class="card tool" href="./parenting/tools/electricity/">
+          <span class="k">가습기 · 식기세척기</span>
+          <strong>월 전기요금 계산기</strong>
+          <span>소비전력과 사용 시간으로 월 전력량·요금·모델별 차액</span>
+        </a>
+        <a class="card tool" href="./parenting/tools/baby-feeding/">
+          <span class="k">분유 · 이유식</span>
+          <strong>분유량·이유식 체크</strong>
+          <span>체중과 월령으로 1일 수유량(상한 960ml)·이유식 단계</span>
+        </a>
+        <a class="card tool" href="./parenting/tools/gift-set/">
+          <span class="k">설 선물세트</span>
+          <strong>선물세트 100g당 단가 계산기</strong>
+          <span>세트와 낱개를 100g당 단가로 비교 · CJ더마켓 공식 스펙 6종</span>
+        </a>
+        <a class="card tool" href="./parenting/tools/child-benefit/">
+          <span class="k">출산 · 정부지원금</span>
+          <strong>출산·정부지원금 계산기</strong>
+          <span>부모급여·첫만남이용권·아동수당·2027 개편 지원금</span>
+        </a>
+        <a class="card tool" href="./parenting/tools/car-tax/">
+          <span class="k">자동차세 · 취득세</span>
+          <strong>자동차세 연납·취득세 계산기</strong>
+          <span>연납 공제율·차령 경감·취득세 7%·경차·전기차 감면</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="guidesTitle">
+      <div class="sec-head">
+        <h2 id="guidesTitle">가이드 · 웹앱</h2>
+      </div>
+      <a class="card feat" href="./parenting/">
+        <span class="k">육아 큐레이션</span>
+        <strong>국민 육아템 로드맵 · 시즌 핫템 (출산~3세)</strong>
+        <span>22개 로드맵 아이템 + 시즌 핫템 7종 · 가열식 가습기·물티슈·설 선물세트 공식 스펙 비교표 · 단계별 체크리스트</span>
+      </a>
+      <a class="card feat" href="./alrutin/">
+        <span class="k">영양제 루틴</span>
+        <strong>알루틴 — 영양제 루틴 타임라인</strong>
+        <span>복용 시간대별 타임라인 · 상한(UL)·성분 상호작용 진단 · 복용 캘린더 알림</span>
+      </a>
+    </section>
+
+    <section aria-labelledby="inviteTitle">
+      <div class="sec-head">
+        <h2 id="inviteTitle">초대 혜택</h2>
+      </div>
+      <a class="card invite" href="https://lite.tiktok.com/t/ZS9aUHhYCBpRy-3HVf9/" target="_blank" rel="noopener sponsored">
+        <span class="k">TIKTOK LITE</span>
+        <strong>틱톡 라이트 1만원 초대 혜택 (코드 291618537)</strong>
+        <span>신규 가입자 전용 ₩10,000 · 바로 출금 · 초대한 사람도 리워드</span>
+        <ol class="steps">
+          <li>링크를 연 뒤 <b>24시간 안에</b> TikTok Lite 설치 &amp; 계정 생성</li>
+          <li>앱에서 이벤트(선물) 페이지 열기</li>
+          <li>추천 코드 <b>291618537</b> 입력 → <b>₩10,000 · 바로 출금</b></li>
+        </ol>
+        <p class="tip">💡 링크를 열 때는 <b>와이파이를 끄고</b> 통신사 데이터로 접속하세요. 앱 설치 페이지로 바로 넘어가고 초대 코드가 잘 붙습니다. 이미 TikTok Lite가 깔려 있으면 1단계는 건너뛰고 코드만 입력하면 됩니다.</p>
+        <span class="cta">초대 링크 열기 →</span>
+      </a>
+      <p class="note">※ 초대 혜택은 TikTok Lite 신규 가입자 전용이며 만 19세 이상만 참여할 수 있습니다. 금액·조건은 틱톡 사정에 따라 바뀔 수 있습니다. 위 초대 링크로 가입하면 초대한 사람에게도 리워드가 지급됩니다.</p>
+    </section>
+
+    <footer class="foot">
+      <p class="brand">WISECHOICE · 생활·육아 무료 도구 허브</p>
+      <p>각 계산기·허브 페이지에는 쿠팡 파트너스 링크가 포함되어 있으며, 해당 페이지 상단에 고지하고 있습니다. 계산 결과는 공개 스펙·법령을 기준으로 한 참고값입니다.</p>
+    </footer>
   </div>
 </body>
 </html>
