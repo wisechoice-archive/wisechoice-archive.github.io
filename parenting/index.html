@@ -362,28 +362,33 @@ footer{margin:20px 0 0;padding-top:15px;border-top:1px solid var(--line);font-si
   *{transition:none!important;scroll-behavior:auto!important}
 }
 
-/* ---------- 피클 초대 배너 (상단) ---------- */
+/* ---------- 피클 초대 CTA 배너 (상단 · 2026-12-28) ---------- */
 .pickle-banner{
-  margin:0 0 26px;padding:13px 15px 12px;
+  margin:0 0 26px;padding:15px 16px 14px;
   border:1px solid var(--line-2);background:var(--card);
-  display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:7px;
 }
 .pickle-banner .eyebrow{color:var(--terra)}
-.pickle-link{
-  display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px;
-  font-size:13.5px;font-weight:650;line-height:1.5;letter-spacing:-.012em;color:var(--ink);
+.pickle-copy{font-size:12.5px;font-weight:650;line-height:1.5;letter-spacing:-.012em;color:var(--ink);word-break:keep-all}
+.pickle-act{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:2px}
+.pickle-btn{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 13px;
+  background:var(--ink);color:var(--paper);
+  font-size:11.5px;font-weight:650;letter-spacing:.06em;line-height:1.2;
 }
-.pickle-link .arw{width:13px;height:13px;flex:0 0 auto;color:var(--terra);align-self:center}
-.pickle-link .pickle-url{
-  font-size:11.5px;font-weight:500;letter-spacing:.01em;color:var(--terra);
-  word-break:break-all;border-bottom:1px solid var(--line-2);
-}
-.pickle-link:active .pickle-url{color:var(--ink)}
+.pickle-btn .arw{width:13px;height:13px;flex:0 0 auto}
+.pickle-btn:active{opacity:.8}
 .pickle-code{font-size:10.5px;color:var(--muted);letter-spacing:.02em}
 .pickle-code code{
   font-family:var(--num);font-size:12px;letter-spacing:.16em;color:var(--ink);
   border:1px solid var(--line-2);padding:1px 6px;margin-left:3px;
 }
+.pickle-url{
+  font-size:11.5px;font-weight:500;letter-spacing:.01em;color:var(--terra);
+  word-break:break-all;border-bottom:1px solid var(--line-2);
+}
+.pickle-url:active{color:var(--ink)}
+.pickle-note{font-size:10.5px;line-height:1.55;color:var(--muted);word-break:keep-all}
 .invite-url{
   display:inline-flex;align-items:center;gap:7px;margin-top:13px;
   font-size:12px;font-weight:650;letter-spacing:.01em;color:var(--ink);
@@ -529,15 +534,16 @@ footer{margin:20px 0 0;padding-top:15px;border-top:1px solid var(--line);font-si
     <span>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 링크를 통해 구매하셔도 추가 비용은 없습니다.</span>
   </div>
 
-  <!-- 피클 초대 배너 · 상단 (직행 링크 최상단 + 초대코드 병기 / 외부 구매 링크 아님) -->
+  <!-- 피클 초대 CTA 배너 · 상단 (직행 링크 + 초대코드 병기 · rel=noopener sponsored · 2026-12-28 재구성) -->
   <aside class="pickle-banner" aria-label="피클 초대">
     <span class="eyebrow">PICKLE · INVITE</span>
-    <a class="pickle-link" href="https://pickle.com/i/PVMM5PN68JF9" target="_blank" rel="noopener">
-      <span class="pickle-copy">AI 에이전트와 함께 콘텐츠 운영해보기</span>
-      <span class="pickle-url">https://pickle.com/i/PVMM5PN68JF9</span>
-      <svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-    </a>
-    <span class="pickle-code">초대코드 <code>CPB7SD</code></span>
+    <p class="pickle-copy">이 정리, AI 비서가 5분 만에 해준 것입니다 — 피클 무료로 시작하기</p>
+    <div class="pickle-act">
+      <a class="pickle-btn" href="https://pickle.com/i/PVMM5PN68JF9" target="_blank" rel="noopener sponsored">피클 무료로 시작하기<svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <span class="pickle-code">초대코드 <code>CPB7SD</code></span>
+    </div>
+    <a class="pickle-url" href="https://pickle.com/i/PVMM5PN68JF9" target="_blank" rel="noopener sponsored">https://pickle.com/i/PVMM5PN68JF9</a>
+    <p class="pickle-note">※ 이 링크는 피클 초대 링크이며, 링크로 가입하시면 저(운영자)에게도 혜택이 지급될 수 있습니다.</p>
   </aside>
 
   <header class="mast">
@@ -1472,7 +1478,7 @@ footer{margin:20px 0 0;padding-top:15px;border-top:1px solid var(--line);font-si
     <span class="eyebrow">PICKLE · INVITE</span>
     <h3>AI 에이전트와 함께<br>콘텐츠 운영해보기</h3>
     <p>육아 기록·장보기·일정 정리를 폰 속 비서에게.<br>초대 코드 <code>CPB7SD</code></p>
-    <a class="invite-url" href="https://pickle.com/i/PVMM5PN68JF9" target="_blank" rel="noopener">https://pickle.com/i/PVMM5PN68JF9<svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <a class="invite-url" href="https://pickle.com/i/PVMM5PN68JF9" target="_blank" rel="noopener sponsored">https://pickle.com/i/PVMM5PN68JF9<svg class="arw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
   </section>
 
   <div class="ftc-bottom">
