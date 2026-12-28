@@ -366,3 +366,25 @@ td b{font-weight:600;color:var(--ink)}
 }
 .pickle-cta .pc-url:hover{color:var(--brand);border-bottom-color:var(--line-strong)}
 .pickle-cta .pc-note{margin-top:10px;font-size:11.5px;line-height:1.55;color:var(--muted);word-break:keep-all}
+
+/* ── 다른 계산기 보기 — 6종 상호 유입 내부 링크 (2026-12-28) ── */
+.moretools{
+  margin-top:20px;padding:24px;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius-card);box-shadow:var(--shadow-card);
+}
+.moretools .sec-label{margin-bottom:4px}
+.moretools h2{font-size:18px;font-weight:700;line-height:1.35;letter-spacing:-.025em;color:var(--ink)}
+.moretools ul{list-style:none;margin-top:10px;border-top:1px solid var(--line)}
+.moretools li{border-bottom:1px solid var(--line-soft)}
+.moretools li:last-child{border-bottom:0}
+.moretools li a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0}
+.moretools li a span{display:block;min-width:0}
+.moretools li a b{display:block;font-size:14px;font-weight:600;line-height:1.4;letter-spacing:-.015em;color:var(--ink);word-break:keep-all}
+.moretools li a small{display:block;font-size:12px;line-height:1.45;color:var(--muted);margin-top:2px;word-break:keep-all}
+.moretools li a svg{flex:0 0 auto;width:16px;height:16px;color:#B0B8C1}
+.moretools li a:active{opacity:.7}
+.moretools .mt-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.moretools .mt-links a{font-size:13px;font-weight:600;letter-spacing:-.01em;color:var(--brand);line-height:1.45}
+@media (min-width:640px){
+  .moretools ul{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+}
