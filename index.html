@@ -1,167 +1,523 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>WISECHOICE — 국민 육아템 로드맵 · 실용 계산기 7종 · 알루틴 허브</title>
-  <meta name="description" content="출산~만 3세 국민 육아템 로드맵·시즌 핫템 비교표, 육아·살림 실용 계산기 7종(물티슈 단가·전기요금·분유량·설 선물세트·정부지원금·자동차세·2026 연말정산 카드 소득공제), 영양제 루틴 타임라인 알루틴을 한곳에서 무료로 이용하세요.">
-  <link rel="canonical" href="https://wisechoice-archive.github.io/">
-  <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#F7F8FA">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="WISECHOICE">
-  <meta property="og:locale" content="ko_KR">
-  <meta property="og:title" content="WISECHOICE — 국민 육아템 로드맵 · 실용 계산기 7종 · 알루틴">
-  <meta property="og:description" content="출산~3세 국민 육아템 로드맵과 육아·살림 실용 계산기 7종, 영양제 루틴 타임라인 알루틴을 한곳에 정리한 무료 도구 허브.">
-  <meta property="og:url" content="https://wisechoice-archive.github.io/">
-  <meta property="og:image" content="https://wisechoice-archive.github.io/parenting/hero.jpg">
-  <meta property="og:image:width" content="1400">
-  <meta property="og:image:height" content="933">
-  <meta property="og:image:alt" content="나무 무지개 스태커와 니트 아기 신발, 무명천이 놓인 아이보리 배경">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="WISECHOICE — 국민 육아템 로드맵 · 실용 계산기 7종 · 알루틴">
-  <meta name="twitter:description" content="국민 육아템 로드맵과 실용 계산기 7종, 영양제 루틴 타임라인 알루틴을 한곳에 정리한 무료 도구 허브.">
-  <meta name="twitter:image" content="https://wisechoice-archive.github.io/parenting/hero.jpg">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebSite","name":"WISECHOICE","url":"https://wisechoice-archive.github.io/","inLanguage":"ko","description":"출산~3세 국민 육아템 로드맵, 육아·살림 실용 계산기 7종, 영양제 루틴 타임라인 알루틴을 한곳에 모은 무료 도구 허브."}
-  </script>
-  <style>
-    :root{
-      --bg:#F7F8FA; --card:#FFFFFF; --line:#EAEDF0; --line-soft:#F0F2F5; --line-strong:#DFE3E8;
-      --ink:#191F28; --ink-2:#4E5968; --muted:#8B95A1; --cap:#6B7684;
-      --brand:#1E3A5F; --brand-hover:#162C49; --brand-tint:#F0F4F8;
-      --radius:20px;
-      --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
-    }
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html{-webkit-text-size-adjust:100%}
-    body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
-    a{color:inherit;text-decoration:none}
-    .wrap{max-width:720px;margin:0 auto;padding:36px 20px 64px}
-    .eyebrow{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-    .mast h1{margin:12px 0 10px;font-size:clamp(26px,7.4vw,36px);font-weight:700;line-height:1.24;letter-spacing:-.03em;word-break:keep-all}
-    .mast .sub{font-size:14.5px;line-height:1.6;color:var(--ink-2);max-width:38em;word-break:keep-all}
-    section{margin-top:36px}
-    .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
-    .sec-head h2{font-size:18px;font-weight:700;line-height:1.35;letter-spacing:-.025em}
-    .sec-head .more{font-size:13px;font-weight:600;color:var(--brand);white-space:nowrap}
-    .grid{display:grid;grid-template-columns:1fr;gap:10px}
-    .card{
-      display:block;padding:18px 20px;background:var(--card);
-      border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.03);
-      transition:border-color .15s,box-shadow .15s;
-    }
-    .card:hover{border-color:#D5DCE4;box-shadow:0 8px 24px -16px rgba(16,24,40,.22)}
-    .card:active{opacity:.85}
-    .card .k{display:block;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--muted);margin-bottom:4px}
-    .card strong{display:block;font-size:15.5px;font-weight:700;line-height:1.4;letter-spacing:-.02em;word-break:keep-all}
-    .card > span:not(.k):not(.cta){display:block;font-size:13px;line-height:1.55;color:var(--ink-2);margin-top:5px;word-break:keep-all}
-    .card.feat{margin-bottom:10px}
-    .card.invite .steps{margin:12px 0 0;padding-left:18px;font-size:13px;line-height:1.65;color:#374151}
-    .card.invite .steps b{color:var(--ink)}
-    .card.invite .tip{margin:12px 0 0;font-size:12px;line-height:1.55;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:9px 11px}
-    .card.invite .cta{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:#fff;background:var(--brand);border-radius:999px;padding:8px 16px}
-    .note{margin-top:10px;font-size:11.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
-    .foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;line-height:1.65;color:var(--muted);word-break:keep-all}
-    .foot .brand{margin-bottom:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#B0B8C1}
-    @media (min-width:640px){
-      .grid{grid-template-columns:1fr 1fr;gap:12px}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>현명한 육아·살림 노트 — wisechoice</title>
+<style>
+@font-face{font-family:'Pretendard';src:url('fonts/Pretendard-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('fonts/Pretendard-Medium.otf') format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('fonts/Pretendard-SemiBold.otf') format('opentype');font-weight:600;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('fonts/Pretendard-Bold.otf') format('opentype');font-weight:700;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('fonts/Pretendard-ExtraBold.otf') format('opentype');font-weight:800;font-display:swap}
+
+:root{
+  --cream:#F7EFE1;
+  --cream-2:#EFDFC8;
+  --card:#FFFBF3;
+  --ink:#3B342E;
+  --muted:#80736A;
+  --sage:#8FB49A;
+  --sage-d:#4F7A62;
+  --peach:#F6C3A6;
+  --butter:#F7D98C;
+  --coral:#E07A5F;
+  --coral-d:#B9553F;
+  --wood:#D9B48A;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:#EADCC6}
+body{
+  font-family:'Pretendard','Noto Sans CJK KR',sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(120% 60% at 50% 0%, #FBF3E4 0%, rgba(251,243,228,0) 60%),
+    linear-gradient(180deg,#F7EFE1 0%,#F3E6D2 55%,#EFDFC7 100%);
+  background-attachment:scroll;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.phone{
+  width:390px;
+  margin:0 auto;
+  padding:0 18px 34px;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(140% 38% at 50% 100%, rgba(206,168,120,.30) 0%, rgba(206,168,120,0) 62%),
+    radial-gradient(110% 40% at 0% 0%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 55%);
+  min-height:100vh;
+}
+/* fine wood grain texture overlay */
+.phone::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background:repeating-linear-gradient(92deg, rgba(190,150,100,.055) 0 1px, rgba(255,255,255,0) 1px 7px, rgba(190,150,100,.04) 7px 8px, rgba(255,255,255,0) 8px 20px);
+}
+.phone>*{position:relative;z-index:1}
+
+/* ===== clay base ===== */
+.clay{
+  background:linear-gradient(150deg,#FFFDF8 0%,#F8EEE0 100%);
+  border-radius:28px;
+  box-shadow:
+    10px 13px 22px rgba(150,113,72,.26),
+    -7px -7px 16px rgba(255,255,255,.92),
+    inset -6px -7px 13px rgba(196,160,118,.28),
+    inset 7px 8px 15px rgba(255,255,255,.98);
+}
+.clay-s{
+  background:linear-gradient(150deg,#FFFDF8 0%,#F8EEE0 100%);
+  border-radius:20px;
+  box-shadow:
+    5px 7px 12px rgba(150,113,72,.24),
+    -3px -3px 8px rgba(255,255,255,.9),
+    inset -3px -4px 8px rgba(196,160,118,.24),
+    inset 4px 4px 9px rgba(255,255,255,.95);
+}
+
+/* wood strip top */
+.woodtop{
+  height:14px;margin:0 -18px 14px;
+  background:
+    repeating-linear-gradient(90deg, rgba(120,80,40,.12) 0 2px, rgba(255,255,255,0) 2px 13px, rgba(120,80,40,.07) 13px 15px, rgba(255,255,255,0) 15px 31px),
+    linear-gradient(180deg,#E7C89E 0%,#D6AF80 55%,#C79B68 100%);
+  box-shadow:0 5px 9px rgba(120,85,45,.28), inset 0 2px 0 rgba(255,255,255,.5);
+  border-radius:0 0 14px 14px;
+}
+
+/* ===== top bar ===== */
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:7px;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.brand-dot{
+  width:22px;height:22px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%, #BFE0C6, #7FA98C 70%, #5C846B);
+  box-shadow:inset -2px -3px 5px rgba(40,80,55,.3), inset 2px 3px 5px rgba(255,255,255,.6), 2px 3px 5px rgba(80,110,85,.35);
+  position:relative;
+}
+.brand-dot::after{content:"";position:absolute;left:5px;top:4px;width:6px;height:4px;border-radius:50%;background:rgba(255,255,255,.7);transform:rotate(-25deg)}
+.datepill{
+  font-size:11px;font-weight:600;color:var(--muted);
+  background:rgba(255,251,243,.85);
+  padding:6px 11px;border-radius:999px;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.9), 2px 3px 6px rgba(150,113,72,.16);
+}
+
+/* ===== hero ===== */
+.hero{
+  position:relative;
+  padding:20px 18px 18px;
+  min-height:226px;
+  overflow:hidden;
+  background:
+    radial-gradient(70% 80% at 88% 20%, #FCE9D7 0%, rgba(252,233,215,0) 70%),
+    linear-gradient(150deg,#FBE7D5 0%,#F4C9AE 100%);
+}
+.hero::after{
+  content:"";position:absolute;right:-46px;bottom:-58px;width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), rgba(255,255,255,0) 65%);
+  pointer-events:none;
+}
+.hero-copy{position:relative;z-index:2;width:62%}
+.kicker{
+  display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;color:#fff;
+  background:linear-gradient(160deg,#94B89E,#6E9379);
+  padding:5px 11px;border-radius:999px;
+  box-shadow:0 4px 7px rgba(70,100,80,.3), inset 0 2px 2px rgba(255,255,255,.45), inset 0 -2px 3px rgba(40,70,50,.2);
+}
+.hero h1{
+  margin-top:10px;font-size:31px;line-height:1.17;font-weight:800;letter-spacing:-.035em;color:#3A2F28;
+  text-shadow:0 2px 0 rgba(255,255,255,.55);
+}
+.hero-sub{margin-top:9px;font-size:12.5px;line-height:1.55;font-weight:500;color:#7A6353}
+.hero-art{position:absolute;right:4px;bottom:9px;width:138px;z-index:1}
+.hero-art img{display:block;width:100%;height:auto;filter:drop-shadow(4px 9px 8px rgba(120,80,45,.28));transform:rotate(-2deg)}
+.sticker{
+  position:absolute;top:-8px;right:60px;z-index:3;white-space:nowrap;
+  font-size:10.5px;font-weight:800;color:#6B4A00;
+  background:linear-gradient(160deg,#FBE3A0,#F3C86C);
+  padding:6px 10px;border-radius:12px;
+  box-shadow:0 4px 0 #D9A94C, 0 8px 12px rgba(150,110,40,.25), inset 0 2px 2px rgba(255,255,255,.6);
+  transform:rotate(3deg);
+}
+
+/* ===== stat chips ===== */
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.chip{padding:11px 6px 9px;text-align:center}
+.chip b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--sage-d);line-height:1.1}
+.chip span{display:block;margin-top:3px;font-size:10.5px;font-weight:600;color:var(--muted)}
+
+/* ===== pickle invite ===== */
+.invite{
+  margin-top:14px;padding:16px 16px 15px;border-radius:26px;position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(150deg,#EC8C70 0%,#D8694F 100%);
+  box-shadow:
+    9px 12px 20px rgba(150,80,55,.36),
+    -5px -5px 12px rgba(255,255,255,.55),
+    inset -5px -6px 12px rgba(130,55,35,.3),
+    inset 6px 7px 13px rgba(255,205,185,.45);
+}
+.invite::before{
+  content:"";position:absolute;left:-30px;top:-40px;width:130px;height:130px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%, rgba(255,255,255,.38), rgba(255,255,255,0) 68%);
+}
+.inv-top{display:flex;align-items:center;gap:11px;position:relative}
+.inv-ico{
+  flex:0 0 auto;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#FFF8EC,#F6DDBE);
+  box-shadow:3px 5px 8px rgba(110,50,30,.35), inset -2px -3px 6px rgba(190,140,100,.35), inset 3px 4px 6px rgba(255,255,255,.95);
+}
+.inv-ico svg{width:26px;height:26px}
+.inv-kicker{font-size:10.5px;font-weight:700;opacity:.92;letter-spacing:.03em}
+.inv-title{margin-top:2px;font-size:15px;font-weight:800;line-height:1.35;letter-spacing:-.02em;text-shadow:0 1px 0 rgba(120,45,25,.3)}
+.inv-cta{
+  margin-top:13px;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;
+  background:linear-gradient(170deg,#FFFCF5,#F7E9D4);color:var(--coral-d);
+  font-size:14.5px;font-weight:800;letter-spacing:-.01em;
+  padding:13px 10px;border-radius:18px;
+  box-shadow:0 5px 0 #B9553F, 0 10px 16px rgba(110,45,28,.35), inset 0 2px 0 rgba(255,255,255,.85);
+}
+.inv-cta svg{width:15px;height:15px}
+.inv-meta{margin-top:11px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:600;opacity:.95}
+.code{
+  background:rgba(80,25,12,.24);padding:4px 9px;border-radius:999px;letter-spacing:.06em;
+  box-shadow:inset 0 2px 4px rgba(60,15,5,.3), inset 0 -1px 1px rgba(255,255,255,.22);
+  font-weight:700;
+}
+.inv-note{margin-top:7px;font-size:9.5px;line-height:1.45;opacity:.8;font-weight:500}
+
+/* ===== section ===== */
+section.block{margin-top:24px}
+.sechead{display:flex;align-items:center;gap:9px}
+.sechead .num{
+  width:30px;height:30px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;
+  font-size:12px;font-weight:800;color:#fff;
+  background:linear-gradient(160deg,#9DC2A7,#6E9379);
+  box-shadow:2px 4px 6px rgba(70,100,80,.3), inset 0 2px 2px rgba(255,255,255,.45), inset 0 -2px 3px rgba(40,70,50,.25);
+}
+.sechead h2{font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.sechead .rule{flex:1;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg, rgba(180,140,95,.32) 0 7px, rgba(180,140,95,0) 7px 13px);margin-left:4px}
+.secsub{margin-top:7px;margin-bottom:12px;font-size:11.5px;line-height:1.5;color:var(--muted);font-weight:500}
+
+/* ===== tools grid ===== */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tool{padding:12px 12px 11px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:7px;min-height:132px}
+.tile{
+  width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
+  box-shadow:2px 4px 7px rgba(140,105,70,.3), inset -3px -4px 7px rgba(90,65,40,.22), inset 3px 4px 7px rgba(255,255,255,.7);
+}
+.tile svg{width:23px;height:23px;color:#fff;filter:drop-shadow(0 1px 1px rgba(70,45,25,.35))}
+.t-sage{background:radial-gradient(circle at 32% 26%,#CBE2CF,#8DB59C 72%)}
+.t-peach{background:radial-gradient(circle at 32% 26%,#FCD8C2,#EFAE8B 72%)}
+.t-butter{background:radial-gradient(circle at 32% 26%,#FCE8AE,#EFC563 72%)}
+.t-coral{background:radial-gradient(circle at 32% 26%,#F5A792,#DD7A61 72%)}
+.t-blue{background:radial-gradient(circle at 32% 26%,#C4D9E6,#8FB2C9 72%)}
+.t-lilac{background:radial-gradient(circle at 32% 26%,#D8CFEA,#A99AC9 72%)}
+.tp-title{font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.tp-desc{font-size:10.5px;line-height:1.48;color:var(--muted);font-weight:500;flex:1}
+.tp-go{font-size:10.5px;font-weight:800;color:var(--sage-d);display:flex;align-items:center;gap:3px}
+.tp-go svg{width:11px;height:11px}
+.more{
+  padding:14px 12px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:center;gap:8px;
+  background:linear-gradient(150deg,#DCEBDD 0%,#B7D2BC 100%);
+  box-shadow:6px 8px 14px rgba(90,120,95,.28), -4px -4px 10px rgba(255,255,255,.85), inset -4px -5px 10px rgba(60,95,70,.2), inset 5px 6px 11px rgba(255,255,255,.75);
+}
+.more b{font-size:14px;font-weight:800;letter-spacing:-.02em;color:#33513F;line-height:1.3}
+.more span{font-size:10.5px;font-weight:600;color:#54705D}
+.more-arrow{
+  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(160deg,#8DB59C,#5E8A6E);
+  box-shadow:2px 4px 6px rgba(60,95,70,.35), inset 0 2px 2px rgba(255,255,255,.45);
+}
+.more-arrow svg{width:15px;height:15px}
+
+/* ===== youtube card ===== */
+.yt{padding:11px 11px 14px}
+.yt-thumb{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 6px 12px rgba(130,95,60,.3), inset 0 0 0 3px rgba(255,255,255,.7)}
+.yt-thumb img{display:block;width:100%;height:auto}
+.yt-badge{
+  position:absolute;left:10px;top:10px;font-size:10.5px;font-weight:800;color:#fff;letter-spacing:.02em;
+  background:linear-gradient(160deg,#EC8C70,#D4654A);padding:5px 10px;border-radius:999px;
+  box-shadow:0 3px 0 rgba(150,65,45,.75), 0 5px 8px rgba(90,40,25,.3), inset 0 1px 1px rgba(255,255,255,.5);
+}
+.yt-play{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(160deg,#FCE1D3,#F0A98D);
+  box-shadow:0 5px 0 #C46A50, 0 10px 16px rgba(90,40,25,.35), inset 0 3px 3px rgba(255,255,255,.7);
+}
+.yt-play svg{width:22px;height:22px;color:#fff;margin-left:3px}
+.yt-body{padding:12px 5px 0}
+.yt-ch{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--coral-d);letter-spacing:.01em}
+.yt-ch .dot{width:7px;height:7px;border-radius:50%;background:var(--coral);box-shadow:inset 0 1px 1px rgba(255,255,255,.6)}
+.yt-title{margin-top:4px;font-size:16.5px;font-weight:800;letter-spacing:-.03em;line-height:1.32}
+.yt-desc{margin-top:6px;font-size:11px;line-height:1.5;color:var(--muted);font-weight:500}
+.yt-foot{margin-top:10px;display:flex;align-items:center;justify-content:space-between}
+.pill-link{
+  display:inline-flex;align-items:center;gap:5px;text-decoration:none;
+  font-size:11.5px;font-weight:800;color:#fff;padding:9px 13px;border-radius:14px;
+  background:linear-gradient(165deg,#99BFA4,#6C9479);
+  box-shadow:0 4px 0 #527560, 0 7px 11px rgba(70,100,80,.28), inset 0 2px 2px rgba(255,255,255,.45);
+}
+.pill-link svg{width:12px;height:12px}
+.yt-when{font-size:10px;font-weight:600;color:var(--muted);text-align:right;line-height:1.45}
+
+/* ===== link cards ===== */
+.stack{display:flex;flex-direction:column;gap:11px}
+.linkrow{display:flex;align-items:center;gap:12px;padding:13px 14px;text-decoration:none;color:inherit}
+.linkrow .tile{width:46px;height:46px;border-radius:15px}
+.linkrow .tile svg{width:25px;height:25px}
+.lr-body{flex:1;min-width:0}
+.lr-title{font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.lr-desc{margin-top:3px;font-size:10.5px;line-height:1.45;color:var(--muted);font-weight:500}
+.lr-arrow{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--sage-d);background:rgba(143,180,154,.2);box-shadow:inset 0 2px 4px rgba(90,120,95,.2), inset 0 -1px 2px rgba(255,255,255,.7)}
+.lr-arrow svg{width:13px;height:13px}
+
+/* ===== shop placeholder ===== */
+.shop-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.shop-flag{font-size:10px;font-weight:700;color:#8A5B12;background:linear-gradient(160deg,#FBE9B4,#F1CC76);padding:5px 9px;border-radius:999px;box-shadow:0 3px 6px rgba(150,110,40,.22), inset 0 1px 1px rgba(255,255,255,.6)}
+.shop-card{padding:11px 11px 13px;display:flex;flex-direction:column;gap:8px}
+.imgslot{
+  aspect-ratio:1/1;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  background:linear-gradient(150deg,#F4E7D4 0%,#E9D5B9 100%);
+  box-shadow:inset 5px 6px 12px rgba(170,130,90,.3), inset -4px -5px 10px rgba(255,255,255,.65);
+  color:#A58B6C;
+}
+.imgslot svg{width:34px;height:34px;opacity:.8}
+.imgslot span{font-size:10px;font-weight:700;letter-spacing:.02em}
+.shop-name{font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#5E5247}
+.shop-cap{font-size:10px;font-weight:600;color:#A08C74;line-height:1.45}
+.shop-line{height:8px;border-radius:5px;background:linear-gradient(90deg,rgba(190,155,115,.28),rgba(190,155,115,.14));box-shadow:inset 0 1px 2px rgba(150,110,70,.2)}
+.shop-line.w70{width:70%}
+
+/* ===== disclosure ===== */
+.disclosure{
+  margin-top:16px;padding:13px 14px;border-radius:18px;
+  background:linear-gradient(150deg,#FBF6EC,#F1E7D6);
+  box-shadow:inset 3px 4px 8px rgba(190,155,115,.25), inset -3px -3px 7px rgba(255,255,255,.8), 3px 5px 9px rgba(150,113,72,.16);
+}
+.disclosure b{display:block;font-size:10px;font-weight:800;color:var(--coral-d);letter-spacing:.04em;margin-bottom:4px}
+.disclosure p{font-size:10.5px;line-height:1.55;color:#6E6157;font-weight:500;word-break:keep-all}
+
+/* ===== footer ===== */
+footer{margin-top:20px;text-align:center;padding-bottom:6px}
+.foot-logo{font-size:15px;font-weight:800;letter-spacing:-.02em;color:#6A5A4B}
+.foot-sub{margin-top:5px;font-size:10px;line-height:1.55;color:#9A8A79;font-weight:500;word-break:keep-all}
+.foot-copy{margin-top:7px;font-size:9px;letter-spacing:.06em;color:#B3A28F;font-weight:600}
+a{outline-color:var(--sage-d)}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="mast">
-      <span class="eyebrow">WISECHOICE · FREE TOOLS</span>
-      <h1>생활·육아에 바로 쓰는<br>무료 도구 허브</h1>
-      <p class="sub">출산~3세 육아템 로드맵, 실용 계산기 7종, 영양제 루틴 타임라인을 한곳에 모았습니다. 입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산·저장됩니다.</p>
-    </header>
+<main class="phone">
+  <div class="woodtop"></div>
 
-    <section aria-labelledby="toolsTitle">
-      <div class="sec-head">
-        <h2 id="toolsTitle">육아·살림 실용 계산기 7종</h2>
-        <a class="more" href="./parenting/tools/">전체 보기 →</a>
-      </div>
-      <div class="grid">
-        <a class="card tool" href="./parenting/tools/unit-price/">
-          <span class="k">물티슈 · 기저귀</span>
-          <strong>1장당 단가 계산기</strong>
-          <span>가격·팩수·매수로 1매당·100매당 단가와 차액 비교</span>
-        </a>
-        <a class="card tool" href="./parenting/tools/electricity/">
-          <span class="k">가습기 · 식기세척기</span>
-          <strong>월 전기요금 계산기</strong>
-          <span>소비전력과 사용 시간으로 월 전력량·요금·모델별 차액</span>
-        </a>
-        <a class="card tool" href="./parenting/tools/baby-feeding/">
-          <span class="k">분유 · 이유식</span>
-          <strong>분유량·이유식 체크</strong>
-          <span>체중과 월령으로 1일 수유량(상한 960ml)·이유식 단계</span>
-        </a>
-        <a class="card tool" href="./parenting/tools/gift-set/">
-          <span class="k">설 선물세트</span>
-          <strong>선물세트 100g당 단가 계산기</strong>
-          <span>세트와 낱개를 100g당 단가로 비교 · CJ더마켓 공식 스펙 6종</span>
-        </a>
-        <a class="card tool" href="./parenting/tools/child-benefit/">
-          <span class="k">출산 · 정부지원금</span>
-          <strong>출산·정부지원금 계산기</strong>
-          <span>부모급여·첫만남이용권·아동수당·2027 개편 지원금</span>
-        </a>
-        <a class="card tool" href="./parenting/tools/car-tax/">
-          <span class="k">자동차세 · 취득세</span>
-          <strong>자동차세 연납·취득세 계산기</strong>
-          <span>연납 공제율·차령 경감·취득세 7%·경차·전기차 감면</span>
-        </a>
-        <a class="card tool" href="./parenting/tools/year-end-card/">
-          <span class="k">연말정산 · 카드공제</span>
-          <strong>2026 연말정산 카드 소득공제 계산기</strong>
-          <span>25% 문턱·신용 15%/체크 30%·추가 한도 반영 소득공제와 절세액</span>
-        </a>
-      </div>
-    </section>
+  <header class="topbar">
+    <div class="brand"><span class="brand-dot"></span>wisechoice</div>
+    <div class="datepill">2026.12 · 현명한 선택 노트</div>
+  </header>
 
-    <section aria-labelledby="guidesTitle">
-      <div class="sec-head">
-        <h2 id="guidesTitle">가이드 · 웹앱</h2>
-      </div>
-      <a class="card feat" href="./parenting/">
-        <span class="k">육아 큐레이션</span>
-        <strong>국민 육아템 로드맵 · 시즌 핫템 (출산~3세)</strong>
-        <span>22개 로드맵 아이템 + 시즌 핫템 7종 · 가열식 가습기·물티슈·설 선물세트 공식 스펙 비교표 · 단계별 체크리스트</span>
-      </a>
-      <a class="card feat" href="./alrutin/">
-        <span class="k">영양제 루틴</span>
-        <strong>알루틴 — 영양제 루틴 타임라인</strong>
-        <span>복용 시간대별 타임라인 · 상한(UL)·성분 상호작용 진단 · 복용 캘린더 알림</span>
-      </a>
-    </section>
+  <section class="hero clay">
+    <div class="hero-copy">
+      <span class="kicker">육아 · 살림 셀렉트샵</span>
+      <h1>사기 전에,<br>고르는 기준.</h1>
+      <p class="hero-sub">계산기·비교표·영상으로<br>현명하게 고르는 노트</p>
+    </div>
+    <div class="hero-art">
+      <span class="sticker">무료 계산기 7종</span>
+      <img src="assets/mascot_clay.png" alt="돋보기로 기준을 확인하는 wisechoice 클레이 캐릭터">
+    </div>
+  </section>
 
-    <section aria-labelledby="inviteTitle">
-      <div class="sec-head">
-        <h2 id="inviteTitle">초대 혜택</h2>
-      </div>
-      <a class="card invite" href="https://lite.tiktok.com/t/ZS9aUHhYCBpRy-3HVf9/" target="_blank" rel="noopener sponsored">
-        <span class="k">TIKTOK LITE</span>
-        <strong>틱톡 라이트 1만원 초대 혜택 (코드 291618537)</strong>
-        <span>신규 가입자 전용 ₩10,000 · 바로 출금 · 초대한 사람도 리워드</span>
-        <ol class="steps">
-          <li>링크를 연 뒤 <b>24시간 안에</b> TikTok Lite 설치 &amp; 계정 생성</li>
-          <li>앱에서 이벤트(선물) 페이지 열기</li>
-          <li>추천 코드 <b>291618537</b> 입력 → <b>₩10,000 · 바로 출금</b></li>
-        </ol>
-        <p class="tip">💡 링크를 열 때는 <b>와이파이를 끄고</b> 통신사 데이터로 접속하세요. 앱 설치 페이지로 바로 넘어가고 초대 코드가 잘 붙습니다. 이미 TikTok Lite가 깔려 있으면 1단계는 건너뛰고 코드만 입력하면 됩니다.</p>
-        <span class="cta">초대 링크 열기 →</span>
-      </a>
-      <p class="note">※ 초대 혜택은 TikTok Lite 신규 가입자 전용이며 만 19세 이상만 참여할 수 있습니다. 금액·조건은 틱톡 사정에 따라 바뀔 수 있습니다. 위 초대 링크로 가입하면 초대한 사람에게도 리워드가 지급됩니다.</p>
-    </section>
-
-    <footer class="foot">
-      <p class="brand">WISECHOICE · 생활·육아 무료 도구 허브</p>
-      <p>각 계산기·허브 페이지에는 쿠팡 파트너스 링크가 포함되어 있으며, 해당 페이지 상단에 고지하고 있습니다. 계산 결과는 공개 스펙·법령을 기준으로 한 참고값입니다.</p>
-    </footer>
+  <div class="chips">
+    <div class="chip clay-s"><b>7</b><span>무료 계산기</span></div>
+    <div class="chip clay-s"><b>3</b><span>겨울 비교표</span></div>
+    <div class="chip clay-s"><b>01</b><span>유튜브 공개</span></div>
   </div>
+
+  <section class="invite">
+    <div class="inv-top">
+      <div class="inv-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#7BA388" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M7 7h10a1 1 0 0 1 1 1v3H6V8a1 1 0 0 1 1-1zM5 11h14v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8zM12 11v9M9.5 7c-1.6-2.6 1.4-4 2.5-1.4C13.1 3 16.1 4.4 14.5 7"/></svg>
+      </div>
+      <div>
+        <div class="inv-kicker">PICKLE · AI 비서</div>
+        <div class="inv-title">이 정리, AI 비서가<br>5분 만에 해준 것입니다</div>
+      </div>
+    </div>
+    <a class="inv-cta" href="https://pickle.com/i/PVMM5PN68JF9" target="_blank" rel="noopener sponsored">
+      피클 무료로 시작하기
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </a>
+    <div class="inv-meta">
+      <span>초대코드 <span class="code">CPB7SD</span></span>
+      <span>pickle.com</span>
+    </div>
+    <p class="inv-note">＊ 이 링크는 피클 초대 링크이며, 링크로 가입하시면 저에게도 혜택이 지급될 수 있습니다.</p>
+  </section>
+
+  <!-- 01 계산기 -->
+  <section class="block">
+    <div class="sechead"><span class="num">01</span><h2>무료 계산기 7종</h2><span class="rule"></span></div>
+    <p class="secsub">숫자만 넣으면 바로 계산돼요. 입력한 값은 서버로 보내지 않고 내 기기 안에서만 씁니다.</p>
+    <div class="grid2">
+
+      <a class="tool clay-s" href="https://wisechoice-archive.github.io/parenting/tools/unit-price/" target="_blank" rel="noopener">
+        <span class="tile t-sage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.6 6 7.7 6 11a6 6 0 0 1-12 0c0-3.3 2.5-6.4 6-11z"/><path d="M9 14a3 3 0 0 0 3 3"/></svg></span>
+        <div class="tp-title">물티슈·기저귀<br>1장당 단가</div>
+        <div class="tp-desc">1매·100매당 단가와<br>차액을 비교해요</div>
+        <span class="tp-go">계산하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="tool clay-s" href="https://wisechoice-archive.github.io/parenting/tools/electricity/" target="_blank" rel="noopener">
+        <span class="tile t-butter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 5 13h5l-1 9 8-11h-5l1-9z"/></svg></span>
+        <div class="tp-title">가습기·식세기<br>월 전기요금</div>
+        <div class="tp-desc">소비전력·사용시간으로<br>월 예상 요금 계산</div>
+        <span class="tp-go">계산하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="tool clay-s" href="https://wisechoice-archive.github.io/parenting/tools/baby-feeding/" target="_blank" rel="noopener">
+        <span class="tile t-peach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4v3l2 3v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9l2-3V3z"/><path d="M8 13h8M8 17h8"/></svg></span>
+        <div class="tp-title">분유량·이유식<br>체크</div>
+        <div class="tp-desc">체중·월령으로 1일 수유량<br>(상한 960ml) 확인</div>
+        <span class="tp-go">계산하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="tool clay-s" href="https://wisechoice-archive.github.io/parenting/tools/gift-set/" target="_blank" rel="noopener">
+        <span class="tile t-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M12 8v13M12 8c-1.5-3-5-3-5-1s3 1 5 1zM12 8c1.5-3 5-3 5-1s-3 1-5 1z"/></svg></span>
+        <div class="tp-title">설 선물세트<br>100g당 단가</div>
+        <div class="tp-desc">세트와 낱개를<br>100g 단가로 비교</div>
+        <span class="tp-go">계산하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="tool clay-s" href="https://wisechoice-archive.github.io/parenting/tools/child-benefit/" target="_blank" rel="noopener">
+        <span class="tile t-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c.7-3.6 3.6-5.5 7-5.5s6.3 1.9 7 5.5"/></svg></span>
+        <div class="tp-title">출산·정부지원금<br>계산기</div>
+        <div class="tp-desc">부모급여·첫만남이용권·<br>아동수당 모아보기</div>
+        <span class="tp-go">계산하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="tool clay-s" href="https://wisechoice-archive.github.io/parenting/tools/car-tax/" target="_blank" rel="noopener">
+        <span class="tile t-lilac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l2-5.2A2 2 0 0 1 7.9 6.5h8.2a2 2 0 0 1 1.9 1.3L20 13v5h-2.5v-2h-11v2H4v-5z"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="16.5" cy="14.5" r="1"/></svg></span>
+        <div class="tp-title">자동차세 연납·<br>취득세</div>
+        <div class="tp-desc">연납 공제·차령 경감과<br>취득세 계산</div>
+        <span class="tp-go">계산하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="tool clay-s" href="https://wisechoice-archive.github.io/parenting/tools/year-end-card/" target="_blank" rel="noopener">
+        <span class="tile t-sage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span>
+        <div class="tp-title">2026 연말정산<br>카드 소득공제</div>
+        <div class="tp-desc">25% 문턱·공제율·자녀 수별<br>한도 반영 예상 절세액</div>
+        <span class="tp-go">계산하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="more clay-s" href="https://wisechoice-archive.github.io/parenting/tools/" target="_blank" rel="noopener">
+        <span class="more-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        <b>계산기 7종<br>한눈에 모아보기</b>
+        <span>육아·살림 도구 전체</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 02 유튜브 -->
+  <section class="block">
+    <div class="sechead"><span class="num">02</span><h2>영상 · 현명한 육아템</h2><span class="rule"></span></div>
+    <p class="secsub">1분 안에 “사기 전에 볼 기준”만 짚어주는 유튜브 채널이에요.</p>
+    <div class="yt clay">
+      <div class="yt-thumb">
+        <img src="assets/clay_scene_ep01.jpg" alt="클레이 저금통과 달력, 계산기가 놓인 01편 장면">
+        <span class="yt-badge">EP.01 공개</span>
+        <span class="yt-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5z"/></svg></span>
+      </div>
+      <div class="yt-body">
+        <div class="yt-ch"><span class="dot"></span>유튜브 · @wisechoice_parenting</div>
+        <div class="yt-title">2027 육아 지원,<br>부모가 볼 확정·예정 기준 3가지</div>
+        <p class="yt-desc">01편 공개 완료 · 02편은 12/31 18:07 예약.<br>광고 없이 기준만 담은 무링크 버전으로 시작했어요.</p>
+        <div class="yt-foot">
+          <a class="pill-link" href="https://www.youtube.com/@wisechoice_parenting" target="_blank" rel="noopener">
+            채널에서 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+          <div class="yt-when">주 2~3편 목표<br>기준·스펙 정리 위주</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 글·도구 -->
+  <section class="block">
+    <div class="sechead"><span class="num">03</span><h2>글과 생활 도구</h2><span class="rule"></span></div>
+    <p class="secsub">정보는 글로, 알약 충돌은 10초 체크로 정리해 둔 곳이에요.</p>
+    <div class="stack">
+      <a class="linkrow clay-s" href="https://wisechoice-archive.github.io/parenting/" target="_blank" rel="noopener">
+        <span class="tile t-butter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16z"/><path d="M8 7.5h8M8 11h6"/></svg></span>
+        <div class="lr-body">
+          <div class="lr-title">국민 육아템 로드맵 · 시즌 비교표</div>
+          <div class="lr-desc">출산준비~3세 육아템 22종 + 가열식 가습기·물티슈·설 선물세트 공식 스펙 비교표 3종</div>
+        </div>
+        <span class="lr-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+
+      <a class="linkrow clay-s" href="https://wisechoice-archive.github.io/alrutin/" target="_blank" rel="noopener">
+        <span class="tile t-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9 15l6-6"/></svg></span>
+        <div class="lr-body">
+          <div class="lr-title">알루틴 — 영양제 흡수 충돌 10초 체크</div>
+          <div class="lr-desc">복용 중인 영양제 15종을 고르면 흡수 충돌·중복과 시간대를 정리해줘요</div>
+        </div>
+        <span class="lr-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+
+      <a class="linkrow clay-s" href="https://wisechoice-archive.tistory.com" target="_blank" rel="noopener">
+        <span class="tile t-sage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13.5"/><path d="M4 19.5h16M8 8h8M8 12h8M8 16h5"/></svg></span>
+        <div class="lr-body">
+          <div class="lr-title">티스토리 · 생활 정보 노트</div>
+          <div class="lr-desc">지원금·연말정산·계절 살림 정보를 표로 정리해 두는 블로그</div>
+        </div>
+        <span class="lr-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 04 쿠팡 -->
+  <section class="block" id="shop">
+    <div class="sechead"><span class="num">04</span><h2>쿠팡 추천템</h2><span class="rule"></span></div>
+    <div class="shop-head">
+      <span class="shop-flag">지금은 자리만 잡아둔 상태</span>
+      <span class="secsub" style="margin:0">제휴 링크 등록 후 연결</span>
+    </div>
+    <div class="grid2">
+      <div class="shop-card clay-s">
+        <div class="imgslot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
+          <span>상품 사진 자리</span>
+        </div>
+        <div class="shop-name">추천템 1</div>
+        <div class="shop-line"></div>
+        <div class="shop-line w70"></div>
+        <div class="shop-cap">쿠팡 파트너스 링크 등록 후 연결</div>
+      </div>
+      <div class="shop-card clay-s">
+        <div class="imgslot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
+          <span>상품 사진 자리</span>
+        </div>
+        <div class="shop-name">추천템 2</div>
+        <div class="shop-line"></div>
+        <div class="shop-line w70"></div>
+        <div class="shop-cap">쿠팡 파트너스 링크 등록 후 연결</div>
+      </div>
+    </div>
+
+    <div class="disclosure">
+      <b>쿠팡 파트너스 고지</b>
+      <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-logo">wisechoice</div>
+    <div class="foot-sub">무료 계산기와 비교표는 공개된 공식 스펙·법령을 바탕으로 한 참고용 추정치이며,<br>실제 결제가·청구액·지원금은 달라질 수 있습니다.</div>
+    <div class="foot-copy">© 2026 wisechoice · 현명한 선택 노트</div>
+  </footer>
+</main>
 </body>
 </html>
