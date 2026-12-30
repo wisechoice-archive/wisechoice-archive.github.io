@@ -227,6 +227,11 @@ svg{display:block;width:18px;height:18px;flex-shrink:0}
 .w-foot{margin-top:auto;padding:26px 22px calc(26px + env(safe-area-inset-bottom))}
 .w-legal{font-size:9.5px;color:var(--muted);line-height:1.75;text-align:center;margin-top:16px;letter-spacing:.01em}
 .w-legal b{font-family:var(--font-num);font-weight:500;letter-spacing:.16em;display:block;margin-top:7px;color:var(--ink-2)}
+.w-invite{margin-top:14px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:center;font-size:11px;line-height:1.65;color:var(--ink-2);letter-spacing:-.01em}
+.w-invite a{display:inline-block;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:2px}
+.w-invite small{display:block;margin-top:4px;font-size:9.5px;color:var(--muted);line-height:1.6}
+.w-invite code{font-family:var(--font-num);font-size:10px;letter-spacing:.08em;padding:1px 6px;border:1px solid var(--line-2);border-radius:6px;color:var(--navy);background:var(--navy-soft)}
+.w-invite.inline{margin-top:18px;text-align:left}
 
 /* ============================================================
    ONBOARDING / ADV ANCED
@@ -2460,6 +2465,7 @@ function shopHtml(){
     groups +
     '<p class="shop-note legal">' + FTC + '</p>' +
     '<p class="shop-note">비타민B2·아연은 근거가 약해 일상 스케줄에서 뺀 성분이라 제품 링크를 걸지 않았어요. 근거 탭에서 연구 내용을 볼 수 있습니다. 가격·재고·배송 조건은 판매 페이지에서 확인하세요.</p>' +
+    pickleInviteHtml('inline') +
   '</div></div>';
 }
 
@@ -2505,6 +2511,7 @@ function evidenceHtml(){
     '</div>' +
     '<div class="acc">' + items + '</div>' +
     '<div class="note-box">이 화면은 일반 정보 제공 목적이며 질병의 진단·치료·예방을 목적으로 하지 않습니다. 복용 중인 약이 있거나 임신·수유 중이면 복용 전에 의사·약사와 상담하세요.</div>' +
+    pickleInviteHtml('inline') +
   '</div></div>';
 }
 
@@ -2611,6 +2618,14 @@ function sourceSheetHtml(){
   '</div>';
 }
 
+/* 피클 초대 CTA (2026-12-30) */
+function pickleInviteHtml(extraClass){
+  return '<div class="w-invite' + (extraClass ? ' ' + extraClass : '') + '">' +
+    '<a href="https://pickle.com/i/PVMM5PN68JF9" target="_blank" rel="noopener sponsored">이 정리, AI 비서가 5분 만에 해준 것입니다 — 피클 무료로 시작하기</a>' +
+    '<small>초대코드 <code>CPB7SD</code> · 이 링크는 피클 초대 링크이며, 가입 시 저(운영자)에게도 혜택이 지급될 수 있습니다.</small>' +
+  '</div>';
+}
+
 /* ---------------- 20. 환영 / 온보딩 / 상세설정 ---------------- */
 function welcomeHtml(){
   var dark = isDark();
@@ -2637,6 +2652,7 @@ function welcomeHtml(){
       '<button class="btn-primary" data-act="start-onboard">3문항으로 시작하기</button>' +
       '<button class="btn-ghost" data-act="skip-onboard">먼저 기본 스케줄로 둘러보기</button>' +
       '<p class="w-legal">일반 영양 정보이며 의학적 진단·처방이 아닙니다.<b>알루틴 × WISECHOICE</b></p>' +
+      pickleInviteHtml() +
     '</div>' +
   '</div>';
 }
