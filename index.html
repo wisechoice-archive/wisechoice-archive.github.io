@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>현명한 육아·살림 노트 — wisechoice</title>
+<meta name="description" content="사기 전에 고르는 기준만 담은 육아·살림 셀렉트샵 노트. 무료 계산기 7종, 겨울 육아템 비교표, 영상과 실제로 반응 있던 추천템을 한 곳에 모았어요.">
+<link rel="canonical" href="https://wisechoice-archive.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="wisechoice">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="현명한 육아·살림 노트 — wisechoice">
+<meta property="og:description" content="사기 전에 고르는 기준만 담은 육아·살림 셀렉트샵 노트. 무료 계산기 7종, 겨울 육아템 비교표, 영상과 실제로 반응 있던 추천템을 한 곳에 모았어요.">
+<meta property="og:url" content="https://wisechoice-archive.github.io/">
+<meta property="og:image" content="https://wisechoice-archive.github.io/assets/mascot_clay.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:'Pretendard';src:url('fonts/Pretendard-Regular.otf') format('opentype');font-weight:400;font-display:swap}
 @font-face{font-family:'Pretendard';src:url('fonts/Pretendard-Medium.otf') format('opentype');font-weight:500;font-display:swap}
@@ -273,22 +283,27 @@ section.block{margin-top:24px}
 .lr-arrow{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--sage-d);background:rgba(143,180,154,.2);box-shadow:inset 0 2px 4px rgba(90,120,95,.2), inset 0 -1px 2px rgba(255,255,255,.7)}
 .lr-arrow svg{width:13px;height:13px}
 
-/* ===== shop placeholder ===== */
+/* ===== shop picks ===== */
 .shop-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.shop-flag{font-size:10px;font-weight:700;color:#8A5B12;background:linear-gradient(160deg,#FBE9B4,#F1CC76);padding:5px 9px;border-radius:999px;box-shadow:0 3px 6px rgba(150,110,40,.22), inset 0 1px 1px rgba(255,255,255,.6)}
-.shop-card{padding:11px 11px 13px;display:flex;flex-direction:column;gap:8px}
-.imgslot{
-  aspect-ratio:1/1;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
-  background:linear-gradient(150deg,#F4E7D4 0%,#E9D5B9 100%);
-  box-shadow:inset 5px 6px 12px rgba(170,130,90,.3), inset -4px -5px 10px rgba(255,255,255,.65);
-  color:#A58B6C;
+.shop-flag{flex:0 0 auto;font-size:10px;font-weight:700;color:#8A5B12;background:linear-gradient(160deg,#FBE9B4,#F1CC76);padding:5px 9px;border-radius:999px;box-shadow:0 3px 6px rgba(150,110,40,.22), inset 0 1px 1px rgba(255,255,255,.6)}
+.shop-card{padding:10px 10px 12px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+.prod-img{
+  position:relative;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#fff;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.9), 0 4px 9px rgba(150,113,72,.22);
 }
-.imgslot svg{width:34px;height:34px;opacity:.8}
-.imgslot span{font-size:10px;font-weight:700;letter-spacing:.02em}
-.shop-name{font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#5E5247}
-.shop-cap{font-size:10px;font-weight:600;color:#A08C74;line-height:1.45}
-.shop-line{height:8px;border-radius:5px;background:linear-gradient(90deg,rgba(190,155,115,.28),rgba(190,155,115,.14));box-shadow:inset 0 1px 2px rgba(150,110,70,.2)}
-.shop-line.w70{width:70%}
+.prod-img img{display:block;width:100%;height:100%;object-fit:cover}
+.rec-tag{
+  align-self:flex-start;font-size:9.5px;font-weight:800;color:#8A5B12;line-height:1;
+  background:linear-gradient(160deg,#FBE9B4,#F1CC76);padding:4px 8px;border-radius:999px;
+  box-shadow:0 3px 6px rgba(150,110,40,.22), inset 0 1px 1px rgba(255,255,255,.6);
+}
+.shop-name{
+  font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.32;color:#4A4038;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px;
+}
+.shop-cap{font-size:10px;font-weight:600;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shop-card .tp-go{padding-top:1px}
+.shop-card:active{transform:translateY(1px)}
 
 /* ===== disclosure ===== */
 .disclosure{
@@ -481,30 +496,28 @@ a{outline-color:var(--sage-d)}
   <section class="block" id="shop">
     <div class="sechead"><span class="num">04</span><h2>쿠팡 추천템</h2><span class="rule"></span></div>
     <div class="shop-head">
-      <span class="shop-flag">지금은 자리만 잡아둔 상태</span>
-      <span class="secsub" style="margin:0">제휴 링크 등록 후 연결</span>
+      <span class="shop-flag">전환 검증 2종</span>
+      <span class="secsub" style="margin:0">실제로 반응 있던 2종만 먼저</span>
     </div>
     <div class="grid2">
-      <div class="shop-card clay-s">
-        <div class="imgslot">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
-          <span>상품 사진 자리</span>
-        </div>
-        <div class="shop-name">추천템 1</div>
-        <div class="shop-line"></div>
-        <div class="shop-line w70"></div>
-        <div class="shop-cap">쿠팡 파트너스 링크 등록 후 연결</div>
-      </div>
-      <div class="shop-card clay-s">
-        <div class="imgslot">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
-          <span>상품 사진 자리</span>
-        </div>
-        <div class="shop-name">추천템 2</div>
-        <div class="shop-line"></div>
-        <div class="shop-line w70"></div>
-        <div class="shop-cap">쿠팡 파트너스 링크 등록 후 연결</div>
-      </div>
+      <a class="shop-card clay-s" href="https://link.coupang.com/a/iSdw7ipDS8" target="_blank" rel="noopener sponsored">
+        <span class="prod-img">
+          <img src="assets/rec_dotpaint.jpg" alt="리틀어바웃 워셔블 빅 도트물감 8종 공식 상품 사진" width="600" height="600" loading="lazy" decoding="async">
+        </span>
+        <span class="rec-tag">실내놀이</span>
+        <div class="shop-name">리틀어바웃 워셔블<br>빅 도트물감 8종</div>
+        <div class="shop-cap">물로 지워지는 겨울 실내놀이</div>
+        <span class="tp-go">쿠팡에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="shop-card clay-s" href="https://link.coupang.com/a/jqA6K83DRA" target="_blank" rel="noopener sponsored">
+        <span class="prod-img">
+          <img src="assets/rec_oraltissue.jpg" alt="마더케이 멸균 구강티슈 30p 공식 상품 사진" width="600" height="600" loading="lazy" decoding="async">
+        </span>
+        <span class="rec-tag">소모품</span>
+        <div class="shop-name">마더케이 멸균<br>구강티슈 30p</div>
+        <div class="shop-cap">이앓이·첫니 시기 외출 소모품</div>
+        <span class="tp-go">쿠팡에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </a>
     </div>
 
     <div class="disclosure">
