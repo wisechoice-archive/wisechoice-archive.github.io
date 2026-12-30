@@ -2011,7 +2011,7 @@ function gapCardHtml(g){
       '<p class="gapc-why">' + esc(g.why) + '</p>' +
       '<div class="gapc-act">' +
         '<button class="chipbtn" data-act="open-supp" data-id="' + g.id + '">자세히</button>' +
-        '<a class="chipbtn go" href="' + pr.url + '" target="_blank" rel="noopener noreferrer">쿠팡에서 보기' + ICON.arrow + '</a>' +
+        '<a class="chipbtn go" href="' + pr.url + '" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기' + ICON.arrow + '</a>' +
       '</div>' +
     '</div>' +
   '</div>';
@@ -2408,7 +2408,7 @@ function productCard(id, slotId, scheduled){
   var s = SUPP[id];
   var slot = slotId ? SLOT_BY_ID[slotId] : (s && s.slot ? SLOT_BY_ID[s.slot] : null);
   var st = stackOf(id);
-  return '<a class="prow" href="' + pr.url + '" target="_blank" rel="noopener noreferrer">' +
+  return '<a class="prow" href="' + pr.url + '" target="_blank" rel="sponsored noopener noreferrer">' +
     emblemHtml(id) +
     '<div class="prow-main">' +
       '<div class="prow-top"><b>' + esc(s ? s.name : id) + '</b>' +
@@ -2586,7 +2586,7 @@ function sheetHtml(id){
       (pr ? '<div class="sheet-sec"><h3>구매 링크</h3><div class="buy">' +
         '<div class="buy-top"><div style="min-width:0"><p class="buy-name">' + esc(pr.name) + '</p>' +
           '<p class="buy-meta">' + (pr.rocket ? '<span class="badge-rocket">로켓</span>' : '') + '<span class="price">' + comma(pr.price) + '원</span><span>· ' + CHECKED_AT + ' 조회</span></p></div>' +
-          '<a class="pill-go solid" href="' + pr.url + '" target="_blank" rel="noopener noreferrer">쿠팡에서 보기' + ICON.arrow + '</a></div>' +
+          '<a class="pill-go solid" href="' + pr.url + '" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기' + ICON.arrow + '</a></div>' +
         (PRODUCT_NOTE[id] ? '<p class="dosenote">' + esc(PRODUCT_NOTE[id]) + '</p>' : '') +
         '<p class="disc" style="margin-top:10px;padding-top:9px">' + FTC + '</p>' +
       '</div></div>' : '') +
