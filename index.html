@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>현명한 육아·살림 노트 — wisechoice</title>
-<meta name="description" content="사기 전에 고르는 기준만 담은 육아·살림 셀렉트샵 노트. 무료 계산기 7종, 겨울 육아템 비교표, 영상과 실제로 반응 있던 추천템을 한 곳에 모았어요.">
+<meta name="description" content="사기 전에 고르는 기준만 담은 육아·살림 셀렉트샵 노트. 무료 계산기 7종, 무료 웹게임 5종, 겨울 육아템 비교표, 영상과 실제로 반응 있던 추천템을 한 곳에 모았어요.">
 <link rel="canonical" href="https://wisechoice-archive.github.io/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="wisechoice">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="현명한 육아·살림 노트 — wisechoice">
-<meta property="og:description" content="사기 전에 고르는 기준만 담은 육아·살림 셀렉트샵 노트. 무료 계산기 7종, 겨울 육아템 비교표, 영상과 실제로 반응 있던 추천템을 한 곳에 모았어요.">
+<meta property="og:description" content="사기 전에 고르는 기준만 담은 육아·살림 셀렉트샵 노트. 무료 계산기 7종, 무료 웹게임 5종, 겨울 육아템 비교표, 영상과 실제로 반응 있던 추천템을 한 곳에 모았어요.">
 <meta property="og:url" content="https://wisechoice-archive.github.io/">
 <meta property="og:image" content="https://wisechoice-archive.github.io/assets/mascot_clay.png">
 <meta property="og:image:alt" content="돋보기로 기준을 확인하는 wisechoice 클레이 캐릭터">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="현명한 육아·살림 노트 — wisechoice">
-<meta name="twitter:description" content="무료 계산기 7종, 겨울 육아템 비교표, 영상과 실제로 반응 있던 추천템을 한 곳에.">
+<meta name="twitter:description" content="무료 계산기 7종·무료 웹게임 5종, 겨울 육아템 비교표, 영상과 실제로 반응 있던 추천템을 한 곳에.">
 <meta name="twitter:image" content="https://wisechoice-archive.github.io/assets/mascot_clay.png">
 <style>
 @font-face{font-family:'Pretendard';src:url('fonts/Pretendard-Regular.otf') format('opentype');font-weight:400;font-display:swap}
@@ -248,7 +248,7 @@ section.block{margin-top:24px}
 
 /* ===== youtube card ===== */
 .yt{padding:11px 11px 14px}
-.yt-thumb{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 6px 12px rgba(130,95,60,.3), inset 0 0 0 3px rgba(255,255,255,.7)}
+.yt-thumb{display:block;text-decoration:none;position:relative;border-radius:20px;overflow:hidden;box-shadow:0 6px 12px rgba(130,95,60,.3), inset 0 0 0 3px rgba(255,255,255,.7)}
 .yt-thumb img{display:block;width:100%;height:auto}
 .yt-badge{
   position:absolute;left:10px;top:10px;font-size:10.5px;font-weight:800;color:#fff;letter-spacing:.02em;
@@ -276,6 +276,23 @@ section.block{margin-top:24px}
 }
 .pill-link svg{width:12px;height:12px}
 .yt-when{font-size:10px;font-weight:600;color:var(--muted);text-align:right;line-height:1.45}
+.yt-eps{margin-top:11px;display:flex;flex-direction:column;gap:6px}
+.yt-ep{display:flex;align-items:center;gap:7px;text-decoration:none;color:#4A4038;font-size:11.5px;font-weight:700;line-height:1.4;letter-spacing:-.01em;padding:8px 10px;border-radius:13px;background:rgba(255,255,255,.74);box-shadow:0 2px 0 rgba(170,130,90,.16), inset 0 1px 0 rgba(255,255,255,.9)}
+.yt-ep .ep{flex:none;font-size:9.5px;font-weight:800;color:#fff;letter-spacing:.02em;padding:4px 7px;border-radius:999px;background:linear-gradient(160deg,#EC8C70,#D4654A);box-shadow:0 2px 0 rgba(150,65,45,.5)}
+.yt-ep:active{transform:translateY(1px)}
+
+/* ===== games (몽글 놀이터) ===== */
+.g-emoji{font-size:22px;line-height:1;filter:drop-shadow(0 1px 1px rgba(70,45,25,.22))}
+.g-donut{background:linear-gradient(150deg,#FFF0F4 0%,#FFE0D2 100%)}
+.g-ice{background:linear-gradient(150deg,#ECF6FF 0%,#D9F4EA 100%)}
+.g-key{background:linear-gradient(150deg,#FFF6D4 0%,#FFE5CB 100%)}
+.g-char{background:linear-gradient(150deg,#F2EBFF 0%,#FFE3EF 100%)}
+.g-slot{background:linear-gradient(150deg,#E7EDFF 0%,#F2E7FF 100%)}
+.g-donut .tp-go{color:#BC4F7A}
+.g-ice .tp-go{color:#2C8C7A}
+.g-key .tp-go{color:#A2701A}
+.g-char .tp-go{color:#6A50B8}
+.g-slot .tp-go{color:#4757B8}
 
 /* ===== link cards ===== */
 .stack{display:flex;flex-direction:column;gap:11px}
@@ -350,8 +367,8 @@ a{outline-color:var(--sage-d)}
 
   <div class="chips">
     <div class="chip clay-s"><b>7</b><span>무료 계산기</span></div>
-    <div class="chip clay-s"><b>3</b><span>겨울 비교표</span></div>
-    <div class="chip clay-s"><b>01</b><span>유튜브 공개</span></div>
+    <div class="chip clay-s"><b>5</b><span>무료 웹게임</span></div>
+    <div class="chip clay-s"><b>3</b><span>유튜브 공개</span></div>
   </div>
 
   <section class="invite">
@@ -361,7 +378,7 @@ a{outline-color:var(--sage-d)}
       </div>
       <div>
         <div class="inv-kicker">PICKLE · AI 비서</div>
-        <div class="inv-title">이 정리, AI 비서가<br>5분 만에 해준 것입니다</div>
+        <div class="inv-title">무료 계산기 7종·웹게임 5종,<br>AI 비서와 함께 만들었어요</div>
       </div>
     </div>
     <a class="inv-cta" href="https://pickle.com/i/PVMM5PN68JF9" target="_blank" rel="noopener sponsored">
@@ -438,20 +455,74 @@ a{outline-color:var(--sage-d)}
     </div>
   </section>
 
-  <!-- 02 유튜브 -->
+  <!-- 02 웹게임 · 몽글 놀이터 -->
+  <section class="block" id="games">
+    <div class="sechead"><span class="num">02</span><h2>몽글 놀이터 · 웹게임 5종</h2><span class="rule"></span></div>
+    <p class="secsub">설치·가입 없이 바로 노는 무료 미니게임이에요. 기록은 내 폰에만 저장돼요.</p>
+    <div class="grid2">
+
+      <a class="tool clay-s g-donut" href="https://wisechoice-archive.github.io/games/donut/" target="_blank" rel="noopener">
+        <span class="tile t-peach"><span class="g-emoji" aria-hidden="true">🍩</span></span>
+        <div class="tp-title">몽글 도넛 공방</div>
+        <div class="tp-desc">글레이즈 바르고 토핑 콕콕<br>세상에 하나뿐인 도넛</div>
+        <span class="tp-go">도넛 꾸미러 가기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="tool clay-s g-ice" href="https://wisechoice-archive.github.io/games/icecream/" target="_blank" rel="noopener">
+        <span class="tile t-blue"><span class="g-emoji" aria-hidden="true">🍦</span></span>
+        <div class="tp-title">아슬아슬 스쿱 탑</div>
+        <div class="tp-desc">떨어지는 스쿱을 차곡차곡<br>높이 쌓아 최고 기록 도전</div>
+        <span class="tp-go">스쿱 쌓으러 가기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="tool clay-s g-key" href="https://wisechoice-archive.github.io/games/keycap/" target="_blank" rel="noopener">
+        <span class="tile t-butter"><span class="g-emoji" aria-hidden="true">⌨️</span></span>
+        <div class="tp-title">찰칵 키캡 공방</div>
+        <div class="tp-desc">색·각인·타건음 골라<br>나만의 미니 키보드 만들기</div>
+        <span class="tp-go">키캡 꾸미러 가기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="tool clay-s g-char" href="https://wisechoice-archive.github.io/games/character/" target="_blank" rel="noopener">
+        <span class="tile t-lilac"><span class="g-emoji" aria-hidden="true">🧸</span></span>
+        <div class="tp-title">몽글 친구 옷장</div>
+        <div class="tp-desc">모자와 옷, 표정을 골라<br>클레이 친구 꾸미기</div>
+        <span class="tp-go">친구 꾸미러 가기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="tool clay-s g-slot" href="https://wisechoice-archive.github.io/games/slotdefense/" target="_blank" rel="noopener">
+        <span class="tile t-coral"><span class="g-emoji" aria-hidden="true">🎰</span></span>
+        <div class="tp-title">몽글 슬롯 디펜스</div>
+        <div class="tp-desc">3×3 슬롯으로 용사 소환<br>3매치 강화·합성 진화 디펜스</div>
+        <span class="tp-go">용사 소환하러 가기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="more clay-s" href="https://wisechoice-archive.github.io/games/" target="_blank" rel="noopener">
+        <span class="more-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        <b>웹게임 5종<br>한눈에 모아보기</b>
+        <span>몽글 놀이터 허브</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 03 유튜브 -->
   <section class="block">
-    <div class="sechead"><span class="num">02</span><h2>영상 · 현명한 육아템</h2><span class="rule"></span></div>
+    <div class="sechead"><span class="num">03</span><h2>영상 · 현명한 육아템</h2><span class="rule"></span></div>
     <p class="secsub">1분 안에 “사기 전에 볼 기준”만 짚어주는 유튜브 채널이에요.</p>
     <div class="yt clay">
-      <div class="yt-thumb">
+      <a class="yt-thumb" href="https://www.youtube.com/watch?v=c7BA0jx-DVI" target="_blank" rel="noopener" aria-label="EP.01 영상 보기">
         <img src="assets/clay_scene_ep01.jpg" alt="클레이 저금통과 달력, 계산기가 놓인 01편 장면">
-        <span class="yt-badge">EP.01 공개</span>
+        <span class="yt-badge">EP.01~03 공개</span>
         <span class="yt-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5z"/></svg></span>
-      </div>
+      </a>
       <div class="yt-body">
         <div class="yt-ch"><span class="dot"></span>유튜브 · @wisechoice_parenting</div>
         <div class="yt-title">2027 육아 지원,<br>부모가 볼 확정·예정 기준 3가지</div>
-        <p class="yt-desc">01편 공개 완료 · 02편은 12/31 18:07 예약.<br>광고 없이 기준만 담은 무링크 버전으로 시작했어요.</p>
+        <p class="yt-desc">01~03편 모두 공개 완료.<br>광고 없이 기준만 담은 무링크 버전이에요.</p>
+        <div class="yt-eps">
+          <a class="yt-ep" href="https://www.youtube.com/watch?v=c7BA0jx-DVI" target="_blank" rel="noopener"><span class="ep">EP.01</span><span>2027 육아 지원, 부모가 볼 확정·예정 기준 3가지</span></a>
+          <a class="yt-ep" href="https://www.youtube.com/watch?v=0F9gKFEI4WI" target="_blank" rel="noopener"><span class="ep">EP.02</span><span>3살 겨울방학, 집콕놀이 3종 비교 (준비·몰입·정리)</span></a>
+          <a class="yt-ep" href="https://www.youtube.com/watch?v=N1zq2bu2nXs" target="_blank" rel="noopener"><span class="ep">EP.03</span><span>아기 수면조끼 4종 고르는 기준 (방 온도·소재·여밈)</span></a>
+        </div>
         <div class="yt-foot">
           <a class="pill-link" href="https://www.youtube.com/@wisechoice_parenting" target="_blank" rel="noopener">
             채널에서 보기
@@ -463,9 +534,9 @@ a{outline-color:var(--sage-d)}
     </div>
   </section>
 
-  <!-- 03 글·도구 -->
+  <!-- 04 글·도구 -->
   <section class="block">
-    <div class="sechead"><span class="num">03</span><h2>글과 생활 도구</h2><span class="rule"></span></div>
+    <div class="sechead"><span class="num">04</span><h2>글과 생활 도구</h2><span class="rule"></span></div>
     <p class="secsub">정보는 글로, 알약 충돌은 10초 체크로 정리해 둔 곳이에요.</p>
     <div class="stack">
       <a class="linkrow clay-s" href="https://wisechoice-archive.github.io/parenting/" target="_blank" rel="noopener">
@@ -497,9 +568,9 @@ a{outline-color:var(--sage-d)}
     </div>
   </section>
 
-  <!-- 04 쿠팡 -->
+  <!-- 05 쿠팡 -->
   <section class="block" id="shop">
-    <div class="sechead"><span class="num">04</span><h2>쿠팡 추천템</h2><span class="rule"></span></div>
+    <div class="sechead"><span class="num">05</span><h2>쿠팡 추천템</h2><span class="rule"></span></div>
     <div class="shop-head">
       <span class="shop-flag">전환 검증 2종</span>
       <span class="secsub" style="margin:0">실제로 반응 있던 2종만 먼저</span>

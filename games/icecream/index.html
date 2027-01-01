@@ -132,6 +132,11 @@
   .toast{position:fixed; left:50%; bottom:70px; transform:translate(-50%, 12px); background:rgba(70,42,28,.92); color:#fff; font-size:12.5px; font-weight:800;
          padding:10px 17px; border-radius:999px; z-index:60; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; white-space:nowrap}
   .toast.show{opacity:1; transform:translate(-50%, 0)}
+  /* ── 피클 초대 미니 푸터 ── */
+  .inv-foot{flex:none; margin-top:8px; padding-top:2px; text-align:center; font-size:10px; font-weight:700; line-height:1.45; color:#B49B8B}
+  .inv-foot a{display:inline-block; max-width:100%; color:#A8877A; text-decoration:none; padding:3px 9px; border-radius:999px; background:rgba(255,255,255,.6); box-shadow:0 2px 0 rgba(150,100,70,.10)}
+  .inv-foot a b{color:#D8694F; font-weight:800}
+  .inv-foot small{display:block; margin-top:3px; font-size:9px; font-weight:500; line-height:1.4; color:#C0A99A; letter-spacing:-.01em}
 </style>
 </head>
 <body>
@@ -196,6 +201,10 @@
   </div>
 
   <div class="hintbar" id="hintBar">← 드래그로 옮기고, 손을 떼면 스쿱이 떨어져요 →</div>
+  <footer class="inv-foot">
+    <a href="https://pickle.com/i/PVMM5PN68JF9" target="_blank" rel="noopener sponsored">이 게임, AI 비서 피클과 만들었어요 · 초대코드 <b>CPB7SD</b> →</a>
+    <small>＊ 이 링크는 피클 초대 링크이며, 링크로 가입하시면 저에게도 혜택이 지급될 수 있습니다.</small>
+  </footer>
 </div>
 
 <div id="toast" class="toast" role="status"></div>

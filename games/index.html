@@ -117,6 +117,34 @@
   .char .play-btn{background:linear-gradient(180deg,#C2ACFF,#8F70EA); box-shadow:0 4px 0 #7154C9}
   .slot .play-btn{background:linear-gradient(180deg,#93A8FF,#5C76EC); box-shadow:0 4px 0 #3F55C4}
 
+  /* ── 피클 초대 배너 ── */
+  .pk-invite{
+    position:relative; overflow:hidden; margin:16px auto 0; max-width:520px; color:#fff;
+    padding:13px 15px 12px; border-radius:24px;
+    background:linear-gradient(150deg,#EC8C70 0%,#D8694F 100%);
+    box-shadow:0 6px 0 rgba(150,80,55,.26), 0 12px 20px rgba(150,80,55,.22), inset 0 2px 0 rgba(255,210,190,.45);
+  }
+  .pk-invite::before{
+    content:""; position:absolute; left:-28px; top:-36px; width:112px; height:112px; border-radius:50%;
+    background:radial-gradient(circle at 40% 35%, rgba(255,255,255,.34), rgba(255,255,255,0) 68%);
+  }
+  .pk-top{position:relative; display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .pk-k{font-size:10px; font-weight:800; letter-spacing:.05em; opacity:.94}
+  .pk-code{
+    flex:none; font-size:10px; font-weight:700; letter-spacing:.02em; padding:4px 9px; border-radius:999px;
+    background:rgba(80,25,12,.24); box-shadow:inset 0 2px 4px rgba(60,15,5,.3), inset 0 -1px 1px rgba(255,255,255,.22);
+  }
+  .pk-code b{letter-spacing:.06em; font-weight:800}
+  .pk-t{position:relative; margin:7px 0 0; font-size:14.5px; font-weight:900; letter-spacing:-.02em; line-height:1.35; text-shadow:0 1px 0 rgba(120,45,25,.3); word-break:keep-all}
+  .pk-btn{
+    position:relative; margin-top:10px; display:flex; align-items:center; justify-content:center; gap:5px;
+    text-decoration:none; color:#B9553F; font-size:13.5px; font-weight:900; letter-spacing:-.01em;
+    padding:11px 10px; border-radius:16px; background:linear-gradient(170deg,#FFFCF5,#F7E9D4);
+    box-shadow:0 4px 0 #B9553F, 0 8px 13px rgba(110,45,28,.3), inset 0 2px 0 rgba(255,255,255,.85);
+  }
+  .pk-btn:active{transform:translateY(3px); box-shadow:0 1px 0 #B9553F}
+  .pk-note{position:relative; margin:8px 0 0; font-size:9.5px; line-height:1.45; opacity:.84; font-weight:500; word-break:keep-all}
+
   /* ── 하단 ── */
   .ad-slot{margin:16px auto 0; display:flex; justify-content:center; min-height:0}
   .ad-slot[hidden]{display:none !important}
@@ -193,6 +221,17 @@
   <!-- 홈 하단 애드핏 320×100 자리 (ID 입력 전에는 hidden 유지) -->
   <div id="ad-home" class="ad-slot" data-ad-slot="home" data-ad-unit="DAN-REPLACE-HOME" data-ad-width="320" data-ad-height="100" hidden></div>
   <div class="ad-placeholder" id="adHomeNote">광고 자리 · 홈 하단 320×100 (애드핏 ID 입력 시 자동 표시)</div>
+
+  <!-- 피클 초대 배너 (2027-01-01) -->
+  <section class="pk-invite" aria-label="피클 초대">
+    <div class="pk-top">
+      <span class="pk-k">PICKLE · AI 비서</span>
+      <span class="pk-code">초대코드 <b>CPB7SD</b></span>
+    </div>
+    <p class="pk-t">이 웹게임 5종, AI 비서 피클로 만들었어요</p>
+    <a class="pk-btn" href="https://pickle.com/i/PVMM5PN68JF9" target="_blank" rel="noopener sponsored">피클 무료로 시작하기 <span aria-hidden="true">→</span></a>
+    <p class="pk-note">＊ 이 링크는 피클 초대 링크이며, 링크로 가입하시면 저에게도 혜택이 지급될 수 있습니다.</p>
+  </section>
 
   <nav class="links" aria-label="안내">
     <a href="privacy.html">개인정보처리방침</a>
