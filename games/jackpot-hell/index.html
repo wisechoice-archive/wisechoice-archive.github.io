@@ -27,7 +27,7 @@
 <style>
 /* ============================================================================
  * JACKPOT HELL — 스타일 (다크 옵시디언 · 낡은 황동 · 핏빛 크림슨 · CRT 인광 그린)
- *  · 둥근 파스텔 박스 금지 — 각진 철판 · 볼트 · 레버 · 부적(符籍)
+ *  · 둥근 파스텔 박스 금지 — 각진 철판 · 볼트 · 레버 · 부적 배지
  * ========================================================================== */
 :root{
   --bg0:#07080A; --bg1:#0B0C0F; --bg2:#101216; --bg3:#14161C;
@@ -183,7 +183,7 @@ button:focus{outline:none;}
   box-shadow: inset 0 0 0 1px rgba(212,162,76,.18);
 }
 .slot.filled .sig{
-  font-size:17px; font-weight:900; line-height:1; color:var(--brass-hi);
+  font-size:17px; font-weight:900; line-height:1; color:var(--brass-hi); white-space:nowrap; letter-spacing:-.03em;
   text-shadow:0 0 8px rgba(212,162,76,.35);
 }
 .slot.filled .cname{font-size:8px; font-weight:800; color:var(--ash); letter-spacing:-.02em; margin-top:2px; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
@@ -446,12 +446,13 @@ button:focus{outline:none;}
 .offer:active{transform:translateY(1px);}
 .offer .offer-sig{
   flex:none; width:52px; height:100%; max-height:74px; min-height:44px; display:flex; align-items:center; justify-content:center;
-  font-size:26px; font-weight:900; color:var(--brass-hi); border:1px solid var(--brass-dk);
+  font-size:26px; font-weight:900; color:var(--brass-hi); border:1px solid var(--brass-dk); white-space:nowrap; letter-spacing:-.03em;
   background:
     repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 2px, transparent 2px 5px),
     linear-gradient(180deg,#262119,#15110c);
   text-shadow:0 0 10px rgba(212,162,76,.4);
 }
+.offer .offer-sig.two{font-size:19px; letter-spacing:-.05em;}
 .offer.tier2 .offer-sig{color:var(--grn); border-color:#2c7a4c; text-shadow:0 0 10px var(--grn-glow);}
 .offer.tier3 .offer-sig{color:#FF7A5C; border-color:var(--crim); text-shadow:0 0 12px rgba(255,90,60,.55);}
 .offer .offer-body{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;}
@@ -573,12 +574,15 @@ button:focus{outline:none;}
 .help-sym b{font-size:12px; color:var(--bone);}
 .help-charm{display:flex; flex-wrap:wrap; gap:4px;}
 .help-charm span{font-size:9px; font-weight:800; border:1px solid #2c323e; padding:2px 5px; color:var(--ash); background:#0c0e12;}
+.help-charm span b{font-size:10px; letter-spacing:-.03em;}
+.help-charm span.t3 b{color:#FFB09E;}
+.help-charm span.t2 b{color:var(--grn-hi);}
 .help-charm span.t3{color:#FF7A5C; border-color:var(--crim-dk);}
 .help-charm span.t2{color:var(--grn); border-color:#1e4a33;}
 
 /* ── 배너 · 플래시 · 토스트 ─────────────────────────────────────────────── */
 .banner{
-  position:absolute; left:50%; top:34%; z-index:70; transform:translate(-50%,-50%) scale(.8);
+  position:absolute; left:50%; top:34%; z-index:50; transform:translate(-50%,-50%) scale(.8);
   pointer-events:none; text-align:center; opacity:0; white-space:nowrap;
 }
 .banner b{
@@ -787,7 +791,7 @@ button:focus{outline:none;}
   <!-- ══ 타이틀 ══ -->
   <section id="title" class="ov title-ov">
     <div class="t-top">
-      <span class="t-tag">UNDERGROUND SLOT · 10 ROUNDS</span>
+      <span class="t-tag">지하 슬롯 머신 · 10라운드</span>
       <button id="btnMuteTitle" class="sq-btn" aria-label="음소거 토글">♪</button>
     </div>
     <div class="t-head">
@@ -822,7 +826,7 @@ button:focus{outline:none;}
   <!-- ══ 부적 상점 ══ -->
   <section id="shop" class="ov shop-ov" hidden>
     <div class="shop-head">
-      <div class="shop-kicker">ROUND <b id="shopRound">1</b> 청산 완료 — 부적 획득</div>
+      <div class="shop-kicker">ROUND <b id="shopRound">1</b> 청산 완료 — 부적 고르기</div>
       <div class="shop-title"><h2>부적을 골라라</h2><span id="shopHint">3장 중 1장 · 빈 칸에 장착</span></div>
       <div class="shop-debt">
         <span>상환 <b id="shopPaid">0</b> / 빚 <b id="shopDebt">0</b></span>
@@ -840,14 +844,14 @@ button:focus{outline:none;}
   <!-- ══ 재협상 (패배 직전 보상형) ══ -->
   <section id="rene" class="ov rene-ov" hidden>
     <div class="rene-card bolted">
-      <div class="rene-stamp">미 상 환</div>
+      <div class="rene-stamp">미상환</div>
       <h2>빚을 갚지 못했다</h2>
       <p>마지막 스핀을 다 썼다.<br>바닥이 열리기 전에 <b>재협상</b>할 기회는 단 한 번.</p>
       <div class="rene-acts">
         <button id="btnReneAd" class="rene-ad"><span class="ad-tag" style="font-size:7.5px;font-weight:900;color:#12140f;background:#221a08;padding:1px 4px;">AD</span><b>재협상</b><small>+1 스핀</small></button>
         <button id="btnReneGive" class="rene-give"><b>포기</b><small>바닥으로 낙하</small></button>
       </div>
-      <p class="rene-note">광고는 선택형 · 두 버튼은 같은 크기 · 런당 1회</p>
+      <p class="rene-note">광고 시청은 선택 · 재협상은 한 판에 한 번</p>
     </div>
   </section>
 
@@ -868,7 +872,7 @@ button:focus{outline:none;}
   <!-- ══ 보상형 광고 체험 모달 ══ -->
   <div id="adModal" class="ov ad-ov" hidden>
     <div class="ad-card bolted">
-      <div class="ad-kicker">보상형 광고 자리 <span>체험 모드</span></div>
+      <div class="ad-kicker">보상형 광고 <span>체험 화면</span></div>
       <div class="ad-body">
         <div class="ad-reel" id="adReel">AD</div>
         <div class="ad-text"><b id="adTitle">광고 시청 중…</b><span id="adDesc">3초 후 보상이 지급됩니다</span></div>
@@ -878,7 +882,7 @@ button:focus{outline:none;}
         <button id="adCancel" class="ghost-btn">취소</button>
         <button id="adOk" class="next-btn" disabled>보상 받기</button>
       </div>
-      <div class="ad-note">프로토타입 체험 광고 · 정식 연동 시 GameAds.showRewarded()로 자동 대체됩니다</div>
+      <div class="ad-note">체험용 광고 화면입니다 · 실제 광고가 연결되면 자동으로 바뀝니다</div>
     </div>
   </div>
 
@@ -1021,37 +1025,37 @@ var JH = (function () {
 
   const CHARMS = {
     /* ── 동전 계열 ── */
-    brass_heart: { name: '황동 심장', sig: '金', tier: 1, tag: 'coin', desc: '동전 라인마다 +16 칩',
+    brass_heart: { name: '황동 심장', sig: '동전', tier: 1, tag: 'coin', desc: '동전 라인마다 +16 칩',
       onLine(ctx, ev) { if (ev.sym === 'coin') _chips(ctx, 16); } },
-    coin_greed: { name: '동전 탐욕', sig: '欲', tier: 1, tag: 'coin', desc: '동전 라인마다 +2 배수',
+    coin_greed: { name: '동전 탐욕', sig: '욕심', tier: 1, tag: 'coin', desc: '동전 라인마다 +2 배수',
       onLine(ctx, ev) { if (ev.sym === 'coin') _mult(ctx, 2); } },
 
     /* ── 황동 종 계열 ── */
-    bell_chime: { name: '종소리', sig: '鐘', tier: 1, tag: 'bell', desc: '황동 종 라인마다 +30 칩',
+    bell_chime: { name: '종소리', sig: '종', tier: 1, tag: 'bell', desc: '황동 종 라인마다 +30 칩',
       onLine(ctx, ev) { if (ev.sym === 'bell') _chips(ctx, 30); } },
-    bell_toll: { name: '만종', sig: '晩', tier: 2, tag: 'bell', desc: '황동 종 라인마다 +3 배수',
+    bell_toll: { name: '만종', sig: '울림', tier: 2, tag: 'bell', desc: '황동 종 라인마다 +3 배수',
       onLine(ctx, ev) { if (ev.sym === 'bell') _mult(ctx, 3); } },
-    bell_king: { name: '종의 왕', sig: '王', tier: 2, tag: 'bell', desc: '황동 종 라인마다 +40 칩, +1 배수',
+    bell_king: { name: '종의 왕', sig: '왕관', tier: 2, tag: 'bell', desc: '황동 종 라인마다 +40 칩, +1 배수',
       onLine(ctx, ev) { if (ev.sym === 'bell') { _chips(ctx, 40); _mult(ctx, 1); } } },
-    evening_bell: { name: '저녁 종', sig: '夕', tier: 2, tag: 'bell', desc: '종·동전 라인이 합쳐 2개 이상이면 ×3.5 배수',
+    evening_bell: { name: '저녁 종', sig: '노을', tier: 2, tag: 'bell', desc: '종·동전 라인이 합쳐 2개 이상이면 ×3.5 배수',
       onEnd(ctx) { if ((ctx.symLines.bell + ctx.symLines.coin) >= 2) _xmult(ctx, 3.5); } },
 
     /* ── 체리 계열 ── */
-    cherry_bomb: { name: '체리 폭탄', sig: '爆', tier: 2, tag: 'cherry', desc: '체리 라인마다 +35 칩, +1 배수',
+    cherry_bomb: { name: '체리 폭탄', sig: '폭탄', tier: 2, tag: 'cherry', desc: '체리 라인마다 +35 칩, +1 배수',
       onLine(ctx, ev) { if (ev.sym === 'cherry') { _chips(ctx, 35); _mult(ctx, 1); } } },
-    cherry_chain: { name: '체리 연쇄', sig: '連', tier: 2, tag: 'cherry', desc: '체리 라인 발동 시 보드의 체리 1개당 +15 칩',
+    cherry_chain: { name: '체리 연쇄', sig: '연결', tier: 2, tag: 'cherry', desc: '체리 라인 발동 시 보드의 체리 1개당 +15 칩',
       onLine(ctx, ev) { if (ev.sym === 'cherry') _chips(ctx, 15 * ctx.symCount.cherry); } },
-    cherry_gold: { name: '황금 체리', sig: '櫻', tier: 3, tag: 'cherry', desc: '체리 라인마다 +40 칩, ×1.5 배수',
+    cherry_gold: { name: '황금 체리', sig: '체리', tier: 3, tag: 'cherry', desc: '체리 라인마다 +40 칩, ×1.5 배수',
       onLine(ctx, ev) { if (ev.sym === 'cherry') { _chips(ctx, 40); _xmult(ctx, 1.5); } } },
 
     /* ── 다이아 계열 ── */
-    gem_cut: { name: '보석 세공', sig: '寶', tier: 1, tag: 'diamond', desc: '다이아 라인마다 +60 칩',
+    gem_cut: { name: '보석 세공', sig: '보석', tier: 1, tag: 'diamond', desc: '다이아 라인마다 +60 칩',
       onLine(ctx, ev) { if (ev.sym === 'diamond') _chips(ctx, 60); } },
-    gem_mult: { name: '다이아 배수', sig: '倍', tier: 3, tag: 'diamond', desc: '다이아 라인마다 +40 칩, ×2 배수',
+    gem_mult: { name: '다이아 배수', sig: '×2', tier: 3, tag: 'diamond', desc: '다이아 라인마다 +40 칩, ×2 배수',
       onLine(ctx, ev) { if (ev.sym === 'diamond') { _chips(ctx, 40); _xmult(ctx, 2); } } },
-    gem_fang: { name: '보석 송곳니', sig: '牙', tier: 2, tag: 'diamond', desc: '다이아 라인마다 +20 칩, +2.5 배수',
+    gem_fang: { name: '보석 송곳니', sig: '엄니', tier: 2, tag: 'diamond', desc: '다이아 라인마다 +20 칩, +2.5 배수',
       onLine(ctx, ev) { if (ev.sym === 'diamond') { _chips(ctx, 20); _mult(ctx, 2.5); } } },
-    heist: { name: '대금고 털이', sig: '掠', tier: 3, tag: 'diamond', desc: '다이아 또는 7 라인이 나오면 ×3 배수 (둘 다면 ×5)',
+    heist: { name: '금고 털이', sig: '약탈', tier: 3, tag: 'diamond', desc: '다이아 또는 7 라인이 나오면 ×3 배수 (둘 다면 ×5)',
       onEnd(ctx) {
         const a = ctx.hasLine.diamond, b = ctx.hasLine.seven;
         if (a && b) _xmult(ctx, 5);
@@ -1059,11 +1063,11 @@ var JH = (function () {
       } },
 
     /* ── 7 계열 ── */
-    seven_x: { name: '칠흑의 7', sig: '七', tier: 3, tag: 'seven', desc: '7 라인마다 ×3 배수',
+    seven_x: { name: '칠흑의 7', sig: '7', tier: 3, tag: 'seven', desc: '7 라인마다 ×3 배수',
       onLine(ctx, ev) { if (ev.sym === 'seven') _xmult(ctx, 3); } },
-    seven_bell: { name: '잭팟 벨', sig: '響', tier: 2, tag: 'seven', desc: '7 라인마다 +150 칩',
+    seven_bell: { name: '잭팟 벨', sig: '벨', tier: 2, tag: 'seven', desc: '7 라인마다 +150 칩',
       onLine(ctx, ev) { if (ev.sym === 'seven') _chips(ctx, 150); } },
-    retrigger_seven: { name: '업보 순환', sig: '廻', tier: 3, tag: 'seven', desc: '7 또는 다이아 라인이 나오면 다른 모든 라인 1회 재발동',
+    retrigger_seven: { name: '업보 순환', sig: '반복', tier: 3, tag: 'seven', desc: '7 또는 다이아 라인이 나오면 다른 모든 라인 1회 재발동',
       onLine(ctx, ev) {
         if ((ev.sym === 'seven' || ev.sym === 'diamond') && !ev.retrig && !ctx.retriggered) {
           ctx.retriggered = true;
@@ -1072,69 +1076,69 @@ var JH = (function () {
       } },
 
     /* ── 해골·저주 계열 ── */
-    skull_worship: { name: '해골 숭배', sig: '骸', tier: 2, tag: 'skull', desc: '해골 1개당 +0.75 배수 · 해골 라인 ×4 배수 · 저주 무효',
+    skull_worship: { name: '해골 숭배', sig: '해골', tier: 2, tag: 'skull', desc: '해골 1개당 +0.75 배수 · 해골 라인 ×4 배수 · 저주 무효',
       onStart(ctx) { if (ctx.symCount.skull) _mult(ctx, 0.75 * ctx.symCount.skull); },
       onLine(ctx, ev) { if (ev.sym === 'skull') { ctx.curseNegated = true; _xmult(ctx, 4); } } },
-    curse_break: { name: '저주 해제', sig: '解', tier: 1, tag: 'skull', desc: '해골 저주 무효 · 해골 1개당 +6 칩 · 해골 라인 +1 배수',
+    curse_break: { name: '저주 해제', sig: '정화', tier: 1, tag: 'skull', desc: '해골 저주 무효 · 해골 1개당 +6 칩 · 해골 라인 +1 배수',
       onLine(ctx, ev) { if (ev.sym === 'skull') { ctx.curseNegated = true; _mult(ctx, 1); } },
       onEnd(ctx) { if (ctx.symCount.skull) _chips(ctx, 6 * ctx.symCount.skull); } },
-    gravedigger: { name: '묘지기', sig: '墓', tier: 1, tag: 'skull', desc: '보드의 해골 1개당 +12 칩',
+    gravedigger: { name: '묘지기', sig: '삽', tier: 1, tag: 'skull', desc: '보드의 해골 1개당 +12 칩',
       onEnd(ctx) { if (ctx.symCount.skull) _chips(ctx, 12 * ctx.symCount.skull); } },
-    guillotine: { name: '단두대', sig: '斬', tier: 2, tag: 'skull', desc: '보드의 해골 1개당 +1.5 배수 · 해골 라인마다 +2 배수',
+    guillotine: { name: '단두대', sig: '칼', tier: 2, tag: 'skull', desc: '보드의 해골 1개당 +1.5 배수 · 해골 라인마다 +2 배수',
       onStart(ctx) { if (ctx.symCount.skull) _mult(ctx, 1.5 * ctx.symCount.skull); },
       onLine(ctx, ev) { if (ev.sym === 'skull') _mult(ctx, 2); } },
 
     /* ── 대각선·라인 형태 ── */
-    diag_x: { name: '대각선 지배', sig: '斜', tier: 2, tag: 'diag', desc: '대각선 라인마다 ×2 배수',
+    diag_x: { name: '대각선 지배', sig: '대각', tier: 2, tag: 'diag', desc: '대각선 라인마다 ×2 배수',
       onLine(ctx, ev) { if (ev.isDiag) _xmult(ctx, 2); } },
-    diag_add: { name: '대각선 균열', sig: '裂', tier: 1, tag: 'diag', desc: '대각선 라인마다 +25 칩',
+    diag_add: { name: '대각선 균열', sig: '균열', tier: 1, tag: 'diag', desc: '대각선 라인마다 +25 칩',
       onLine(ctx, ev) { if (ev.isDiag) _chips(ctx, 25); } },
-    row_add: { name: '수평 절단', sig: '橫', tier: 1, tag: 'line', desc: '가로 라인마다 +18 칩',
+    row_add: { name: '수평 절단', sig: '절단', tier: 1, tag: 'line', desc: '가로 라인마다 +18 칩',
       onLine(ctx, ev) { if (ev.type === 'row') _chips(ctx, 18); } },
-    col_mult: { name: '수직 압박', sig: '縱', tier: 1, tag: 'line', desc: '세로 라인마다 +1.5 배수',
+    col_mult: { name: '수직 압박', sig: '압박', tier: 1, tag: 'line', desc: '세로 라인마다 +1.5 배수',
       onLine(ctx, ev) { if (ev.type === 'col') _mult(ctx, 1.5); } },
 
     /* ── 콤보·연출 계열 ── */
-    first_blood: { name: '첫 피', sig: '血', tier: 2, tag: 'combo', desc: '스핀의 첫 라인 발동 시 ×3.5 배수',
+    first_blood: { name: '첫 피', sig: '첫타', tier: 2, tag: 'combo', desc: '스핀의 첫 라인 발동 시 ×3.5 배수',
       onLine(ctx, ev) { if (ev.first) _xmult(ctx, 3.5); } },
-    combo_frenzy: { name: '콤보 광기', sig: '狂', tier: 2, tag: 'combo', desc: '3번째 라인 발동부터 라인마다 +1.5 배수',
+    combo_frenzy: { name: '콤보 광기', sig: '광기', tier: 2, tag: 'combo', desc: '3번째 라인 발동부터 라인마다 +1.5 배수',
       onLine(ctx) { if (ctx.actCount >= 2) _mult(ctx, 1.5); } },
-    full_line: { name: '풀라인 잭팟', sig: '滿', tier: 3, tag: 'combo', desc: '한 스핀에 4라인 이상이면 ×5 배수',
+    full_line: { name: '풀라인 잭팟', sig: '잭팟', tier: 3, tag: 'combo', desc: '한 스핀에 4라인 이상이면 ×5 배수',
       onEnd(ctx) { if (ctx.lineCount >= 4) _xmult(ctx, 5); } },
-    twin_x: { name: '쌍둥이', sig: '雙', tier: 2, tag: 'combo', desc: '한 스핀에 2라인 이상이면 ×1.75 배수',
+    twin_x: { name: '쌍둥이', sig: '한쌍', tier: 2, tag: 'combo', desc: '한 스핀에 2라인 이상이면 ×1.75 배수',
       onEnd(ctx) { if (ctx.lineCount >= 2) _xmult(ctx, 1.75); } },
-    iron_skin: { name: '금속 피부', sig: '鐵', tier: 1, tag: 'combo', desc: '한 스핀에 3라인 이상이면 ×2 배수',
+    iron_skin: { name: '금속 피부', sig: '강철', tier: 1, tag: 'combo', desc: '한 스핀에 3라인 이상이면 ×2 배수',
       onEnd(ctx) { if (ctx.lineCount >= 3) _xmult(ctx, 2); } },
 
     /* ── 이자·복리 계열 ── */
-    interest: { name: '고리대금', sig: '利', tier: 1, tag: 'interest', desc: '스핀 시작 시 남은 스핀 1회당 +15 칩',
+    interest: { name: '고리대금', sig: '이자', tier: 1, tag: 'interest', desc: '스핀 시작 시 남은 스핀 1회당 +15 칩',
       onStart(ctx) { if (ctx.opts.spinsLeft > 0) _chips(ctx, 15 * ctx.opts.spinsLeft); } },
-    gold_interest: { name: '황금 이자', sig: '息', tier: 2, tag: 'interest', desc: '조기 상환 황금 이자 +50%',
+    gold_interest: { name: '황금 이자', sig: '금리', tier: 2, tag: 'interest', desc: '조기 상환 황금 이자 +50%',
       /* 라운드 정산에서 처리 (getInterestMult) */ },
-    compound: { name: '복리', sig: '複', tier: 2, tag: 'interest', desc: '스핀 시작 시 이번 라운드 누적 상환액의 8%를 칩으로',
+    compound: { name: '복리', sig: '누적', tier: 2, tag: 'interest', desc: '스핀 시작 시 이번 라운드 누적 상환액의 8%만큼 칩 획득',
       onStart(ctx) {
         const b = Math.floor((ctx.opts.roundEarned || 0) * 0.08);
         if (b > 0) _chips(ctx, b);
       } },
 
     /* ── 전역 계열 ── */
-    gambler: { name: '도박꾼의 피', sig: '賭', tier: 1, tag: 'global', desc: '스핀 시작 시 +1 배수',
+    gambler: { name: '도박꾼의 피', sig: '도박', tier: 1, tag: 'global', desc: '스핀 시작 시 +1 배수',
       onStart(ctx) { _mult(ctx, 1); } },
-    copycat: { name: '복사 부적', sig: '影', tier: 3, tag: 'global', desc: '바로 앞 부적의 효과를 한 번 더 발동',
+    copycat: { name: '복사 부적', sig: '복제', tier: 3, tag: 'global', desc: '바로 앞 부적의 효과를 한 번 더 발동',
       /* firePhase에서 특수 처리 */ },
-    vault: { name: '밀실 금고', sig: '庫', tier: 1, tag: 'global', desc: '스핀 종료 시 +20 칩',
+    vault: { name: '밀실 금고', sig: '금고', tier: 1, tag: 'global', desc: '스핀 종료 시 +20 칩',
       onEnd(ctx) { _chips(ctx, 20); } },
-    ash_pact: { name: '잿빛 계약', sig: '契', tier: 3, tag: 'global', desc: '모든 ×배수 효과 +25% 강화 (×1.5 → ×1.875)',
+    ash_pact: { name: '잿빛 계약', sig: '계약', tier: 3, tag: 'global', desc: '모든 ×배수 효과 +25% 강화 (×1.5 → ×1.875)',
       /* ctx.xBoost로 처리 */ },
-    flame: { name: '불꽃', sig: '火', tier: 2, tag: 'global', desc: '모든 라인 발동 시 +0.75 배수',
+    flame: { name: '불꽃', sig: '불길', tier: 2, tag: 'global', desc: '모든 라인 발동 시 +0.75 배수',
       onLine(ctx) { _mult(ctx, 0.75); } },
-    brass_fist: { name: '황동 주먹', sig: '拳', tier: 2, tag: 'global', desc: '스핀의 첫 라인 발동 시 +35 칩',
+    brass_fist: { name: '황동 주먹', sig: '주먹', tier: 2, tag: 'global', desc: '스핀의 첫 라인 발동 시 +35 칩',
       onLine(ctx, ev) { if (ev.first) _chips(ctx, 35); } },
-    chains: { name: '쇠사슬', sig: '鎖', tier: 1, tag: 'global', desc: '모든 라인 발동 시 +7 칩',
+    chains: { name: '쇠사슬', sig: '사슬', tier: 1, tag: 'global', desc: '모든 라인 발동 시 +7 칩',
       onLine(ctx) { _chips(ctx, 7); } },
 
     /* ── 상점 계열 ── */
-    patron: { name: '대부의 은혜', sig: '恩', tier: 2, tag: 'shop', desc: '부적 상점 선택지 +1장 (4택)',
+    patron: { name: '대부의 은혜', sig: '후원', tier: 2, tag: 'shop', desc: '부적 상점 선택지 +1장 (3장 → 4장)',
       /* 상점에서 처리 */ }
   };
 
@@ -1912,7 +1916,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = JH;
         await sleep(260);
       } else if (st.t === 'retrig') {
         clearHighlights();
-        fxPop('업보 순환 — 전률 재발동!', 'big', 50, 46);
+        fxPop('업보 순환 — 다른 라인 재발동!', 'big', 50, 46);
         SFX.retrig();
         await sleep(320);
       } else if (st.t === 'final') {
@@ -2038,7 +2042,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = JH;
       if (pendingIdx === idx) cls.push('pending');
       if (pickedIdx >= 0 && pickedIdx !== idx) cls.push('dimmed');
       html += '<button class="' + cls.join(' ') + '" data-idx="' + idx + '">'
-        + '<span class="offer-sig">' + c.sig + '</span>'
+        + '<span class="offer-sig' + (c.sig.length > 1 ? ' two' : '') + '">' + c.sig + '</span>'
         + '<span class="offer-body">'
         + '<span class="offer-top"><b class="offer-name">' + c.name + '</b><span class="pips-t">' + pips + '</span></span>'
         + '<span class="offer-desc">' + c.desc + '</span>'
@@ -2289,7 +2293,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = JH;
     const cy = 754, chh = 136, cw = 116, cgap = 12;
     if (!run.charms.length) {
       c.textAlign = 'center'; c.fillStyle = '#5C626B'; c.font = '800 20px ' + F;
-      c.fillText('빈 주머니 — 부적 없이 맞았다', W / 2, cy + 74);
+      c.fillText('빈 주머니 — 부적 없이 끝났다', W / 2, cy + 74);
     } else {
       const n = run.charms.length;
       let cx = (W - (n * cw + (n - 1) * cgap)) / 2;
@@ -2300,7 +2304,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = JH;
         c.strokeStyle = col; c.lineWidth = 2.5; c.strokeRect(cx, cy, cw, chh);
         c.fillStyle = 'rgba(255,255,255,.05)'; c.fillRect(cx + 4, cy + 4, cw - 8, 26);
         c.textAlign = 'center';
-        c.fillStyle = col; c.font = '900 50px ' + F;
+        c.fillStyle = col; c.font = '900 ' + (cd.sig.length > 1 ? 36 : 50) + 'px ' + F;
         c.fillText(cd.sig, cx + cw / 2, cy + 76);
         c.fillStyle = '#C9C3B6'; c.font = '800 15px ' + F;
         c.fillText(cd.name, cx + cw / 2, cy + 112);
@@ -2420,22 +2424,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = JH;
     }).join('');
     const charmRows = J.CHARM_IDS.map((id) => {
       const c = J.CHARMS[id];
-      return '<span class="t' + c.tier + '">' + c.sig + ' ' + c.name + ' — ' + c.desc + '</span>';
+      return '<span class="t' + c.tier + '"><b>' + c.sig + '</b> ' + c.name + ' — ' + c.desc + '</span>';
     }).join('');
     el.helpBody.innerHTML = ''
       + '<h2>잭팟 헬 — 규칙</h2>'
       + '<p><b>스핀해서 이번 달 빚을 갚아라. 못 갚으면 바닥이 열린다.</b><br>10라운드 · 라운드마다 스핀 3회 · 부적 5칸.</p>'
-      + '<h3>한 줄 룰</h3>'
-      + '<ul><li>3×3 릴의 <b>가로 3 · 세로 3 · 대각 2 = 8줄</b>에서 심볼이 <b>3개 같은 줄은 3매치</b>, <b>붙은 2개는 페어</b>.</li>'
-      + '<li>점수 = <b>CHIPS × MULT × 저주 × 판돈 × 황금</b>. 라인이 2번째부터 발동할 때마다 <b>콤보 +1 배수</b>.</li>'
-      + '<li>3매치 <b>해골</b>은 저주(×0.5) — 해골 부적으로 뒤집어라.</li>'
-      + '<li>라운드 빚을 채우면 청산. 스핀을 남기고 갚으면 남은 스핀마다 <b>황금 이자</b>가 다음 라운드 <b>선납</b>된다.</li>'
+      + '<h3>핵심 규칙</h3>'
+      + '<ul><li>3×3 릴에서 <b>가로 3 · 세로 3 · 대각 2, 총 8줄</b>을 봅니다. 한 줄에 같은 심볼이 <b>3개면 3매치</b>, <b>붙어 있는 2개는 페어</b>.</li>'
+      + '<li>점수 = <b>CHIPS × MULT × 저주 × 판돈 × 황금</b>. 라인이 두 번째부터 터질 때마다 <b>콤보 +1 배수</b>.</li>'
+      + '<li>3매치 <b>해골</b>은 저주(×0.5) — 해골 부적으로 막거나 오히려 이득으로 바꿔라.</li>'
+      + '<li>라운드 빚을 채우면 청산. 스핀을 남기고 갚으면 남은 스핀만큼 <b>황금 이자</b>가 다음 라운드에 <b>선납</b>된다.</li>'
       + '<li>라운드 6부터 <b>고액 테이블(판돈 ×2 · ×2.5 · ×3.5 · ×5 · ×7.5)</b>.</li></ul>'
       + '<h3>심볼 (3매치 / 페어)</h3><div class="help-sym">' + symRows + '</div>'
-      + '<h3>보상형 광고 자리 (모두 선택형 · 강제 아님)</h3>'
-      + '<ul><li>상점 무료 리롤</li><li>패배 직전 <b>재협상: +1 스핀</b> (런당 1회)</li><li>라운드당 1회 <b>올인: ×2 황금 스핀</b> (꽝이면 즉시 낙하)</li></ul>'
-      + '<h3>부적 40종 (보유 5칸 · 상점 3택1)</h3><div class="help-charm">' + charmRows + '</div>'
-      + '<p style="margin-top:6px;color:#5C626B;">가상 코인 · 실제 결제·환전 없음. 프로토타입 v1.</p>';
+      + '<h3>보상형 광고 (모두 선택 · 강제 아님)</h3>'
+      + '<ul><li>상점 무료 리롤</li><li>패배 직전 <b>재협상: +1 스핀</b> (한 판에 1회)</li><li>라운드당 1회 <b>올인: ×2 황금 스핀</b> (꽝이면 즉시 낙하)</li></ul>'
+      + '<h3>부적 40종 (보유 5칸 · 상점 3장 중 1장)</h3><div class="help-charm">' + charmRows + '</div>'
+      + '<p style="margin-top:6px;color:#5C626B;">가상 코인 · 실제 결제·환전 없음. 체험판 v1.</p>';
     el.help.hidden = false;
   }
 
