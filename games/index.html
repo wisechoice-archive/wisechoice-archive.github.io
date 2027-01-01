@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAFAFA">
-<title>몽글 놀이터 · 달콤한 미니게임 5종</title>
-<meta name="description" content="도넛 꾸미기, 아이스크림 쌓기, 키캡 꾸미기, 클레이 캐릭터 꾸미기, 슬롯 디펜스 — 손가락 하나로 즐기는 무료 미니게임 5종">
+<title>몽글 놀이터 · 무료 미니게임 6종</title>
+<meta name="description" content="도넛 꾸미기, 아이스크림 쌓기, 키캡 꾸미기, 클레이 캐릭터 꾸미기, 슬롯 디펜스, 다크 슬롯 로그라이트 잭팟 헬 — 손가락 하나로 즐기는 무료 미니게임 6종">
 <link rel="canonical" href="https://wisechoice-archive.github.io/games/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="몽글 놀이터">
 <meta property="og:url" content="https://wisechoice-archive.github.io/games/">
-<meta property="og:title" content="몽글 놀이터 — 무료 미니게임 5종">
-<meta property="og:description" content="도넛·키캡·아이스크림·친구 옷장부터 슬롯 디펜스까지, 설치·가입 없이 즐기는 무료 미니게임 5종!">
+<meta property="og:title" content="몽글 놀이터 — 무료 미니게임 6종">
+<meta property="og:description" content="도넛·키캡·아이스크림·친구 옷장·슬롯 디펜스부터 다크 슬롯 로그라이트 잭팟 헬까지, 설치·가입 없이 즐기는 무료 미니게임 6종!">
 <meta property="og:image" content="https://wisechoice-archive.github.io/games/og/og-hub.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="몽글 놀이터 — 무료 미니게임 5종 (도넛·아이스크림·키캡·친구 옷장·슬롯 디펜스)">
+<meta property="og:image:alt" content="몽글 놀이터 — 무료 미니게임 6종 (도넛·아이스크림·키캡·친구 옷장·슬롯 디펜스·잭팟 헬)">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="몽글 놀이터 — 무료 미니게임 5종">
-<meta name="twitter:description" content="도넛·키캡·아이스크림·친구 옷장부터 슬롯 디펜스까지, 설치·가입 없이 즐기는 무료 미니게임 5종!">
+<meta name="twitter:title" content="몽글 놀이터 — 무료 미니게임 6종">
+<meta name="twitter:description" content="도넛·키캡·아이스크림·친구 옷장·슬롯 디펜스부터 다크 슬롯 로그라이트 잭팟 헬까지, 설치·가입 없이 즐기는 무료 미니게임 6종!">
 <meta name="twitter:image" content="https://wisechoice-archive.github.io/games/og/og-hub.png">
-<meta name="twitter:image:alt" content="몽글 놀이터 — 무료 미니게임 5종 (도넛·아이스크림·키캡·친구 옷장·슬롯 디펜스)">
+<meta name="twitter:image:alt" content="몽글 놀이터 — 무료 미니게임 6종 (도넛·아이스크림·키캡·친구 옷장·슬롯 디펜스·잭팟 헬)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23111315'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23fff' stroke-width='9'/%3E%3Ccircle cx='23' cy='20' r='3' fill='%23A9BD8F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -109,6 +109,25 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .card.wide .desc{font-size:12.5px}
 .card.wide .body{padding-top:14px}
 
+/* ---------- spotlight: 잭팟 헬 (NEW · dark slot roguelite) ---------- */
+.spot{grid-column:1 / -1;position:relative;display:flex;flex-direction:column;min-width:0;background:linear-gradient(158deg,#1b1f26 0%,#14171A 48%,#1c1311 100%);color:#E8E1D2;border:1px solid rgba(212,162,76,.44);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 16px 34px rgba(7,8,10,.22);transition:transform .14s ease,border-color .14s ease}
+.spot:active{transform:scale(.985)}
+.spot-art{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#0b0d11}
+.spot-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.spot-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,10,0) 58%,rgba(7,8,10,.5) 100%);pointer-events:none}
+.spot-badge{position:absolute;left:12px;top:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:rgba(20,23,26,.86);border:1px solid rgba(255,94,77,.62);color:#FFE3DA;font-size:11px;font-weight:700;letter-spacing:.01em;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.spot-badge i{width:6px;height:6px;border-radius:50%;background:#FF5E4D;box-shadow:0 0 0 3px rgba(255,94,77,.24);flex:none}
+.spot-body{display:flex;flex-direction:column;padding:16px 18px 16px;min-width:0}
+.spot-kicker{font-size:10.5px;font-weight:700;letter-spacing:.2em;color:#D4A24C}
+.spot h2{margin-top:4px;font-size:25px;font-weight:700;letter-spacing:-.04em;line-height:1.2;color:#FFF4DE}
+.spot-desc{margin-top:7px;font-size:13px;line-height:1.55;color:#BCC2CB;letter-spacing:-.015em;word-break:keep-all}
+.spot-meta{margin-top:9px;font-size:11px;font-weight:600;line-height:1.5;color:#7E8792;letter-spacing:-.01em}
+.spot-meta b{color:#E9C27A;font-weight:700}
+.spot-foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid rgba(212,162,76,.24)}
+.spot-play{font-size:14px;font-weight:700;letter-spacing:-.02em;color:#F1C66D}
+.spot-ar{width:30px;height:30px;border-radius:50%;background:#D4A24C;color:#1b1204;display:grid;place-items:center;transition:background .16s ease}
+.spot-ar svg{width:15px;height:15px}
+
 /* ---------- pickle invite (deep forest accent) ---------- */
 .invite{margin-top:26px;background:linear-gradient(158deg,#1A2025 0%,#14171A 46%,#11211C 100%);color:#fff;border-radius:var(--r-xl);border:1px solid rgba(255,255,255,.08);padding:22px 22px 20px;position:relative;overflow:hidden}
 .invite::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.26) 20%,rgba(255,255,255,.26) 80%,rgba(255,255,255,0));pointer-events:none}
@@ -149,6 +168,9 @@ footer{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);text-al
 @media (hover:hover){
   .card:hover{border-color:#D5DAE0;transform:translateY(-2px);box-shadow:0 10px 24px rgba(17,19,21,.06)}
   .card:hover .thumb img{transform:scale(1.03)}
+  .spot:hover{border-color:rgba(241,198,109,.72);box-shadow:0 18px 38px rgba(7,8,10,.3)}
+  .spot:hover .spot-art img{transform:scale(1.03)}
+  .spot:hover .spot-ar{background:#F1C66D}
   .card:hover .ar{background:var(--ink);border-color:var(--ink);color:#fff}
   .inv-cta:hover{background:#F1F3F5}
   .inv-cta:hover svg{transform:translateX(2px)}
@@ -189,6 +211,17 @@ footer{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);text-al
   .card.wide .desc{font-size:14px;flex:none}
   .card.wide .meta{margin-top:18px}
   .card.wide .foot{margin-top:22px}
+  .spot{flex-direction:row;align-items:stretch;border-radius:26px}
+  .spot-art{flex:0 0 46%;aspect-ratio:auto;min-height:320px}
+  .spot-body{flex:1;padding:34px 36px 30px;justify-content:center}
+  .spot-badge{left:16px;top:16px;height:30px;font-size:12px;padding:0 13px}
+  .spot-kicker{font-size:12px}
+  .spot h2{font-size:36px;margin-top:6px}
+  .spot-desc{font-size:15px;margin-top:10px;max-width:460px}
+  .spot-meta{font-size:12.5px;margin-top:12px}
+  .spot-foot{margin-top:24px;padding-top:16px;max-width:460px}
+  .spot-play{font-size:15px}
+  .spot-ar{width:34px;height:34px}
   .invite{margin-top:44px;padding:44px 44px 36px;border-radius:26px}
   .invite h2{font-size:28px;margin-top:22px;max-width:560px}
   .inv-cta{margin-top:28px;height:56px;font-size:16px;width:280px}
@@ -215,7 +248,7 @@ footer{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);text-al
     <div class="hero-copy">
       <span class="eyebrow">MONGLE PLAYGROUND</span>
       <h1>몽글 놀이터</h1>
-      <p>손가락 하나로 즐기는 달콤한 미니게임 5종</p>
+      <p>손가락 하나로 즐기는 무료 미니게임 6종</p>
     </div>
     <div class="played" aria-live="polite">
       <span>내가 놀아본 횟수</span>
@@ -224,6 +257,21 @@ footer{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);text-al
   </section>
 
   <main class="grid">
+
+    <!-- NEW 스포트라이트 · 잭팟 헬 (2027-01-01) -->
+    <a class="spot" href="jackpot-hell/" aria-label="잭팟 헬 — 다크 슬롯 로그라이트 놀러 가기">
+      <span class="spot-art">
+        <img src="thumbs/jackpot-hell.jpg" width="640" height="480" alt="잭팟 헬 실플레이 화면 — 황동·크림슨 JACKPOT HELL 타이틀과 3×3 슬롯머신" decoding="async">
+        <span class="spot-badge"><i></i>NEW · 다크 슬롯 로그라이트</span>
+      </span>
+      <span class="spot-body">
+        <span class="spot-kicker">JACKPOT HELL</span>
+        <h2>잭팟 헬</h2>
+        <p class="spot-desc">3×3 슬롯으로 이번 달 빚을 갚아라. 못 갚으면 바닥이 열린다 — 부적 40종으로 10라운드를 돌파하는 다크 슬롯 로그라이트</p>
+        <span class="spot-meta"><span id="metaJh">아직 안 해봤어요</span> · 가상 코인 · 결제 없음</span>
+        <span class="spot-foot"><span class="spot-play">지하로 내려가기</span><span class="spot-ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></span>
+      </span>
+    </a>
 
     <a class="card" href="donut/" aria-label="몽글 도넛 공방 놀러 가기">
       <span class="thumb"><img src="thumbs/donut.jpg" width="640" height="480" alt="핑크 글레이즈와 토핑을 올린 몽글 도넛 공방 실플레이 화면" decoding="async"></span>
@@ -298,7 +346,7 @@ footer{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);text-al
         </button>
       </span>
     </div>
-    <h2>이 웹게임 5종,<br>AI 비서 <em>피클</em>과 함께 만들었어요</h2>
+    <h2>이 웹게임 6종,<br>AI 비서 <em>피클</em>과 함께 만들었어요</h2>
     <a class="inv-cta" href="https://pickle.com/i/PVMM5PN68JF9" target="_blank" rel="noopener sponsored">
       피클 무료로 시작하기
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
@@ -345,11 +393,22 @@ footer{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);text-al
     } catch (e) {}
     return o;
   }
+  function loadJhStats() {
+    var o = { plays: 0, bestRound: 0, wins: 0 };
+    try {
+      var raw = JSON.parse(localStorage.getItem('jackpot_hell_best_v1') || '{}') || {};
+      if (typeof raw.plays === 'number' && isFinite(raw.plays)) o.plays = raw.plays;
+      if (typeof raw.bestRound === 'number' && isFinite(raw.bestRound)) o.bestRound = raw.bestRound;
+      if (typeof raw.wins === 'number' && isFinite(raw.wins)) o.wins = raw.wins;
+    } catch (e) {}
+    return o;
+  }
   function el(id) { return document.getElementById(id); }
   function refresh() {
     var s = loadStats();
     var slot = loadSlotStats();
-    var total = s.donut.plays + s.icecream.plays + s.keycap.plays + s.character.plays + slot.plays;
+    var jh = loadJhStats();
+    var total = s.donut.plays + s.icecream.plays + s.keycap.plays + s.character.plays + slot.plays + jh.plays;
     if (el('totalPlays')) el('totalPlays').textContent = total;
 
     if (s.donut.plays > 0) {
@@ -371,6 +430,10 @@ footer{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);text-al
     if (slot.plays > 0) {
       el('metaSlotA').innerHTML = '플레이 <b>' + slot.plays + '회</b>';
       el('metaSlotB').innerHTML = '최고 <b>웨이브 ' + slot.bestWave + '</b>' + (slot.bestWave >= 15 ? ' · 전설의 수호자' : ' · 도전 중');
+    }
+    if (el('metaJh')) {
+      if (jh.plays > 0) el('metaJh').innerHTML = '플레이 <b>' + jh.plays + '회</b> · 최고 <b>ROUND ' + jh.bestRound + '</b>' + (jh.wins > 0 ? ' · 탈출 ' + jh.wins + '회' : ' · 도전 중');
+      else el('metaJh').textContent = '아직 안 해봤어요';
     }
   }
   refresh();
