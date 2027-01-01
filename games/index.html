@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#FFF7EC">
-<title>몽글 놀이터 · 달콤한 미니게임 4종</title>
-<meta name="description" content="도넛 꾸미기, 아이스크림 쌓기, 키캡 꾸미기, 클레이 캐릭터 꾸미기 — 손가락 하나로 즐기는 무료 미니게임 모음">
+<title>몽글 놀이터 · 달콤한 미니게임 5종</title>
+<meta name="description" content="도넛 꾸미기, 아이스크림 쌓기, 키캡 꾸미기, 클레이 캐릭터 꾸미기, 슬롯 디펜스 — 손가락 하나로 즐기는 무료 미니게임 5종">
 <link rel="canonical" href="https://wisechoice-archive.github.io/games/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="몽글 놀이터">
 <meta property="og:url" content="https://wisechoice-archive.github.io/games/">
-<meta property="og:title" content="몽글 놀이터 — 무료 꾸미기 미니게임 4종">
-<meta property="og:description" content="도넛·키캡·아이스크림·친구 옷장, 설치·가입 없이 30초 꾸미고 카드로 저장!">
+<meta property="og:title" content="몽글 놀이터 — 무료 미니게임 5종">
+<meta property="og:description" content="도넛·키캡·아이스크림·친구 옷장부터 슬롯 디펜스까지, 설치·가입 없이 즐기는 무료 미니게임 5종!">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="몽글 놀이터 — 무료 꾸미기 미니게임 4종">
-<meta name="twitter:description" content="도넛·키캡·아이스크림·친구 옷장, 설치·가입 없이 30초 꾸미고 카드로 저장!">
+<meta name="twitter:title" content="몽글 놀이터 — 무료 미니게임 5종">
+<meta name="twitter:description" content="도넛·키캡·아이스크림·친구 옷장부터 슬롯 디펜스까지, 설치·가입 없이 즐기는 무료 미니게임 5종!">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23FFB3C7'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23FFF7EC'/%3E%3Ccircle cx='23' cy='22' r='3' fill='%23FFF'/%3E%3Ccircle cx='42' cy='26' r='2.5' fill='%23FFE066'/%3E%3Ccircle cx='38' cy='44' r='2.5' fill='%238FD0FF'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -64,7 +64,7 @@
   }
   .hero .record b{display:block; font-size:17px; color:var(--pink-deep); font-weight:900; line-height:1.2}
 
-  /* ── 4종 그리드 ── */
+  /* ── 5종 그리드 ── */
   .grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px}
   .game-card{
     position:relative; display:flex; flex-direction:column; text-decoration:none; color:inherit;
@@ -79,6 +79,7 @@
   .game-card.ice{background:linear-gradient(165deg,#E2F4FF 0%, #EAFBF3 62%, #D6F4EA 100%)}
   .game-card.key{background:linear-gradient(165deg,#FFF3CC 0%, #FFEEDA 62%, #FFE0CC 100%)}
   .game-card.char{background:linear-gradient(165deg,#EDE4FF 0%, #FBE6F6 62%, #FFE3EE 100%)}
+  .game-card.slot{grid-column:1 / -1; background:linear-gradient(160deg,#E6EDFF 0%, #EFE8FF 52%, #FFE8EE 100%)}
   .game-card .badge{
     position:absolute; top:16px; left:16px; z-index:2;
     font-size:10px; font-weight:900; letter-spacing:.02em; color:#fff;
@@ -89,6 +90,7 @@
   .ice .badge{background:var(--mint-deep)}
   .key .badge{background:#E7A72C}
   .char .badge{background:var(--lilac-deep)}
+  .slot .badge{background:#5E6FE0}
   .art{width:100%; aspect-ratio:520/350; display:block; border-radius:18px; background:rgba(255,255,255,.42); margin-bottom:8px}
   .game-card h2{margin:0 2px; font-size:16px; font-weight:900; letter-spacing:-.03em; line-height:1.22; word-break:keep-all}
   .game-card .desc{margin:4px 2px 7px; font-size:11px; line-height:1.4; color:var(--ink-soft); font-weight:600; word-break:keep-all; min-height:28px}
@@ -106,6 +108,7 @@
   .ice .play-btn{background:linear-gradient(180deg,#7FE0C5,#3FB89B); box-shadow:0 4px 0 #2A9780}
   .key .play-btn{background:linear-gradient(180deg,#FFD775,#E9A82C); box-shadow:0 4px 0 #C88A1A}
   .char .play-btn{background:linear-gradient(180deg,#C2ACFF,#8F70EA); box-shadow:0 4px 0 #7154C9}
+  .slot .play-btn{background:linear-gradient(180deg,#93A8FF,#5C76EC); box-shadow:0 4px 0 #3F55C4}
 
   /* ── 하단 ── */
   .ad-slot{margin:16px auto 0; display:flex; justify-content:center; min-height:0}
@@ -128,7 +131,7 @@
     <div class="logo" aria-hidden="true"></div>
     <div>
       <h1>몽글 놀이터</h1>
-      <p>손가락 하나로 즐기는 달콤한 미니게임 4종</p>
+      <p>손가락 하나로 즐기는 달콤한 미니게임 5종</p>
     </div>
     <div class="record" aria-live="polite">내가 놀아본 횟수<b><span id="totalPlays">0</span>판</b></div>
   </header>
@@ -169,6 +172,15 @@
       <div class="meta"><span id="metaCharA">아직 안 해봤어요</span><span id="metaCharB">&nbsp;</span></div>
       <span class="play-btn">친구 꾸미러 가기 →</span>
     </a>
+
+    <a class="game-card slot" href="slotdefense/" aria-label="몽글 슬롯 디펜스 놀러 가기">
+      <span class="badge">디펜스</span>
+      <canvas class="art" id="artSlot" width="520" height="350" aria-hidden="true"></canvas>
+      <h2>몽글 슬롯 디펜스</h2>
+      <p class="desc">3×3 슬롯을 돌려 용사를 소환! 3매치 강화·합성 진화·반짝이 변이로 웨이브를 막아내는 슬롯 로그라이크 디펜스</p>
+      <div class="meta"><span id="metaSlotA">아직 안 해봤어요</span><span id="metaSlotB">&nbsp;</span></div>
+      <span class="play-btn">용사 소환하러 가기 →</span>
+    </a>
   </main>
 
   <!-- 홈 하단 애드핏 320×100 자리 (ID 입력 전에는 hidden 유지) -->
@@ -203,9 +215,20 @@
     return base;
   }
 
+  function loadSlotStats() {
+    var o = { plays: 0, bestWave: 0 };
+    try {
+      var raw = JSON.parse(localStorage.getItem('slothero_best_v1') || '{}') || {};
+      if (typeof raw.plays === 'number' && isFinite(raw.plays)) o.plays = raw.plays;
+      if (typeof raw.bestWave === 'number' && isFinite(raw.bestWave)) o.bestWave = raw.bestWave;
+    } catch (e) {}
+    return o;
+  }
+
   function refresh() {
     var s = loadStats();
-    var total = s.donut.plays + s.icecream.plays + s.keycap.plays + s.character.plays;
+    var slot = loadSlotStats();
+    var total = s.donut.plays + s.icecream.plays + s.keycap.plays + s.character.plays + slot.plays;
     document.getElementById('totalPlays').textContent = total;
 
     if (s.donut.plays > 0) {
@@ -224,6 +247,10 @@
       document.getElementById('metaCharA').innerHTML = '플레이 <b>' + s.character.plays + '회</b>';
       document.getElementById('metaCharB').innerHTML = '최고 <b>' + s.character.best + '점</b> · 몽글 친구';
     }
+    if (slot.plays > 0) {
+      document.getElementById('metaSlotA').innerHTML = '플레이 <b>' + slot.plays + '회</b>';
+      document.getElementById('metaSlotB').innerHTML = '최고 <b>웨이브 ' + slot.bestWave + '</b>' + (slot.bestWave >= 15 ? ' · 전설의 수호자' : ' · 도전 중');
+    }
   }
   refresh();
   window.addEventListener('pageshow', refresh);
@@ -237,7 +264,7 @@
   // '?addebug=1' 로 열면 광고 자리(320×100) 위치를 점선 박스로 미리 보여줌 (일반 사용자 화면에는 숨김)
   if (!adOk && /[?&]addebug=1/.test(location.search)) document.getElementById('adHomeNote').classList.add('show');
 
-  /* ───────────── 미니 일러스트 4종 (오리지널 Canvas 2D) ───────────── */
+  /* ───────────── 미니 일러스트 5종 (오리지널 Canvas 2D) ───────────── */
   function rr(ctx, x, y, w, h, r) {
     r = Math.min(r, w / 2, h / 2);
     ctx.beginPath();
@@ -488,8 +515,127 @@
     x.fillStyle = 'rgba(255,255,255,.4)'; x.beginPath(); x.ellipse(cx - 34, cy - 108, 30, 8, -0.2, 0, 7); x.fill();
   }
 
+  /* ── 5) 슬롯 디펜스 ── */
+  function drawSlotKnight(x, cx, cy, k) {
+    // 망토·어깨
+    x.fillStyle = '#6E8BFF'; rr(x, cx - 27 * k, cy + 12 * k, 54 * k, 30 * k, 14 * k); x.fill();
+    x.fillStyle = '#8FA7FF'; rr(x, cx - 19 * k, cy + 18 * k, 38 * k, 18 * k, 9 * k); x.fill();
+    // 얼굴
+    x.fillStyle = '#FFD9AE'; x.beginPath(); x.arc(cx, cy + 2 * k, 22 * k, 0, Math.PI * 2); x.fill();
+    // 볼
+    x.fillStyle = 'rgba(255,128,160,.5)';
+    x.beginPath(); x.ellipse(cx - 15 * k, cy + 11 * k, 6 * k, 3.6 * k, 0, 0, Math.PI * 2); x.fill();
+    x.beginPath(); x.ellipse(cx + 15 * k, cy + 11 * k, 6 * k, 3.6 * k, 0, 0, Math.PI * 2); x.fill();
+    // 눈
+    x.fillStyle = '#3A271E';
+    x.beginPath(); x.arc(cx - 9 * k, cy + 5 * k, 3.4 * k, 0, Math.PI * 2); x.arc(cx + 9 * k, cy + 5 * k, 3.4 * k, 0, Math.PI * 2); x.fill();
+    // 미소
+    x.strokeStyle = '#3A271E'; x.lineWidth = 2.6 * k; x.lineCap = 'round';
+    x.beginPath(); x.arc(cx, cy + 9 * k, 6 * k, 0.2 * Math.PI, 0.8 * Math.PI); x.stroke();
+    // 투구
+    var hg = x.createLinearGradient(0, cy - 28 * k, 0, cy + 2 * k);
+    hg.addColorStop(0, '#C6D4FF'); hg.addColorStop(1, '#86A0F7');
+    x.fillStyle = hg;
+    x.beginPath(); x.arc(cx, cy - 1 * k, 25 * k, Math.PI, 0); x.lineTo(cx + 25 * k, cy); x.lineTo(cx - 25 * k, cy); x.closePath(); x.fill();
+    // 코가드
+    x.fillStyle = '#7B95EE'; rr(x, cx - 3.5 * k, cy - 8 * k, 7 * k, 15 * k, 3.5 * k); x.fill();
+    // 투구 하이라이트
+    x.fillStyle = 'rgba(255,255,255,.55)';
+    x.beginPath(); x.ellipse(cx - 10 * k, cy - 14 * k, 8 * k, 4 * k, -0.45, 0, Math.PI * 2); x.fill();
+    // 깃털
+    x.fillStyle = '#FF8FB1';
+    x.beginPath(); x.moveTo(cx - 2 * k, cy - 24 * k);
+    x.quadraticCurveTo(cx + 12 * k, cy - 42 * k, cx + 24 * k, cy - 30 * k);
+    x.quadraticCurveTo(cx + 12 * k, cy - 28 * k, cx + 2 * k, cy - 16 * k);
+    x.closePath(); x.fill();
+  }
+  function drawSlotCrown(x, cx, cy, s) {
+    x.fillStyle = '#FFC94A';
+    x.beginPath();
+    x.moveTo(cx - 26 * s, cy + 12 * s); x.lineTo(cx - 32 * s, cy - 14 * s); x.lineTo(cx - 13 * s, cy - 1 * s);
+    x.lineTo(cx, cy - 22 * s); x.lineTo(cx + 13 * s, cy - 1 * s); x.lineTo(cx + 32 * s, cy - 14 * s);
+    x.lineTo(cx + 26 * s, cy + 12 * s); x.closePath(); x.fill();
+    x.fillStyle = '#F0A92E'; rr(x, cx - 26 * s, cy + 6 * s, 52 * s, 8 * s, 4 * s); x.fill();
+    x.fillStyle = '#FF8FB1'; x.beginPath(); x.arc(cx, cy + 10 * s, 4.5 * s, 0, 7); x.fill();
+    x.fillStyle = '#7ED9BE'; x.beginPath(); x.arc(cx - 17 * s, cy + 10 * s, 3.5 * s, 0, 7); x.arc(cx + 17 * s, cy + 10 * s, 3.5 * s, 0, 7); x.fill();
+    x.fillStyle = '#FFE38A'; x.beginPath(); x.arc(cx - 32 * s, cy - 16 * s, 4 * s, 0, 7); x.arc(cx, cy - 24 * s, 4 * s, 0, 7); x.arc(cx + 32 * s, cy - 16 * s, 4 * s, 0, 7); x.fill();
+  }
+  function drawSlotSlime(x, cx, cy, r, col, colDark) {
+    x.fillStyle = col;
+    x.beginPath(); x.arc(cx, cy, r, Math.PI, 0);
+    x.lineTo(cx + r, cy + r * 0.45);
+    x.quadraticCurveTo(cx, cy + r * 0.95, cx - r, cy + r * 0.45);
+    x.closePath(); x.fill();
+    x.fillStyle = colDark; x.beginPath(); x.ellipse(cx, cy + r * 0.5, r * 0.78, r * 0.2, 0, 0, 7); x.fill();
+    x.fillStyle = '#fff'; x.beginPath(); x.arc(cx - r * 0.34, cy - r * 0.06, r * 0.25, 0, 7); x.arc(cx + r * 0.34, cy - r * 0.06, r * 0.25, 0, 7); x.fill();
+    x.fillStyle = '#2E4A3E'; x.beginPath(); x.arc(cx - r * 0.3, cy - r * 0.02, r * 0.13, 0, 7); x.arc(cx + r * 0.38, cy - r * 0.02, r * 0.13, 0, 7); x.fill();
+  }
+  function drawSlotCastle(x, cx, baseY) {
+    // 성벽 몸통
+    x.fillStyle = '#FFD8A6'; rr(x, cx - 40, baseY - 70, 80, 70, 10); x.fill();
+    x.fillStyle = '#F5BC7D'; rr(x, cx - 48, baseY - 84, 26, 84, 8); x.fill(); rr(x, cx + 22, baseY - 84, 26, 84, 8); x.fill();
+    // 총안
+    x.fillStyle = '#C98A5A'; rr(x, cx - 6, baseY - 58, 12, 24, 6); x.fill();
+    // 문
+    x.fillStyle = '#B4764A'; x.beginPath(); x.moveTo(cx - 17, baseY); x.lineTo(cx - 17, baseY - 22); x.arc(cx, baseY - 22, 17, Math.PI, 0); x.lineTo(cx + 17, baseY); x.closePath(); x.fill();
+    x.fillStyle = '#FFC94A'; x.beginPath(); x.arc(cx + 8, baseY - 14, 3.4, 0, 7); x.fill();
+    // 깃발
+    x.strokeStyle = '#8A6A58'; x.lineWidth = 4; x.lineCap = 'round';
+    x.beginPath(); x.moveTo(cx, baseY - 84); x.lineTo(cx, baseY - 112); x.stroke();
+    x.fillStyle = '#FF8FB1'; x.beginPath(); x.moveTo(cx + 1, baseY - 112); x.lineTo(cx + 30, baseY - 102); x.lineTo(cx + 1, baseY - 92); x.closePath(); x.fill();
+    // 하트 문장
+    x.fillStyle = '#FFF3E2'; x.beginPath(); x.arc(cx, baseY - 40, 13, 0, 7); x.fill();
+    x.fillStyle = '#FF8FB1'; heart(x, cx, baseY - 39, 6); x.fill();
+  }
+  function drawArtSlot() {
+    var c = document.getElementById('artSlot'), x = c.getContext('2d');
+    // 배경 블롭
+    x.fillStyle = '#DEE9FF'; x.beginPath(); x.arc(260, 172, 138, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#EFE4FF'; x.beginPath(); x.arc(82, 66, 36, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#FFE4EC'; x.beginPath(); x.arc(446, 280, 34, 0, Math.PI * 2); x.fill();
+    // 반짝이
+    x.fillStyle = '#FFD25E'; star(x, 66, 240, 15, 6, 4); x.fill(); star(x, 450, 68, 13, 5, 4); x.fill();
+    x.fillStyle = '#9DB8FF'; star(x, 52, 146, 10, 4, 4); x.fill();
+    x.fillStyle = '#FF9DBB'; heart(x, 462, 150, 10); x.fill();
+
+    // 성 (좌하단) · 슬라임 (우하단)
+    drawSlotCastle(x, 78, 326);
+    drawSlotSlime(x, 396, 318, 14, '#8FE0A8', '#5EC283');
+    drawSlotSlime(x, 458, 312, 17, '#FFC1D4', '#F08FAE');
+    drawSlotSlime(x, 426, 300, 23, '#9BE3C4', '#63C79E');
+
+    // 슬롯 머신 몸체
+    var mx = 112, my = 54, mw = 296, mh = 176;
+    x.save(); x.shadowColor = 'rgba(74,74,150,.28)'; x.shadowBlur = 18; x.shadowOffsetY = 10;
+    var mg = x.createLinearGradient(0, my, 0, my + mh);
+    mg.addColorStop(0, '#C9D6FF'); mg.addColorStop(1, '#8AA2F5');
+    x.fillStyle = mg; rr(x, mx, my, mw, mh, 36); x.fill(); x.restore();
+    x.fillStyle = 'rgba(255,255,255,.5)'; rr(x, mx + 18, my + 9, mw - 36, 10, 5); x.fill();
+    x.fillStyle = '#FFFBF3'; rr(x, mx + 12, my + 16, mw - 24, mh - 28, 26); x.fill();
+
+    // 릴 3개 (기사 3매치)
+    var reels = [mx + 22, mx + 110, mx + 198];
+    x.fillStyle = '#FFEFD9'; rr(x, reels[0] - 8, 84, 268, 122, 24); x.fill();
+    for (var i = 0; i < 3; i++) {
+      var rx = reels[i];
+      x.fillStyle = '#FFFFFF'; rr(x, rx, 92, 76, 106, 16); x.fill();
+      x.fillStyle = '#FFF6EA'; rr(x, rx + 4, 96, 68, 98, 12); x.fill();
+      drawSlotKnight(x, rx + 38, 148, 0.86);
+    }
+    // 3매치 골드 프레임
+    x.save(); x.shadowColor = 'rgba(255,190,50,.75)'; x.shadowBlur = 14;
+    x.strokeStyle = '#FFC94A'; x.lineWidth = 6; rr(x, reels[0] - 7, 85, 266, 120, 24); x.stroke(); x.restore();
+
+    // 왕관 (머신 위)
+    drawSlotCrown(x, 260, 44, 0.9);
+
+    // 매치 반짝임
+    x.fillStyle = '#FFE066'; star(x, 126, 118, 11, 4.5, 4); x.fill(); star(x, 394, 118, 11, 4.5, 4); x.fill();
+    x.fillStyle = '#FFFFFF'; star(x, 392, 182, 7, 3, 4); x.fill();
+  }
+
   try {
-    drawArtDonut(); drawArtIce(); drawArtKey(); drawArtChar();
+    drawArtDonut(); drawArtIce(); drawArtKey(); drawArtChar(); drawArtSlot();
   } catch (e) { /* 그림 실패해도 허브 동작에는 지장 없음 */ }
 })();
 </script>
