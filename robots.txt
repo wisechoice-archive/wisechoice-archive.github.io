@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://wisechoice-archive.github.io/sitemap.xml
+Sitemap: https://wisechoice-archive.github.io/games/sitemap.xml
