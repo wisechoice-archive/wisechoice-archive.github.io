@@ -111,6 +111,28 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .code-chip.copied svg{color:#7FD0B4}
 .inv-host{font-size:12px;font-weight:500;color:#8A96A3}
 .inv-note{margin-top:14px;font-size:10.5px;line-height:1.6;font-weight:400;color:#7C8794;letter-spacing:-.01em;word-break:keep-all}
+.inv-all{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;font-weight:600;letter-spacing:-.015em;color:#DCE7E2;position:relative;z-index:1;transition:color .14s ease}
+.inv-all svg{width:15px;height:15px;flex:none;color:#7FD0B4;transition:transform .14s ease}
+
+/* ---------- bird d-day slim banner ---------- */
+.birdbar{margin:0 0 22px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"lead copy" "title go";gap:9px 10px;align-items:center;padding:13px 14px 13px 15px;border-radius:var(--r-lg);background:linear-gradient(135deg,#1E242A 0%,#14171A 55%,#0F1F1A 100%);color:#fff;border:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden;box-shadow:0 14px 30px -22px rgba(17,19,21,.55)}
+.birdbar::after{content:"";position:absolute;right:-60px;top:-70px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(46,125,99,.42) 0%,rgba(46,125,99,0) 70%);pointer-events:none}
+.bb-lead{grid-area:lead;display:flex;align-items:center;gap:8px;min-width:0;position:relative;z-index:1}
+.bb-dday{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:#7FD0B4;color:#0E2B22;font-size:11.5px;font-weight:800;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.bb-kicker{font-size:12px;font-weight:600;color:#9AA4AF;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bb-title{grid-area:title;justify-self:start;min-width:0;max-width:100%;font-size:15.5px;font-weight:700;letter-spacing:-.03em;color:#fff;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:1}
+.bb-title b{color:#7FD0B4;font-weight:800}
+.bb-title i{font-style:normal;font-size:12px;font-weight:500;color:#8A96A3;letter-spacing:-.01em}
+.bb-copy{grid-area:copy;justify-self:end;display:inline-flex;align-items:center;justify-content:center;height:34px;min-width:62px;padding:0 11px;border-radius:10px;background:#1C2522;border:1px solid #35423D;color:#EAF2EE;font-size:12px;font-weight:700;letter-spacing:-.01em;position:relative;z-index:1;transition:transform .14s ease,border-color .14s ease,background .14s ease,color .14s ease;white-space:nowrap}
+.bb-copy:active{transform:scale(.96)}
+.bb-copy.copied{border-color:#2E7D63;background:rgba(46,125,99,.22);color:#C8F0DF}
+.bb-go{grid-area:go;justify-self:end;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 13px;border-radius:10px;background:#fff;color:var(--ink);font-size:12.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;position:relative;z-index:1;transition:transform .14s ease,background .14s ease}
+.bb-go svg{width:14px;height:14px;flex:none}
+.bb-go:active{transform:scale(.97)}
+.birdbar.is-over{grid-template-columns:1fr;grid-template-areas:"lead" "title"}
+.birdbar.is-over .bb-copy,.birdbar.is-over .bb-go{display:none}
+.birdbar.is-over .bb-dday{background:#2B3138;color:#9AA4AF}
+.birdbar.is-over .bb-title{pointer-events:none;color:#9AA4AF}
 
 /* ---------- section ---------- */
 section.blk{margin-top:46px}
@@ -244,7 +266,11 @@ footer{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
   .ep:hover,.row:hover{background:#FAFBFC}
   .inv-cta:hover{background:#F1F3F5}
   .inv-cta:hover svg{transform:translateX(2px)}
+  .inv-all:hover{color:#fff}
+  .inv-all:hover svg{transform:translateX(2px)}
   .code-chip:hover{border-color:#4E6B5F;background:#212D28}
+  .bb-copy:hover{border-color:#4E6B5F;background:#212D28}
+  .bb-go:hover{background:#F1F3F5}
   .btn-sub:hover{background:#23282D}
 }
 
@@ -273,6 +299,15 @@ footer{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
   .inv-cta{margin-top:30px;height:56px;font-size:16px;width:280px}
   .inv-meta{margin-top:22px;justify-content:flex-start;gap:28px}
   .inv-note{margin-top:18px;font-size:11.5px}
+  .inv-all{font-size:13.5px}
+  .birdbar{margin:0 0 34px;padding:14px 20px;border-radius:20px;grid-template-columns:auto auto 1fr auto auto;grid-template-areas:"lead title . copy go";gap:14px}
+  .bb-dday{height:26px;padding:0 10px;font-size:12px}
+  .bb-kicker{font-size:13px}
+  .bb-title{font-size:16.5px}
+  .bb-title i{font-size:13px}
+  .bb-copy,.bb-go{height:36px}
+  .bb-go{font-size:13px;padding:0 15px}
+  .birdbar.is-over{grid-template-columns:1fr;grid-template-areas:"lead" "title";gap:8px}
   section.blk{margin-top:72px}
   .sec-head h2{font-size:27px}
   .sec-more{font-size:14px}
@@ -330,6 +365,17 @@ footer{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
     </div>
   </section>
 
+  <!-- ============ BIRD D-DAY SLIM BANNER ============ -->
+  <section class="birdbar" id="birdBar" aria-label="네이버 버드 새해 세뱃돈 이벤트">
+    <div class="bb-lead">
+      <span class="bb-dday" id="bbDday">D-5</span>
+      <span class="bb-kicker">새해 세뱃돈 · 버드 초대</span>
+    </div>
+    <a class="bb-title" id="bbTitle" href="/invite/" aria-label="버드 새해 세뱃돈 초대 자세히 보기">네이버페이 <b>3,000원</b> <i>(~1/7)</i></a>
+    <button class="bb-copy" type="button" id="bbCopy" data-code="BIRD-JJTAKRVO" aria-label="버드 초대코드 BIRD-JJTAKRVO 복사하기">복사</button>
+    <a class="bb-go" id="bbGo" href="https://bird.naver.com/invite/BIRD-JJTAKRVO" target="_blank" rel="noopener">바로 받기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+  </section>
+
   <div class="stats" aria-label="콘텐츠 수">
     <div class="stat"><b>7</b><span>무료 계산기</span></div>
     <div class="stat"><b>7</b><span>무료 웹게임</span></div>
@@ -354,6 +400,10 @@ footer{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
       </span>
       <span class="inv-host">pickle.com</span>
     </div>
+    <a class="inv-all" href="/invite/">
+      <span>버드 새해 세뱃돈 · 피클 초대 링크 한 번에 보기</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </a>
     <p class="inv-note">＊ 이 링크는 피클 초대 링크이며, 링크로 가입하시면 저에게도 혜택이 지급될 수 있습니다.</p>
   </section>
 
@@ -654,6 +704,62 @@ footer{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
       done(legacyCopy(code));
     }
   });
+})();
+</script>
+<script>
+(function(){
+  /* ---------- 버드 새해 세뱃돈 슬림 배너: D-day + 코드 복사 ---------- */
+  var DEADLINE = Date.parse('2027-01-07T23:59:00+09:00');
+  var DAY = 86400000, KST = 9 * 3600000;
+  var bar = document.getElementById('birdBar');
+  var badge = document.getElementById('bbDday');
+  var title = document.getElementById('bbTitle');
+  if (bar && badge) {
+    var apply = function(){
+      var now = Date.now();
+      if (now >= DEADLINE) {
+        badge.textContent = '마감';
+        bar.classList.add('is-over');
+        if (title) title.textContent = '새해 세뱃돈 이벤트가 마감됐어요 (1/7 23:59 종료)';
+        return true;
+      }
+      var n = Math.max(0, Math.round((Math.floor((DEADLINE + KST) / DAY) - Math.floor((now + KST) / DAY))));
+      badge.textContent = n > 0 ? 'D-' + n : 'D-DAY';
+      return false;
+    };
+    if (!apply()) {
+      var tt = setInterval(function(){ if (apply()) clearInterval(tt); }, 30000);
+    }
+  }
+  var copyBtn = document.getElementById('bbCopy');
+  if (copyBtn) {
+    var copyTimer = null;
+    var legacy = function(text){
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    };
+    var done = function(ok){
+      copyBtn.textContent = ok ? '복사됨 ✓' : '복사';
+      copyBtn.classList.toggle('copied', !!ok);
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function(){ copyBtn.textContent = '복사'; copyBtn.classList.remove('copied'); }, 1700);
+    };
+    copyBtn.addEventListener('click', function(){
+      var code = copyBtn.getAttribute('data-code') || 'BIRD-JJTAKRVO';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(function(){ done(true); }, function(){ done(legacy(code)); });
+      } else {
+        done(legacy(code));
+      }
+    });
+  }
 })();
 </script>
 </body>

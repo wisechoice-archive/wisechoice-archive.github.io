@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAFAFA">
+<title>초대 링크 모음 — 새해 세뱃돈 3,000원 · wisechoice</title>
+<meta name="description" content="지금 열려 있는 초대 혜택 둘. 네이버 AI 비서 버드 새해 세뱃돈 네이버페이 3,000원(1월 7일 23:59 마감)과 무료 AI 비서 피클 상시 초대 링크를 한 화면에 모았어요.">
+<link rel="canonical" href="https://wisechoice-archive.github.io/invite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="wisechoice">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="초대 링크 모음 — 버드 새해 세뱃돈 3,000원 · 피클 무료 초대">
+<meta property="og:description" content="1월 7일 23:59 마감! 네이버 AI 비서 버드 새해 세뱃돈 네이버페이 3,000원 + 무료 AI 비서 피클 상시 초대 링크를 한 화면에.">
+<meta property="og:url" content="https://wisechoice-archive.github.io/invite/">
+<meta property="og:image" content="https://wisechoice-archive.github.io/assets/mascot_clay.png">
+<meta property="og:image:alt" content="돋보기로 기준을 확인하는 wisechoice 클레이 캐릭터">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="초대 링크 모음 — 버드 새해 세뱃돈 3,000원 · 피클 무료 초대">
+<meta name="twitter:description" content="1월 7일 23:59 마감! 버드 새해 세뱃돈 네이버페이 3,000원 + 무료 AI 비서 피클 상시 초대.">
+<meta name="twitter:image" content="https://wisechoice-archive.github.io/assets/mascot_clay.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23111315'/%3E%3Cpath d='M17 22l6 21 9-15 9 15 6-21' fill='none' stroke='%23fff' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ============================================================
+   wisechoice — invite landing
+   same design system as the hub:
+   canvas #FAFAFA / surface #FFFFFF / ink #111315 / hairline #ECEEF0
+   accent: deep forest #1A4D3E · emphasis card: deep charcoal #14171A
+   ============================================================ */
+:root{
+  --canvas:#FAFAFA;
+  --surface:#FFFFFF;
+  --surface-2:#F4F5F6;
+  --ink:#111315;
+  --ink-2:#333D4B;
+  --muted:#6B7684;
+  --muted-2:#8B95A1;
+  --line:#ECEEF0;
+  --line-2:#E5E8EB;
+  --accent:#1A4D3E;
+  --accent-soft:#EDF3F0;
+  --charcoal:#14171A;
+  --mint:#7FD0B4;
+  --r-xl:22px; --r-lg:18px; --r-md:14px; --r-sm:10px;
+  --pad:20px;
+  --wrap:480px;
+  --mono:ui-monospace,'SFMono-Regular','SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--canvas)}
+body{
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  color:var(--ink);
+  background:var(--canvas);
+  font-size:15px;
+  line-height:1.5;
+  letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:clip;
+  font-variant-numeric:tabular-nums;
+}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad) 56px}
+
+/* ---------- top bar (sticky · translucent blur) ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(250,250,250,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #ECEEF0}
+.topbar-in{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad);height:56px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:-.035em;color:var(--ink)}
+.brand-mark{width:24px;height:24px;border-radius:8px;background:var(--ink);display:grid;place-items:center;flex:none}
+.brand-mark svg{width:15px;height:15px;display:block}
+.top-note{font-size:12px;font-weight:500;color:var(--muted-2);letter-spacing:-.01em}
+
+/* ---------- hero ---------- */
+.hero{padding:26px 0 22px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--accent);letter-spacing:-.005em}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.hero h1{margin-top:11px;font-size:31px;line-height:1.18;font-weight:700;letter-spacing:-.045em;color:var(--ink);word-break:keep-all}
+.hero p{margin-top:12px;font-size:14px;line-height:1.6;font-weight:400;color:var(--muted);letter-spacing:-.015em;word-break:keep-all}
+.hero p b{font-weight:600;color:var(--ink-2)}
+
+/* ---------- invite cards ---------- */
+.card{position:relative;overflow:hidden;border-radius:var(--r-xl);padding:22px 20px 20px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.kicker{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.kicker::before{content:"";width:6px;height:6px;border-radius:50%;flex:none}
+.card h2{margin-top:14px;font-weight:700;letter-spacing:-.04em;word-break:keep-all;position:relative;z-index:1}
+.card p{position:relative;z-index:1;word-break:keep-all}
+
+/* bird — deep charcoal emphasis card */
+.bird{
+  background:linear-gradient(158deg,#1E242A 0%,#14171A 48%,#0F1F1A 100%);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 18px 40px -22px rgba(17,19,21,.5);
+}
+.bird::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.26) 20%,rgba(255,255,255,.26) 80%,rgba(255,255,255,0));pointer-events:none}
+.bird::after{content:"";position:absolute;right:-70px;top:-90px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(46,125,99,.44) 0%,rgba(46,125,99,0) 70%);pointer-events:none}
+.bird .kicker{color:#8A96A3}
+.bird .kicker::before{background:#2E7D63;box-shadow:0 0 0 3px rgba(46,125,99,.24)}
+.bird h2{font-size:23px;line-height:1.32}
+.bird h2 em{font-style:normal;color:var(--mint)}
+.bird p{margin-top:10px;font-size:13px;line-height:1.62;color:#A7B1BB;letter-spacing:-.015em}
+.dday{flex:none;display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;background:var(--mint);color:#0E2B22;font-size:12.5px;font-weight:800;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.dday.is-over{background:#2B3138;color:#9AA4AF}
+
+.timer{margin-top:16px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;position:relative;z-index:1}
+.timer-l{font-size:11.5px;font-weight:600;color:#8A96A3;letter-spacing:.02em;margin-right:2px}
+.cd{display:inline-flex;align-items:baseline;gap:2px;color:#8A96A3}
+.cd b{font-size:21px;font-weight:700;letter-spacing:-.02em;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+.cd i{font-style:normal;font-size:11.5px;font-weight:500}
+.timer.is-over{display:none}
+.timer-over{margin-top:16px;display:inline-flex;align-items:center;height:34px;padding:0 13px;border-radius:10px;background:#23282E;border:1px solid #363D45;font-size:12.5px;font-weight:600;color:#B4BEC8;letter-spacing:-.015em}
+.timer-over[hidden]{display:none}
+
+/* pickle — offwhite surface card · hairline */
+.pkl{margin-top:32px;background:var(--surface);border:1px solid var(--line)}
+.pkl .kicker{color:var(--accent)}
+.pkl .kicker::before{background:var(--accent)}
+.pkl h2{font-size:22px;line-height:1.32;color:var(--ink)}
+.pkl h2 em{font-style:normal;color:var(--accent)}
+.pkl p{margin-top:10px;font-size:13px;line-height:1.62;color:var(--muted);letter-spacing:-.015em}
+.tag-open{flex:none;display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;letter-spacing:-.01em}
+
+/* CTA */
+.cta{
+  margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;
+  height:54px;border-radius:14px;position:relative;z-index:1;
+  transition:transform .14s ease,background .14s ease;
+}
+.cta svg{width:17px;height:17px;flex:none;transition:transform .14s ease}
+.cta:active{transform:scale(.985)}
+.cta-light{background:#fff;color:var(--ink);font-size:15.5px;font-weight:700;letter-spacing:-.02em}
+.cta-ink{background:var(--ink);color:#fff;font-size:15.5px;font-weight:700;letter-spacing:-.02em}
+.cta.is-over{background:#272C32;color:#8A96A3;pointer-events:none;cursor:default}
+.cta.is-over svg{display:none}
+
+/* code meta row */
+.meta{margin-top:13px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;position:relative;z-index:1}
+.meta-code{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.meta-l{font-size:12px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.bird .meta-l{color:#8A96A3}
+.pkl .meta-l{color:var(--muted)}
+.meta-hint{font-size:11.5px;font-weight:500;letter-spacing:-.01em}
+.bird .meta-hint{color:#7C8794}
+.pkl .meta-hint{color:var(--muted-2)}
+.code{
+  display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:10px;
+  font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums;
+  transition:transform .14s ease,border-color .14s ease,background .14s ease,color .14s ease;
+  white-space:nowrap;
+}
+.code svg{width:13px;height:13px;flex:none}
+.code:active{transform:scale(.97)}
+.bird .code{background:#1C2522;border:1px solid #35423D;color:#EAF2EE}
+.bird .code svg{color:#8FA79B}
+.bird .code.copied{border-color:#2E7D63;background:rgba(46,125,99,.2);color:#C8F0DF}
+.bird .code.copied svg{color:var(--mint)}
+.pkl .code{background:var(--surface-2);border:1px solid var(--line-2);color:var(--ink)}
+.pkl .code svg{color:var(--muted)}
+.pkl .code.copied{border-color:#2E7D63;background:var(--accent-soft);color:var(--accent)}
+.pkl .code.copied svg{color:var(--accent)}
+.note{margin-top:12px;font-size:10.5px;line-height:1.6;font-weight:400;color:var(--muted-2);letter-spacing:-.01em}
+
+/* ---------- how to (3 lines) ---------- */
+.how{margin-top:32px}
+.how h2{font-size:19px;font-weight:700;letter-spacing:-.04em;color:var(--ink);line-height:1.3}
+.how ol{margin-top:12px;list-style:none;border-top:1px solid var(--line)}
+.how li{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.how .n{flex:none;width:22px;height:22px;margin-top:1px;border-radius:7px;background:var(--surface-2);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.how p{flex:1;font-size:13.5px;line-height:1.55;color:var(--muted);letter-spacing:-.015em;word-break:keep-all}
+.how b{color:var(--ink);font-weight:600}
+
+/* ---------- back links ---------- */
+.back{margin-top:32px}
+.back h2{font-size:19px;font-weight:700;letter-spacing:-.04em;color:var(--ink);line-height:1.3}
+.rows{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.row{display:flex;align-items:center;gap:13px;padding:14px 15px;transition:background .14s ease}
+.row + .row{border-top:1px solid var(--line)}
+.row:active{background:#F1F3F5}
+.row-ico{width:38px;height:38px;border-radius:11px;background:var(--surface-2);display:grid;place-items:center;flex:none}
+.row-ico svg{width:19px;height:19px;color:var(--ink-2)}
+.row-body{flex:1;min-width:0}
+.row-title{display:block;font-size:14px;font-weight:600;letter-spacing:-.03em;line-height:1.38;color:var(--ink);word-break:keep-all}
+.row-desc{display:block;margin-top:3px;font-size:12px;line-height:1.5;color:var(--muted);letter-spacing:-.015em;word-break:keep-all}
+.row-ar{flex:none;width:24px;height:24px;display:grid;place-items:center;color:var(--muted-2)}
+.row-ar svg{width:16px;height:16px}
+
+/* ---------- footer ---------- */
+footer{margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+.foot-brand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:-.035em;color:var(--ink)}
+.foot-brand .brand-mark{width:20px;height:20px;border-radius:7px}
+.foot-brand .brand-mark svg{width:13px;height:13px}
+.foot-sub{margin-top:10px;font-size:11.5px;line-height:1.7;color:var(--muted-2);letter-spacing:-.01em;word-break:keep-all}
+.foot-copy{margin-top:12px;font-size:10.5px;letter-spacing:.03em;color:#B4BCC5;font-weight:500}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:90;
+  transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:8px;height:46px;padding:0 17px;border-radius:999px;
+  background:#14171A;color:#fff;font-size:13px;font-weight:600;letter-spacing:-.015em;white-space:nowrap;
+  box-shadow:0 14px 32px rgba(17,19,21,.28);
+  transition:opacity .18s ease,transform .18s ease;
+  max-width:calc(100vw - 32px);
+}
+.toast svg{width:15px;height:15px;color:var(--mint);flex:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- hover (pointer devices only) ---------- */
+@media (hover:hover){
+  .cta-light:hover{background:#F1F3F5}
+  .cta-ink:hover{background:#23282D}
+  .cta:hover svg{transform:translateX(2px)}
+  .row:hover{background:#FAFBFC}
+  .bird .code:hover{border-color:#4E6B5F;background:#212D28}
+  .pkl .code:hover{border-color:#D5DAE0;background:#EEF0F2}
+}
+
+/* ============================================================
+   desktop
+   ============================================================ */
+@media (min-width:820px){
+  :root{--wrap:660px;--pad:32px}
+  .topbar-in{height:68px}
+  .brand{font-size:19px}
+  .brand-mark{width:28px;height:28px;border-radius:9px}
+  .brand-mark svg{width:18px;height:18px}
+  .top-note{font-size:13px}
+  .hero{padding:44px 0 30px}
+  .eyebrow{font-size:13.5px}
+  .hero h1{font-size:46px;margin-top:14px;letter-spacing:-.05em}
+  .hero p{margin-top:16px;font-size:16px}
+  .card{padding:34px 34px 30px;border-radius:26px}
+  .card h2{font-size:31px;margin-top:18px}
+  .bird h2{font-size:31px}
+  .card p{margin-top:12px;font-size:14.5px}
+  .kicker{font-size:12px}
+  .dday,.tag-open{height:30px;padding:0 13px;font-size:13px}
+  .timer{margin-top:20px;gap:6px 12px}
+  .cd b{font-size:27px}
+  .cd i{font-size:12.5px}
+  .timer-l{font-size:12.5px}
+  .timer-over{height:38px;font-size:13.5px;margin-top:20px}
+  .cta{margin-top:22px;height:58px;width:300px;font-size:16px;border-radius:15px}
+  .meta{margin-top:16px}
+  .code{height:38px;font-size:13.5px;padding:0 14px}
+  .meta-l,.meta-hint{font-size:12.5px}
+  .note{margin-top:14px;font-size:11.5px}
+  .how,.back{margin-top:46px}
+  .pkl{margin-top:46px}
+  .how h2,.back h2{font-size:23px}
+  .how li{padding:14px 2px;gap:14px}
+  .how p{font-size:14.5px}
+  .how .n{width:24px;height:24px;border-radius:8px}
+  .row{padding:17px 19px}
+  .row-ico{width:42px;height:42px;border-radius:12px}
+  .row-title{font-size:15px}
+  .row-desc{font-size:12.5px}
+  footer{margin-top:60px;padding-top:28px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/" aria-label="wisechoice 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l3.2 8.5L12 10l4.8 6.5L20 8"/></svg></span>
+      wisechoice
+    </a>
+    <span class="top-note">초대 링크 모음</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <span class="eyebrow">Invite · 초대 혜택</span>
+    <h1>초대 혜택,<br>한 화면에.</h1>
+    <p>새해 세뱃돈 3,000원은 <b>1월 7일 23:59</b>까지,<br>피클 초대는 언제든 열려 있어요.</p>
+  </section>
+
+  <!-- ============ 01 네이버 버드 · 새해 세뱃돈 (D-day) ============ -->
+  <section class="card bird" id="bird" aria-labelledby="birdTitle">
+    <div class="card-head">
+      <span class="kicker">NAVER BIRD · 새해 세뱃돈</span>
+      <span class="dday" id="birdDday" aria-label="마감까지 남은 날짜">D-5</span>
+    </div>
+    <h2 id="birdTitle">네이버 AI 비서 버드 초대,<br>새해 세뱃돈 <em>3,000원</em></h2>
+    <p>초대로 버드를 시작하면 나와 초대한 사람 모두에게 네이버페이 3,000원을 드려요. 적립금은 1월 8일 지급, 최대 10명까지.</p>
+    <div class="timer" id="birdTimer" role="timer" aria-label="2027년 1월 7일 23:59(KST) 마감까지 남은 시간">
+      <span class="timer-l">마감까지</span>
+      <span class="cd"><b id="cdD">5</b><i>일</i></span>
+      <span class="cd"><b id="cdH">07</b><i>시간</i></span>
+      <span class="cd"><b id="cdM">59</b><i>분</i></span>
+      <span class="cd"><b id="cdS">00</b><i>초</i></span>
+    </div>
+    <p class="timer-over" id="birdOver" hidden>이벤트가 마감됐어요 · 2027년 1월 7일 23:59(KST) 종료</p>
+    <a class="cta cta-light" id="birdCta" href="https://bird.naver.com/invite/BIRD-JJTAKRVO" target="_blank" rel="noopener">
+      <span id="birdCtaLabel">바로 받기</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </a>
+    <div class="meta">
+      <span class="meta-code">
+        <span class="meta-l">초대코드</span>
+        <button class="code" type="button" id="birdCode" data-code="BIRD-JJTAKRVO" aria-label="버드 초대코드 BIRD-JJTAKRVO 복사하기">
+          <span class="code-t">BIRD-JJTAKRVO</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+        </button>
+      </span>
+      <span class="meta-hint">bird.naver.com</span>
+    </div>
+  </section>
+
+  <!-- ============ 사용법 3줄 ============ -->
+  <section class="how" aria-labelledby="howTitle">
+    <h2 id="howTitle">초대 받는 법</h2>
+    <ol>
+      <li><span class="n">1</span><p><b>바로 받기</b>를 눌러 초대 링크를 열어요.</p></li>
+      <li><span class="n">2</span><p>코드가 비어 있으면 <b>초대코드를 눌러 복사</b>한 뒤 붙여넣어요.</p></li>
+      <li><span class="n">3</span><p>가입만 하면 혜택은 <b>지급일에 내 계정으로</b> 들어와요. (버드 1월 8일 · 최대 10명)</p></li>
+    </ol>
+  </section>
+
+  <!-- ============ 02 피클 · 상시 초대 ============ -->
+  <section class="card pkl" id="pickle" aria-labelledby="pklTitle">
+    <div class="card-head">
+      <span class="kicker">PICKLE · AI 비서</span>
+      <span class="tag-open">상시 초대</span>
+    </div>
+    <h2 id="pklTitle">무료 AI 비서 <em>피클</em>,<br>초대코드로 바로 시작</h2>
+    <p>매일 반복되는 검색·정리·계산을 맡길 수 있는 개인 AI 비서예요. 지금 무료로 시작해 보세요.</p>
+    <a class="cta cta-ink" href="https://pickle.com/i/PVMM5PN68JF9" target="_blank" rel="noopener sponsored">
+      <span>무료 시작하기</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </a>
+    <div class="meta">
+      <span class="meta-code">
+        <span class="meta-l">초대코드</span>
+        <button class="code" type="button" id="pklCode" data-code="CPB7SD" aria-label="피클 초대코드 CPB7SD 복사하기">
+          <span class="code-t">CPB7SD</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+        </button>
+      </span>
+      <span class="meta-hint">pickle.com</span>
+    </div>
+    <p class="note">＊ 이 링크는 피클 초대 링크이며, 링크로 가입하시면 저에게도 혜택이 지급될 수 있습니다.</p>
+  </section>
+
+  <!-- ============ 돌아가기 링크 ============ -->
+  <nav class="back" aria-label="다른 페이지 보기">
+    <h2>함께 보면 좋은 곳</h2>
+    <div class="rows">
+      <a class="row" href="/">
+        <span class="row-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg></span>
+        <span class="row-body">
+          <span class="row-title">wisechoice 허브</span>
+          <span class="row-desc">계산기·웹게임·비교표를 한 곳에서</span>
+        </span>
+        <span class="row-ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="row" href="/games/">
+        <span class="row-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 8h9.6a4 4 0 0 1 3.9 4.9l-.6 2.6a2.4 2.4 0 0 1-4.2 1.1L14.4 15H9.6l-1.5 1.6a2.4 2.4 0 0 1-4.2-1.1l-.6-2.6A4 4 0 0 1 7.2 8z"/><path d="M8.4 10.8v2.4M7.2 12h2.4"/><circle cx="15.4" cy="11.6" r=".7"/><circle cx="17.2" cy="13.2" r=".7"/></svg></span>
+        <span class="row-body">
+          <span class="row-title">몽글 놀이터 · 웹게임 7종</span>
+          <span class="row-desc">설치·가입 없이 바로 노는 무료 미니게임</span>
+        </span>
+        <span class="row-ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="row" href="/parenting/tools/">
+        <span class="row-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.6"/><path d="M8 7h8M8 11.5h2.4M13.6 11.5H16M8 15.5h2.4M13.6 15.5H16"/></svg></span>
+        <span class="row-body">
+          <span class="row-title">무료 계산기 7종</span>
+          <span class="row-desc">단가·전기요금·분유량·지원금 바로 계산</span>
+        </span>
+        <span class="row-ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </nav>
+
+  <footer>
+    <div class="foot-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l3.2 8.5L12 10l4.8 6.5L20 8"/></svg></span>wisechoice</div>
+    <p class="foot-sub">초대 혜택의 조건·기간·지급 일정은 각 서비스의 안내를 기준으로 하며,<br>예고 없이 조기 마감되거나 변경될 수 있습니다.</p>
+    <p class="foot-copy">© 2027 wisechoice · 현명한 선택 노트</p>
+  </footer>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* ---------- 1) 버드 새해 세뱃돈 D-day · 실시간 카운트다운 ---------- */
+  var DEADLINE = Date.parse('2027-01-07T23:59:00+09:00');
+  var DAY = 86400000, KST = 9 * 3600000;
+  var dday = document.getElementById('birdDday');
+  var timer = document.getElementById('birdTimer');
+  var over = document.getElementById('birdOver');
+  var cta = document.getElementById('birdCta');
+  var ctaLabel = document.getElementById('birdCtaLabel');
+  var cdD = document.getElementById('cdD'), cdH = document.getElementById('cdH');
+  var cdM = document.getElementById('cdM'), cdS = document.getElementById('cdS');
+  var tick = null;
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function kstDayIndex(t){ return Math.floor((t + KST) / DAY); }
+
+  function finish(){
+    if (tick) { clearInterval(tick); tick = null; }
+    if (dday) { dday.textContent = '마감됨'; dday.classList.add('is-over'); }
+    if (timer) timer.classList.add('is-over');
+    if (over) over.hidden = false;
+    if (cta && ctaLabel) {
+      cta.removeAttribute('href');
+      cta.setAttribute('aria-disabled', 'true');
+      cta.classList.add('is-over');
+      ctaLabel.textContent = '마감됨';
+    }
+  }
+
+  function update(){
+    var now = Date.now();
+    var left = DEADLINE - now;
+    if (left <= 0) { finish(); return; }
+    if (dday) {
+      var n = Math.max(0, Math.round((kstDayIndex(DEADLINE) - kstDayIndex(now))));
+      dday.textContent = n > 0 ? 'D-' + n : 'D-DAY';
+    }
+    if (cdD) {
+      cdD.textContent = String(Math.floor(left / DAY));
+      cdH.textContent = pad(Math.floor(left % DAY / 3600000));
+      cdM.textContent = pad(Math.floor(left % 3600000 / 60000));
+      cdS.textContent = pad(Math.floor(left % 60000 / 1000));
+    }
+  }
+
+  if (dday && timer && cta) {
+    update();
+    if (Date.now() < DEADLINE) tick = setInterval(update, 1000);
+  }
+
+  /* ---------- 2) 초대코드 원클릭 복사 + 토스트 ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if (!toast) return;
+    toast.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg><span></span>';
+    toast.querySelector('span').textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function wireChip(btn){
+    if (!btn) return;
+    var label = btn.querySelector('.code-t');
+    var original = label ? label.textContent : '';
+    var t = null;
+    btn.addEventListener('click', function(){
+      var code = btn.getAttribute('data-code') || original;
+      copyText(code).then(function(ok){
+        btn.classList.toggle('copied', !!ok);
+        if (label) label.textContent = ok ? '복사됨 ✓' : original;
+        showToast(ok ? '초대코드 ' + code + ' 복사됨' : '복사가 안 되면 코드를 길게 눌러 선택해 주세요');
+        clearTimeout(t);
+        t = setTimeout(function(){
+          btn.classList.remove('copied');
+          if (label) label.textContent = original;
+        }, 1800);
+      });
+    });
+  }
+  wireChip(document.getElementById('birdCode'));
+  wireChip(document.getElementById('pklCode'));
+})();
+</script>
+</body>
+</html>
